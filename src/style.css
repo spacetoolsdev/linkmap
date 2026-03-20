@@ -422,10 +422,6 @@ svg {
     background-color: var(--accent-color-hover);
 }
 
-.comment-icon i {
-    margin-top: 6px;
-}
-
 #comment-bubble {
     display: none;
     flex-direction: column;

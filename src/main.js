@@ -13,7 +13,7 @@ import { initKeyboard } from './keyboard.js';
 import { initProjectFeatures, populateProjectUI } from './project.js';
 import { initExportFeatures } from './export.js';
 import { initRichText } from './richText.js';
-import { initComments } from './comments.js';
+import { initComments, updateCommentIcon } from './comments.js'; 
 
 function loadMindMap() {
     const savedData = localStorage.getItem('mindmapData');
@@ -22,20 +22,21 @@ function loadMindMap() {
         console.log("A carregar mapa guardado...");
         const parsedData = JSON.parse(savedData);
         
-        // Recria cada nó usando a nossa função oficial
         parsedData.nodes.forEach(n => {
-            // Traz também os comentários guardados na memória!
             const newNode = createNode(n.x, n.y, n.parentId, n.text, n.color, n.id, n.controlPoints, n.type, n.lineColor, n.filhosOcultos, n.conteudoOculto, n.textAlign);
-            if (n.comments) newNode.comments = n.comments;
+            
+            // Se houver comentários na memória, injetamos e LIGAMOS O ÍCONE!
+            if (n.comments && n.comments.length > 0) {
+                newNode.comments = n.comments;
+                updateCommentIcon(newNode); // <-- A MÁGICA ACONTECE AQUI!
+            }
         });
         
-        // Restaura as linhas pontilhadas extras e dados do projeto
         state.relationships = parsedData.relationships || [];
         state.projectData = parsedData.projectData || {};
         
     } else {
         console.log("Novo projeto limpo iniciado.");
-        // O ecrã fica totalmente vazio aguardando o clique direito do utilizador!
     }
 }
 
@@ -45,7 +46,6 @@ async function startApp() {
     const savedLang = localStorage.getItem('mindmapLang') || 'en';
     await initI18n(savedLang);
 
-    // Inicialização de todos os Módulos (Garante que só rodam uma vez!)
     initUI();
     initCanvas();
     initKeyboard();
@@ -53,22 +53,17 @@ async function startApp() {
     initRichText();
     initComments();
     
-    // 1. Inicia os ouvintes (Listeners) do menu de projeto
     initProjectFeatures();
     initExportFeatures();
     initDeleteModal();
     
-    // 2. Carrega os dados da memória
     loadMindMap();
-    
-    // 3. Preenche visualmente os campos do menu superior com os dados carregados!
     populateProjectUI();
 
     setTimeout(() => {
         drawLines();
     }, 50);
 
-    // 4. Controla o tempo de vida do Spinner
     setTimeout(() => {
         const loadingScreen = document.getElementById('loading-screen');
         if (loadingScreen) {
