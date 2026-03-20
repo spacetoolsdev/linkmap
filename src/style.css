@@ -1,0 +1,1397 @@
+/* © Todos os direitos reservados. Desenvolvimento e Design por Space Tools Development. Autor: Jefferson Elias. */
+/* © All Rights Reserved. Development and design by Space Tools Development. Author: Jefferson Elias. */
+
+:root {
+    --bg-color: #121212;
+    --surface-color: #1e1e1e;
+    --text-color: #e0e0e0;
+    --text-secondary-color: #b0b0b0;
+    --node-bg-color: #333333;
+    --node-text-color: #ffffff;
+    --accent-color: #00aaff;
+    --accent-color-hover: #00c3ff;
+    --shadow-color: rgba(0, 0, 0, 0.4);
+    --border-color: #3a3a3a;
+    --border-color-input: #444;
+    --button-bg-color: #2a2a2a;
+    --button-bg-hover: #3b3b3b;
+    --text-footer: #3b3b3b;
+    --danger-color: #E53935;
+    --danger-color-hover: #F44336;
+    --scrollbar-thumb: #555555;
+    --scrollbar-thumb-hover: #777777;
+    --modal-overlay-bg: rgba(0, 0, 0, 0.7);
+}
+
+/* Tema Claro */
+body.light-theme {
+    --bg-color: #f4f4f4;
+    --surface-color: #d1d1d1;
+    --text-color: #222222;
+    --text-secondary-color: #444444;
+    --node-bg-color: #e9e9e9;
+    --node-text-color: #111111;
+    --accent-color: #0077cc;
+    --accent-color-hover: #0099ff;
+    --shadow-color: rgba(0, 0, 0, 0.1);
+    --border-color: #b3b3b3;
+    --tooltip-bg-l-color: #dfdfdf;
+    --tooltip-border-color: #aeaeae;
+    --border-color-input: #cccccc;
+    --button-bg-color: #e9e9e9;
+    --button-bg-hover: #f2f2f2;
+    --text-footer: #a1a1a1;
+    --context-color: #cccccc;
+    --scrollbar-thumb: #aaaaaa;
+    --scrollbar-thumb-hover: #888888;
+    --modal-overlay-bg: rgba(0, 0, 0, 0.4);
+}
+
+body, html {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+    user-select: none;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+#top-menu {
+    position: relative;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 50px;
+    background-color: var(--surface-color);
+    box-shadow: 0 2px 10px var(--shadow-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0px 13px 0px 20px;
+    box-sizing: border-box;
+    z-index: 20;
+}
+
+#top-menu .logo {
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--text-color);
+}
+#top-menu .logo-group {
+    display: flex;
+    align-items: center;
+}
+
+#top-menu .logo-image {
+    height: 30px;
+    margin-right: 15px;
+}
+
+#top-menu .menu-section {
+    display: flex;
+    align-items: center;
+}
+
+/* Dropdown CSS */
+.dropdown {
+    position: relative;
+    display: inline-block;
+    margin-right: 5px;
+}
+
+.dropbtn {
+    background-color: var(--button-bg-color);
+    color: var(--text-secondary-color);
+    padding: 8px;
+    font-size: 16px;
+    border: 0px solid var(--text-secondary-color);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.dropbtn:hover,
+.dropbtn:focus {
+    background-color: var(--button-bg-hover);
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: var(--surface-color);
+    box-shadow: 0px 8px 16px -8px rgba(0,0,0,0.2);
+    z-index: 1;
+    border-radius: 0 0 5px 5px;
+    border: 0px;
+    padding: 10px;
+    top: 100%;
+    margin-top: 8px;
+    right: 0;
+    overflow: hidden;
+}
+
+.dropdown-content button {
+    color: var(--text-color);
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    background-color: transparent;
+    border: none;
+    width: 100%;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    white-space: nowrap;
+    margin-bottom: 5px;
+}
+
+.dropdown-content button:last-of-type {
+    margin-bottom: 0;
+}
+
+.dropdown-projeto {
+     width: 280px;
+}
+
+.dropdown-content button:hover {
+    background-color: var(--button-bg-color);
+    border-radius: 5px;
+}
+
+.dropdown-label {
+    padding: 10px 16px 4px 8px;
+    font-size: 14px;
+    color: var(--text-color);
+    display: block;
+    user-select: none;
+}
+
+.dropdown-divider {
+    height: 1px;
+    background-color: var(--border-color);
+    margin: 6px 10px;
+    margin-top: 10px;
+}
+
+.dropdown-content button.is-active {
+    background-color: var(--button-bg-hover);
+    color: var(--text-color);
+    font-weight: 600;
+    border-radius: 5px;
+}
+
+#mindmap-container {
+    position: relative;
+    width: 100vw;
+    background-color: var(--bg-color);
+    cursor: grab;
+    flex-grow: 1;
+}
+
+.node {
+    position: absolute;
+    background-color: var(--this-node-bg-color, var(--node-bg-color));
+    border-radius: 15px;
+    padding: 15px 15px;
+    width: max-content;
+    min-width: 100px;
+    text-align: center;
+    box-shadow: 2px 2px 8px var(--shadow-color);
+    cursor: grab;
+    transition: box-shadow 0.2s ease, border 0.2s ease;
+    z-index: 10;
+    box-sizing: border-box;
+}
+
+.node.selected {
+    border: 2px dashed var(--accent-color);
+}
+
+.node:active {
+    cursor: grabbing;
+    box-shadow: 4px 4px 12px var(--shadow-color);
+}
+
+.node-text {
+    outline: none;
+    border: none;
+    background-color: transparent;
+    font-size: 16px;
+    color: var(--node-text-color);
+    text-align: center;
+    width: 100%;
+    cursor: pointer;
+    white-space: pre-wrap;
+}
+
+.node.is-content-hidden {
+    min-width: 40px;
+}
+
+.node.is-content-hidden .node-text {
+    width: 100%;
+    height: 100%;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.line-path {
+    fill: none;
+    stroke: var(--text-secondary-color);
+    stroke-width: 2;
+    pointer-events: none;
+}
+
+.line-control-point {
+    fill: var(--accent-color);
+    stroke: var(--surface-color);
+    stroke-width: 2;
+    cursor: pointer;
+    pointer-events: all;
+    transition: opacity 0.2s ease, stroke-width 0.2s ease, stroke 0.2s ease;
+}
+
+.line-control-point:hover {
+    opacity: 1;
+}
+
+.line-control-point.selected {
+    stroke: var(--text-secondary-color);
+    stroke-width: 3px;
+}
+
+.line-relationship-path {
+    fill: none;
+    stroke: var(--accent-color);
+    stroke-width: 2;
+    stroke-dasharray: 5, 5;
+    pointer-events: none;
+    transition: stroke-width 0.2s ease;
+}
+
+.line-relationship-path:hover {
+    stroke-width: 3;
+}
+
+.line-relationship-clickable-area.selected {
+    stroke: var(--accent-color);
+    stroke-width: 2;
+    stroke-dasharray: none;
+}
+
+.context-menu {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    z-index: 20;
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    padding: 6px 10px 10px 10px;
+    box-shadow: 2px 2px 8px var(--shadow-color);
+    gap: 5px;
+}
+
+.context-menu button,
+.context-menu-line button {
+    background-color: var(--button-bg-color);
+    color: var(--text-secondary-color);
+    border: 0px solid var(--text-secondary-color);
+    padding: 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+#comment-author:focus,
+#comment-text:focus {
+    outline: 2px solid var(--accent-color);
+    border: 1px solid var(--accent-color);
+}
+
+.context-menu button:hover,
+.context-menu-line button:hover {
+    background-color: var(--button-bg-hover);
+}
+
+.context-menu-color-picker {
+    width: 100%;
+    height: 30px;
+    cursor: pointer;
+    margin-bottom: 10px;
+    background-color: transparent;
+    border: none;
+    padding: 0;
+}
+
+.context-menu-line {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    z-index: 21;
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    padding: 6px 10px 10px 10px;
+    box-shadow: 2px 2px 8px var(--shadow-color);
+    gap: 5px;
+}
+
+.selection-box {
+    position: absolute;
+    border: 1px dashed var(--accent-color);
+    background-color: rgba(0, 170, 255, 0.1);
+    z-index: 100;
+}
+
+#search-input {
+    width: 90%;
+    padding: 8px;
+    margin: 12px 12px -10px 12px;
+    box-sizing: border-box;
+    background-color: var(--button-bg-color);
+    border: 1px solid var(--border-color-input);
+    color: var(--text-color);
+    border-radius: 4px;
+}
+
+#search-results {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 0 0;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+#search-results li {
+    padding: 10px 16px;
+    cursor: pointer;
+    margin-top: 5px;
+    border-radius: 5px;
+    transition: background-color 0.2s ease;
+    color: var(--text-secondary-color);
+}
+
+#search-results li:hover {
+    background-color: var(--button-bg-color);
+}
+
+#search-results li b {
+    color: var(--accent-color);
+    font-weight: 600;
+}
+
+.comment-icon {
+    position: absolute;
+    top: -8px;
+    left: -8px;
+    width: 25px;
+    height: 25px;
+    background-color: var(--accent-color);
+    color: var(--node-text-color);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--surface-color);
+    z-index: 20;
+    transition: all 0.2s ease;
+    font-size: 13px;
+    cursor: pointer;
+    display: none;
+}
+
+.comment-icon:hover {
+    transform: scale(1.2);
+    background-color: var(--accent-color-hover);
+}
+
+.comment-icon i {
+    margin-top: 6px;
+}
+
+#comment-bubble {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    z-index: 25;
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    padding: 6px 10px 10px 10px;
+    box-shadow: 2px 2px 8px var(--shadow-color);
+    max-width: 300px;
+}
+
+.comment-item {
+    padding: 8px;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 5px;
+}
+
+.comment-author {
+    font-weight: 600;
+    color: var(--text-color);
+    margin-bottom: 2px;
+}
+
+.comment-text {
+    color: var(--text-secondary-color);
+    white-space: pre-wrap;
+}
+
+.comment-actions a {
+    color: var(--accent-color);
+    text-decoration: none;
+    margin-right: 10px;
+    font-size: 12px;
+}
+
+.comment-actions a:hover {
+    text-decoration: underline;
+}
+#comments-list {
+    max-height: 250px;
+    overflow-y: auto;
+    padding-right: 10px;
+    margin-bottom: 10px;
+}
+
+#save-comment-btn {
+    margin-top: 5px;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--button-bg-color);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: var(--scrollbar-thumb);
+    border-radius: 10px;
+    border: 2px solid var(--button-bg-color);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background-color: var(--scrollbar-thumb-hover);
+}
+
+::-webkit-scrollbar-corner {
+    background: transparent !important;
+    border: none !important;
+    display: none !important;
+}
+
+textarea::-webkit-resizer {
+    display: none;
+}
+
+.line-relationship-path {
+    fill: none;
+    stroke: var(--accent-color);
+    stroke-width: 2;
+    stroke-dasharray: 5, 5;
+    pointer-events: none;
+    transition: stroke-width 0.2s ease;
+}
+
+.line-relationship-path:hover {
+    stroke-width: 3;
+}
+
+.line-relationship-clickable-area {
+    fill: none;
+    stroke: transparent;
+    stroke-width: 15;
+    cursor: pointer;
+    pointer-events: all;
+    transition: stroke-width 0.2s ease;
+}
+
+#project-name:focus,
+#project-author:focus,
+#project-date:focus,
+#project-description:focus {
+    border: 1px solid var(--accent-color);
+    outline: 2px solid var(--accent-color);
+}
+
+#search-input:focus {
+    border: 2px solid var(--accent-color);
+    outline: none;
+}
+
+/* ESTILOS DO MENU RESPONSIVO */
+.hamburger {
+    display: none;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 10px;
+    z-index: 1001;
+}
+
+.hamburger-line {
+    display: block;
+    width: 24px;
+    height: 3px;
+    background-color: var(--text-secondary-color);
+    margin: 5px 0;
+    transition: all 0.3s ease-in-out;
+}
+
+.collapse-toggle {
+    position: absolute;
+    bottom: -8px;
+    right: -8px;
+    width: 25px;
+    height: 25px;
+    background-color: var(--accent-color);
+    color: var(--node-text-color);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    border: 2px solid var(--surface-color);
+    z-index: 15;
+    transition: all 0.2s ease;
+    display: none;
+}
+
+.collapse-toggle:hover {
+    transform: scale(1.2);
+    background-color: var(--accent-color-hover);
+}
+
+/* ESTILOS DO MODAL DE CONFIRMAÇÃO */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: var(--modal-overlay-bg);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1010;
+    padding: 15px;
+    box-sizing: border-box;
+}
+
+.modal-content {
+    background-color: var(--surface-color);
+    padding: 25px 30px;
+    border-radius: 8px;
+    box-shadow: 0 5px 20px var(--shadow-color);
+    text-align: center;
+    width: 100%;
+    max-width: 450px;
+    border: 1px solid var(--border-color);
+}
+
+.modal-content h2 {
+    margin-top: 0;
+    color: var(--text-color);
+}
+
+.modal-content p {
+    color: var(--text-secondary-color);
+    margin-bottom: 25px;
+}
+
+.modal-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.modal-btn {
+    padding: 10px 20px;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.modal-btn.primary-btn {
+    background-color: var(--button-bg-color);
+    color: var(--text-secondary-color);
+}
+
+.primary-btn:hover {
+    background-color: var(--button-bg-hover);
+}
+
+.confirm-btn {
+    background-color: var(--danger-color);
+    color: var(--node-text-color);
+}
+
+.confirm-btn:hover {
+    background-color: var(--danger-color-hover);
+}
+
+.cancel-btn {
+    background-color: var(--button-bg-color);
+    color: var(--text-secondary-color);
+}
+
+.cancel-btn:hover {
+    background-color: var(--button-bg-hover);
+}
+
+.rodape-marca-dagua {
+    position: fixed;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--text-footer);
+    background-color: transparent;
+    font-size: 0.8em;
+    text-align: center;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.rodape-marca-dagua p {
+    margin: 0;
+}
+
+.context-menu-align-group {
+    display: flex;
+    justify-content: space-between;
+    gap: 5px;
+    margin-bottom: 5px;
+}
+
+.context-menu-align-group button {
+    flex-grow: 1;
+    margin-top: 0;
+}
+
+.context-menu-divider {
+    height: 1px;
+    background-color: var(--border-color);
+    margin-bottom: 6px;
+}
+
+.context-menu label,
+.context-menu-line {
+    color: var(--text-secondary-color);
+    font-size: 14px;
+    margin-bottom: 5px;
+    text-align: center;
+}
+
+.context-menu-header {
+    width: 100%;
+    padding: 8px 10px;
+    cursor: move;
+    background-color: var(--button-bg-color);
+    color: var(--text-color);
+    margin: -6px -10px 6px -10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+    border-bottom: 1px solid var(--border-color);
+    user-select: none;
+}
+
+.context-menu-title {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.context-menu-drag-icon {
+    color: var(--text-secondary-color);
+    font-size: 14px;
+}
+
+#floating-toolbar {
+    position: absolute;
+    z-index: 1001;
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    box-shadow: 0 4px 12px var(--shadow-color);
+    display: flex;
+    flex-direction: column; 
+    padding: 0px;
+    overflow: hidden;
+    width: max-content;
+}
+
+#floating-toolbar .context-menu-header {
+    margin: 0;
+    border-radius: 8px 8px 0 0;
+    padding: 8px 10px; 
+    justify-content: flex-end;
+    background-color: var(--button-bg-color);
+    border-bottom: 1px solid var(--border-color);
+    cursor: move;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+#floating-toolbar .context-menu-title {
+    display: none;
+}
+
+#floating-toolbar .toolbar-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0px;
+    padding: 0px 8px 8px 8px;
+}
+
+#floating-toolbar .toolbar-label {
+    color: var(--text-secondary-color);
+    font-size: 14px;
+    margin-bottom: 5px;
+    margin-top: 5px;
+    text-align: center;
+    width: 100%;
+    box-sizing: border-box;
+    padding-top: 0px;
+}
+
+#floating-toolbar button,
+.toolbar-color-picker-wrapper label {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary-color);
+    cursor: pointer;
+    width: 28px; 
+    height: 28px;
+    box-sizing: border-box; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border-radius: 4px;
+    font-size: 16px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+#floating-toolbar button:hover,
+.toolbar-color-picker-wrapper label:hover,
+#toolbar-color-picker:hover + label {
+    background-color: var(--button-bg-color);
+    color: var(--text-color);
+}
+
+.toolbar-color-picker-wrapper {
+    position: relative;
+    display: inline-flex; 
+    align-items: center;
+    vertical-align: middle;
+    width: 28px;
+    height: 28px;
+}
+
+#floating-toolbar .toolbar-buttons-group {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 4px;
+}
+
+#toolbar-color-picker {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+    z-index: 2;
+}
+
+.toolbar-color-picker-wrapper label {
+    position: relative;
+    z-index: 1;
+}
+
+.node-text a, .node-text a:visited {
+    color: inherit;
+    text-decoration: none;
+    filter: brightness(0.8);
+    transition: filter 0.2s ease;
+}
+
+.node-text a:hover {
+    filter: brightness(1.2);
+    text-decoration: none;
+}
+
+.task-line {
+    display: inline-flex;
+    align-items: center;
+    margin: 0; 
+    padding: 0;
+}
+
+.checkbox {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--text-secondary-color);
+    border-radius: 3px;
+    margin-right: 8px;
+    cursor: pointer;
+    position: relative;
+    flex-shrink: 0;
+    transition: all 0.2s ease;
+    filter: none !important;
+}
+
+.task-line.is-checked .checkbox {
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+}
+
+.task-line.is-checked .checkbox::after {
+    content: '';
+    position: absolute;
+    left: 5px;
+    top: 1px;
+    width: 5px;
+    height: 8px;
+    border: solid var(--node-text-color);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.text-title {
+    font-size: 1.4em;
+    font-weight: 600;
+}
+
+#link-url-input {
+    width: 100%;
+    padding: 8px;
+    box-sizing: border-box;
+    background-color: var(--button-bg-color);
+    border: 1px solid var(--border-color-input);
+    color: var(--text-color);
+    border-radius: 4px;
+}
+
+#link-url-input:focus {
+    outline: 2px solid var(--accent-color);
+}
+
+#info-modal .modal-content {
+    max-width: 800px;
+    max-height: 80vh;
+    text-align: left;
+}
+
+.info-content-text {
+    overflow-y: auto;
+    padding-right: 15px;
+    max-height: 60vh;
+}
+
+.info-content-text h3 {
+    color: var(--accent-color);
+    margin-top: 20px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 5px;
+}
+
+.info-content-text ul {
+    list-style-position: inside;
+    padding-left: 0;
+}
+
+.info-content-text ul {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+.info-content-text li {
+    margin-bottom: 10px;
+    color: var(--text-secondary-color);
+    padding-left: 20px;
+    position: relative;
+}
+
+.info-content-text li::before {
+    content: '\f0da';
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    position: absolute;
+    left: 0;
+    top: 3px;
+    color: var(--accent-color);
+}
+
+#info-modal code {
+    background-color: var(--button-bg-color);
+    color: var(--text-color);
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+.node-text p {
+    margin: 0;
+}
+
+.hamburger.is-active .hamburger-line:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+}
+
+.hamburger.is-active .hamburger-line:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger.is-active .hamburger-line:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+}
+
+/* ESTILOS DO TOOLTIP PERSONALIZADO */
+#custom-tooltip {
+    position: fixed;
+    display: none;
+    background-color: var(--surface-color);
+    color: var(--text-secondary-color);
+    border: 1px solid var(--border-color);
+    padding: 5px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-family: 'Poppins', sans-serif;
+    white-space: nowrap;
+    z-index: 9999;
+    pointer-events: none; 
+    opacity: 0;
+    transition: opacity 0.2s ease; 
+}
+
+/* Correção para 'piscada' do Tooltip em ícones */
+[data-tooltip] i {
+    pointer-events: none;
+}
+
+/* Alinha o texto do modal de "Atualizações" à esquerda */
+#updates-modal .modal-content {
+    text-align: left;
+}
+
+/* Lógica de Troca de Logo (Tema) */
+.logo-dark-theme {
+    display: block;
+}
+
+.logo-light-theme {
+    display: none;
+}
+
+/* Quando o tema claro está ativo */
+body.light-theme .logo-dark-theme {
+    display: none;
+}
+
+body.light-theme .logo-light-theme {
+    display: block;
+}
+
+/* Estilos comuns para todos os inputs e textareas afetados */
+#project-name,
+#project-author,
+#project-date,
+#project-description,
+#comment-author,
+#comment-text,
+#search-input,
+#link-url-input {
+    width: 100%;
+    padding: 8px;
+    box-sizing: border-box;
+    border-radius: 4px;
+    background-color: var(--button-bg-color); 
+    border: 1px solid var(--border-color-input);
+    color: var(--text-color);
+}
+
+#project-description,
+#comment-text {
+    resize: vertical;
+    margin-bottom: 5px;
+}
+
+#search-input {
+    width: 100%;
+    margin: 12px 0 0 0;
+}
+
+#top-menu .dropdown-content input#search-input {
+    align-items: center; 
+    width: 220px;
+    margin-top: 0px;
+}
+
+/* Estilos de foco (mantém o estilo de foco existente) */
+#project-name:focus,
+#project-author:focus,
+#project-date:focus,
+#project-description:focus,
+#comment-author:focus, 
+#comment-text:focus,
+#search-input:focus,
+#link-url-input:focus {
+    border-color: var(--accent-color);
+    outline: 2px solid var(--accent-color);
+}
+
+/* Estilos para os Campos do Dropdown 'Projeto' */
+.dropdown-projeto .project-field-wrapper {
+    padding: 0px 0px;
+}
+
+.dropdown-projeto label {
+    color: var(--text-color);
+    font-size: 14px;
+    display: block;
+    margin-bottom: 5px;
+    margin-top: 5px;
+}
+
+#project-description, #comment-text {
+    margin-bottom: -6px;
+}
+
+/* Ajustes de Cores no Tema Claro */
+body.light-theme .comment-icon {
+    background-color: var(--accent-color);
+    color: var(--surface-color);
+    border-color: var(--surface-color);
+}
+
+body.light-theme .comment-icon:hover {
+    background-color: var(--accent-color-hover);
+}
+
+body.light-theme .collapse-toggle {
+    background-color: var(--accent-color);
+    color: var(--surface-color);
+    border-color: var(--surface-color);
+}
+
+body.light-theme .collapse-toggle:hover {
+    background-color: var(--accent-color-hover);
+}
+
+/* --- Estilos do Tooltip no Tema Claro --- */
+body.light-theme #custom-tooltip {
+    background-color: var(--tooltip-bg-l-color);
+    color: var(--text-color);
+    border-color: var(--tooltip-border-color);
+}
+
+/* Ajuste de Cor do Fundo do Context Menu para Tema Claro */
+body.light-theme .context-menu,
+body.light-theme .context-menu-line {
+    background-color: var(--context-color);
+}
+
+body.light-theme .context-menu-header {
+    background-color: var(--button-bg-color);
+    border-bottom-color: var(--border-color);
+}
+
+body.light-theme .checkbox {
+    border-color: var(--text-secondary-color);
+}
+
+body.light-theme .task-line.is-checked .checkbox::after {
+    border-color: var(--surface-color); 
+}
+
+/* TELA DE CARREGAMENTO */
+#loading-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: var(--bg-color);
+    z-index: 9999999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+.loader-spinner {
+    border: 4px solid var(--border-color);
+    border-top: 4px solid var(--accent-color);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+}
+
+/* ==========================================
+   BLOCK BUILDER - O NOVO EDITOR DO NÓ
+========================================== */
+.block-wrapper {
+    display: flex;
+    align-items: center; 
+    gap: 6px;
+    padding: 4px 4px;
+    margin: 1px 0;
+    border-radius: 4px;
+    border: 1px solid transparent;
+    transition: all 0.2s ease;
+    position: relative;
+}
+
+.block-content {
+    flex: 1;
+    outline: none !important;
+    min-height: 20px;
+    line-height: 1.3;      
+    word-break: break-word;
+    color: var(--text-color);
+    text-align: left;
+}
+
+.block-content p, 
+.block-content div,
+.block-content h1,
+.block-content h2,
+.block-content h3 {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.block-type-title .block-content {
+    font-size: 1.3em;
+    font-weight: 700;
+    margin-top: 0px;
+    margin-bottom: 0px;
+}
+
+.block-type-paragraph .block-content {
+    font-size: 1em;
+    font-weight: 400;
+}
+
+.block-checkbox-ui {
+    width: 14px;
+    height: 14px;
+    margin: 0 0 0 2px;
+    cursor: pointer;
+    accent-color: #4a90e2; 
+}
+
+.block-type-checkbox .block-content {
+    text-align: left;
+}
+
+.block-checkbox-ui:checked + .block-content {
+    text-decoration: line-through;
+    opacity: 0.6;
+}
+
+.block-type-divider {
+    padding: 4px 4px !important;
+    display: flex;
+    align-items: center;
+    user-select: none;
+}
+
+.divider-line {
+    flex: 1;
+    height: 0;
+    border-top: 1px dashed var(--text-secondary-color);
+    opacity: 0.4; 
+}
+
+
+
+/* ==========================================
+   EFEITOS DE EXPERIÊNCIA DO UTILIZADOR (UX)
+========================================== */
+/* ==========================================
+   CONTROLES DO BLOCO (Mover e Remover)
+========================================== */
+.block-controls {
+    display: none; /* Escondido fora da edição */
+    opacity: 0;
+    align-items: center;
+    gap: 2px;
+    transition: opacity 0.2s ease;
+}
+
+.block-controls button {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary-color);
+    cursor: pointer;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+}
+
+.block-controls button:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-color);
+}
+
+.block-controls .block-remove-btn {
+    color: #ff4444;
+}
+
+.block-controls .block-remove-btn:hover {
+    background: rgba(255, 68, 68, 0.15);
+    color: #ff4444;
+}
+
+/* ==============================================================
+   Revela as fronteiras e os controles SÓ no modo de Edição 
+============================================================== */
+
+/* 1. Os controles passam a existir fisicamente (mas invisíveis) */
+.is-editing .block-controls {
+    display: flex;
+}
+
+/* 2. Revela os botões quando o rato passa por cima (Desktop) 
+   OU quando o campo está selecionado a piscar (Mobile e Teclado!) */
+.is-editing .block-wrapper:hover .block-controls,
+.is-editing .block-wrapper:focus-within .block-controls {
+    opacity: 1; 
+}
+
+.is-editing .block-wrapper:hover {
+    background: rgba(255, 255, 255, 0.05); 
+}
+
+/* ==========================================
+   VISUAL DA BARRA EMBUTIDA (HEADER DO NÓ)
+========================================== */
+#floating-toolbar .context-menu-header {
+    display: none !important;
+}
+
+#floating-toolbar {
+    padding: 6px 12px !important;
+    border-radius: 8px !important;
+}
+
+#floating-toolbar .toolbar-content {
+    padding: 0 !important;
+}
+
+#floating-toolbar .toolbar-label {
+    display: none;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@media (max-width: 768px) {
+    .menu-section .dropdown {
+        display: none;
+    }
+
+    .hamburger {
+        display: block;
+    }
+
+    .menu-section {
+        position: fixed;
+        top: 50px;
+        right: 0;
+        width: 280px;
+        height: calc(100vh - 50px);
+        background-color: var(--surface-color);
+        box-shadow: 0 6px 12px -6px var(--shadow-color);
+        flex-direction: column;
+        align-items: flex-start;
+        padding-top: 0px;
+        transform: translateX(100%);
+        transition: transform 0.3s ease-in-out;
+    }
+
+    .menu-section.is-open {
+        transform: translateX(0);
+    }
+    
+    .menu-section.is-open .dropdown {
+        display: block;
+        width: 100%;
+        margin: 0;
+    }
+    
+    .menu-section.is-open .dropbtn {
+        width: 100%;
+        padding: 15px 20px;
+        text-align: left;
+        border-radius: 0;
+        border-bottom: 1px solid var(--bg-color);
+    }
+
+    .menu-section.is-open .dropbtn:hover {
+        background-color: var(--button-bg-hover);
+        color: var(--node-text-color);
+    }
+
+    .menu-section.is-open .dropdown-content {
+        position: static;
+        display: none;
+        box-shadow: none;
+        background-color: var(--button-bg-color);
+        border-radius: 0;
+        margin-top: 0;
+        border-bottom: 1px solid var(--bg-color);
+    }
+
+    .menu-section.is-open .dropdown.is-active .dropdown-content {
+        display: block;
+    }
+    
+    .modal-content {
+        max-width: 90%;
+    }
+}

@@ -1,0 +1,250 @@
+import { state, saveToHistory, saveMindMap } from './state.js';
+import { startDrag, deselectAll } from './canvas.js';
+import { drawLines } from './lines.js';
+import { enterEditMode } from './richText.js';
+// 👇 NOVA IMPORTAÇÃO DOS COMENTÁRIOS 👇
+import { showCommentBubble, updateCommentIcon } from './comments.js';
+
+const container = document.getElementById('mindmap-container');
+
+// ==========================================
+// FUNÇÕES DE CRIAÇÃO E RENDERIZAÇÃO
+// ==========================================
+
+export function createNode(x, y, parentId = null, text = 'Novo Nó', color = '#333333', id = Date.now(), controlPoints = [], type = 'node', lineColor = null, filhosOcultos = false, conteudoOculto = false, textAlign = 'center') {
+    
+    const newNode = document.createElement('div');
+    newNode.classList.add('node');
+
+    const commentIcon = document.createElement('span');
+    commentIcon.classList.add('comment-icon');
+    commentIcon.innerHTML = '<i class="fa-solid fa-comment"></i>';
+    newNode.appendChild(commentIcon);
+    
+    const collapseToggle = document.createElement('div');
+    collapseToggle.classList.add('collapse-toggle');
+    collapseToggle.innerHTML = '−';
+    newNode.appendChild(collapseToggle);
+
+    const nodeText = document.createElement('div');
+    nodeText.contentEditable = false;
+    nodeText.classList.add('node-text');
+    nodeText.style.textAlign = textAlign;
+    newNode.appendChild(nodeText);
+    
+    container.appendChild(newNode);
+
+    const nodeData = {
+        id, x, y, text, parentId, color, controlPoints, type,
+        element: newNode,
+        comments: [], // Garante que a lista de comentários começa vazia
+        lineColor, filhosOcultos, conteudoOculto, textAlign
+    };
+    
+    state.nodes.push(nodeData);
+
+    newNode.style.left = `${x + state.viewOffsetX}px`;
+    newNode.style.top = `${y + state.viewOffsetY}px`;
+    if (color && color !== '#333333') { 
+        newNode.style.setProperty('--this-node-bg-color', color);
+    } else {
+        newNode.style.removeProperty('--this-node-bg-color'); 
+    }
+
+    newNode.addEventListener('mousedown', (e) => startDrag(e, nodeData));
+    newNode.addEventListener('touchstart', (e) => startDrag(e, nodeData), { passive: false });
+
+    // 👇 OUVINTE DE CLIQUE NO ÍCONE DE COMENTÁRIO 👇
+    commentIcon.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const nodeRect = newNode.getBoundingClientRect();
+        // Abre o balão de comentário (modo leitura)
+        showCommentBubble(nodeData, nodeRect.right + 10, nodeRect.top, false);
+    });
+
+    collapseToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleChildrenVisibility(nodeData);
+    });
+
+    nodeText.addEventListener('dblclick', () => {
+        enterEditMode(nodeData);
+    });
+
+    renderNodeContent(nodeData);
+    updateAllCollapseToggles();
+    
+    // 👇 ATUALIZA A VISIBILIDADE DO ÍCONE DE COMENTÁRIO 👇
+    updateCommentIcon(nodeData);
+    
+    drawLines();
+    saveMindMap();
+    
+    return nodeData;
+}
+
+export function updateNodePositions() {
+    state.nodes.forEach(node => {
+        node.element.style.left = `${node.x + state.viewOffsetX}px`;
+        node.element.style.top = `${node.y + state.viewOffsetY}px`;
+    });
+}
+
+export function getNodeDimensions(node) {
+    if (node && node.element) {
+        const rect = node.element.getBoundingClientRect();
+        return { width: rect.width, height: rect.height };
+    }
+    return { width: 0, height: 0 };
+}
+
+export function renderNodeContent(nodeData) {
+    const nodeTextElement = nodeData.element.querySelector('.node-text');
+    if (!nodeTextElement) return;
+
+    if (nodeData.conteudoOculto) {
+        nodeTextElement.innerHTML = '<i class="fa-solid fa-eye-slash"></i>';
+        nodeTextElement.contentEditable = false;
+        nodeData.element.classList.add('is-content-hidden');
+        
+        if (nodeData.lastVisibleWidth && nodeData.lastVisibleHeight) {
+            nodeData.element.style.width = `${nodeData.lastVisibleWidth}px`;
+            nodeData.element.style.height = `${nodeData.lastVisibleHeight}px`;
+        }
+    } else {
+        nodeTextElement.innerHTML = nodeData.text;
+        nodeData.element.classList.remove('is-content-hidden');
+        nodeData.element.style.width = '';
+        nodeData.element.style.height = '';
+    }
+}
+
+export function toggleNodeContent(nodeData) {
+    if (!nodeData.conteudoOculto) {
+        const rect = nodeData.element.getBoundingClientRect();
+        nodeData.lastVisibleWidth = rect.width;
+        nodeData.lastVisibleHeight = rect.height;
+    }
+    nodeData.conteudoOculto = !nodeData.conteudoOculto;
+    renderNodeContent(nodeData);
+    saveMindMap();
+    saveToHistory();
+}
+
+export function setChildrenVisibility(parentNodeId, hide) {
+    const children = state.nodes.filter(n => n.parentId === parentNodeId);
+    for (const child of children) {
+        child.element.style.display = hide ? 'none' : 'flex';
+        if (!child.filhosOcultos) {
+            setChildrenVisibility(child.id, hide);
+        }
+    }
+}
+
+export function toggleChildrenVisibility(nodeData) {
+    nodeData.filhosOcultos = !nodeData.filhosOcultos;
+    setChildrenVisibility(nodeData.id, nodeData.filhosOcultos);
+    updateAllCollapseToggles();
+    drawLines();
+    saveMindMap();
+    saveToHistory();
+}
+
+export function updateAllCollapseToggles() {
+    state.nodes.forEach(node => {
+        const children = state.nodes.filter(n => n.parentId === node.id);
+        const toggleIcon = node.element.querySelector('.collapse-toggle');
+        if (toggleIcon) {
+            if (children.length > 0) {
+                toggleIcon.style.display = 'flex';
+                toggleIcon.innerHTML = node.filhosOcultos ? '+' : '−';
+            } else {
+                toggleIcon.style.display = 'none';
+            }
+        }
+    });
+}
+
+// ==========================================
+// FUNÇÕES DE EXCLUSÃO
+// ==========================================
+
+export function deleteElement(elementIdToDelete) {
+    const elementToDelete = state.nodes.find(n => n.id === elementIdToDelete);
+    
+    if (elementToDelete) {
+        if (elementToDelete.type === 'node') {
+            const parentId = elementToDelete.parentId;
+            const childrenToReparent = state.nodes.filter(n => n.parentId === elementIdToDelete);
+            
+            childrenToReparent.forEach(child => {
+                child.parentId = parentId;
+                const rect = elementToDelete.element.getBoundingClientRect();
+                const centerX = elementToDelete.x + rect.width / 2;
+                const centerY = elementToDelete.y + rect.height / 2;
+
+                child.controlPoints = [
+                    ...(elementToDelete.controlPoints || []),
+                    { x: centerX, y: centerY }, 
+                    ...(child.controlPoints || [])
+                ];
+            });
+            
+            state.relationships = state.relationships.filter(rel => 
+                rel.sourceId !== elementIdToDelete && rel.targetId !== elementIdToDelete
+            );
+        }
+        
+        elementToDelete.element.remove();
+        state.nodes = state.nodes.filter(n => n.id !== elementIdToDelete);
+    }
+    
+    updateAllCollapseToggles();
+}
+
+// ==========================================
+// MODAL DE CONFIRMAÇÃO DE EXCLUSÃO
+// ==========================================
+
+let nodeToDeleteFromContext = null;
+
+export function requestDeleteNode(nodeId = null) {
+    const modal = document.getElementById('delete-node-modal');
+    if (modal) {
+        nodeToDeleteFromContext = nodeId;
+        modal.style.display = 'flex';
+    }
+}
+
+export function initDeleteModal() {
+    const confirmBtn = document.getElementById('confirm-delete-node-btn');
+    const cancelBtn = document.getElementById('cancel-delete-node-btn');
+    const modal = document.getElementById('delete-node-modal');
+
+    if (confirmBtn) {
+        confirmBtn.addEventListener('click', () => {
+            if (nodeToDeleteFromContext) {
+                deleteElement(nodeToDeleteFromContext);
+            } 
+            else {
+                const nodesToDelete = state.selectedElements.filter(el => el.type === 'node');
+                nodesToDelete.forEach(node => deleteElement(node.id));
+            }
+            
+            modal.style.display = 'none';
+            nodeToDeleteFromContext = null;
+            
+            deselectAll();
+            drawLines();
+            saveMindMap();
+            saveToHistory();
+        });
+    }
+
+    if (cancelBtn) {
+        cancelBtn.addEventListener('click', () => {
+            modal.style.display = 'none';
+            nodeToDeleteFromContext = null;
+        });
+    }
+}
