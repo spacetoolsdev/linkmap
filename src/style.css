@@ -1,6 +1,3 @@
-/* © Todos os direitos reservados. Desenvolvimento e Design por Space Tools Development. Autor: Jefferson Elias. */
-/* © All Rights Reserved. Development and design by Space Tools Development. Author: Jefferson Elias. */
-
 :root {
     --bg-color: #121212;
     --surface-color: #1e1e1e;
@@ -23,7 +20,6 @@
     --modal-overlay-bg: rgba(0, 0, 0, 0.7);
 }
 
-/* Tema Claro */
 body.light-theme {
     --bg-color: #f4f4f4;
     --surface-color: #d1d1d1;
@@ -994,7 +990,6 @@ textarea::-webkit-resizer {
     transition: opacity 0.2s ease; 
 }
 
-/* Correção para 'piscada' do Tooltip em ícones */
 [data-tooltip] i {
     pointer-events: none;
 }
@@ -1235,16 +1230,8 @@ body.light-theme .task-line.is-checked .checkbox::after {
     opacity: 0.4; 
 }
 
-
-
-/* ==========================================
-   EFEITOS DE EXPERIÊNCIA DO UTILIZADOR (UX)
-========================================== */
-/* ==========================================
-   CONTROLES DO BLOCO (Mover e Remover)
-========================================== */
 .block-controls {
-    display: none; /* Escondido fora da edição */
+    display: none;
     opacity: 0;
     align-items: center;
     gap: 2px;
@@ -1281,17 +1268,10 @@ body.light-theme .task-line.is-checked .checkbox::after {
     color: #ff4444;
 }
 
-/* ==============================================================
-   Revela as fronteiras e os controles SÓ no modo de Edição 
-============================================================== */
-
-/* 1. Os controles passam a existir fisicamente (mas invisíveis) */
 .is-editing .block-controls {
     display: flex;
 }
 
-/* 2. Revela os botões quando o rato passa por cima (Desktop) 
-   OU quando o campo está selecionado a piscar (Mobile e Teclado!) */
 .is-editing .block-wrapper:hover .block-controls,
 .is-editing .block-wrapper:focus-within .block-controls {
     opacity: 1; 

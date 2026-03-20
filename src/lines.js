@@ -2,21 +2,15 @@
  * src/lines.js
  * Módulo responsável por desenhar e atualizar as linhas (SVG) que conectam os nós.
  */
-
 import { state } from './state.js';
 import { getNodeDimensions } from './nodes.js';
 
 const svg = document.getElementById('lines-svg');
 
-/**
- * Limpa o SVG e redesenha todas as linhas e relações com base nas posições atuais dos nós.
- */
 export function drawLines() {
-    svg.innerHTML = ''; // Limpa os desenhos antigos
+    svg.innerHTML = '';
 
-    // 1. Desenhar as linhas normais (Hierarquia Pai -> Filho)
     state.nodes.forEach(node => {
-        // Se o nó estiver oculto, não desenha a linha para ele
         if (node.element.style.display === 'none') {
             return; 
         }
@@ -73,12 +67,9 @@ export function drawLines() {
                 clickablePath.style.cursor = 'pointer';
                 clickablePath.style.pointerEvents = 'all';
                 
-                // TODO: Adicionar os eventos de menu de contexto da linha aqui no futuro
-                // clickablePath.addEventListener('contextmenu', showLineContextMenu);
-                
                 svg.appendChild(clickablePath);
 
-                // C) Os Pontos de Controlo Visuais (Bolinhas)
+                // C) Os Pontos de Controle Visuais (Bolinhas)
                 node.controlPoints.forEach((cp, index) => {
                     const controlPoint = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
                     controlPoint.setAttribute('cx', cp.x + state.viewOffsetX);
@@ -92,12 +83,9 @@ export function drawLines() {
                     el.type === 'control-point' && el.nodeId === node.id && el.id === index
                 );
                 if (isSelected) {
-                    controlPoint.classList.add('selected'); // Adiciona o halo azul!
+                    controlPoint.classList.add('selected');
                 }
-                    
-                    // TODO: Adicionar os eventos de arrastar ponto de controlo no futuro
-                    // controlPoint.addEventListener('mousedown', startLineDrag);
-                    
+  
                     svg.appendChild(controlPoint);
                 });
             }
@@ -146,10 +134,7 @@ export function drawLines() {
     });
 }
 
-// ==========================================
 // FUNÇÕES MATEMÁTICAS PARA PONTOS DE CONTROLO
-// ==========================================
-
 export function getClosestSegmentIndex(node, mouseMapX, mouseMapY) {
     const parentNode = state.nodes.find(n => n.id === node.parentId);
     if (!parentNode) return 0;
@@ -183,7 +168,7 @@ export function getClosestSegmentIndex(node, mouseMapX, mouseMapY) {
         const dist = pointToSegmentDistance(mouseMapX, mouseMapY, points[i].x, points[i].y, points[i+1].x, points[i+1].y);
         if (dist < minDistance) {
             minDistance = dist;
-            bestIndex = i; // Guarda o índice perfeito para inserir a curva!
+            bestIndex = i;
         }
     }
     return bestIndex;

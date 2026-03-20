@@ -9,7 +9,6 @@ export function initProjectFeatures() {
     const cancelBtn = document.getElementById('cancel-new-project-btn');
 
     if (newProjectBtn && confirmModal) {
-        // Abre o modal quando clica em Novo Projeto
         newProjectBtn.addEventListener('click', () => {
             confirmModal.style.display = 'flex';
         });
@@ -64,18 +63,14 @@ export function initProjectFeatures() {
         state.projectData.date = dateInput ? dateInput.value : '';
         state.projectData.description = descInput ? descInput.value : '';
         
-        // 👇 TÉCNICA DE DEBOUNCE 👇
-        // Limpa o temporizador antigo se o utilizador continuar a digitar
         clearTimeout(saveTimeout);
         
-        // Cria um novo temporizador: Grava no LocalStorage 500ms depois de parar de digitar!
         saveTimeout = setTimeout(() => {
             saveMindMap();
             console.log("💾 Detalhes do projeto guardados automaticamente!");
         }, 500);
     }
 
-    // Escuta as alterações enquanto o utilizador escreve
     if (nameInput) nameInput.addEventListener('input', saveProjectData);
     if (authorInput) authorInput.addEventListener('input', saveProjectData);
     if (dateInput) dateInput.addEventListener('input', saveProjectData);

@@ -13,7 +13,8 @@ import { initKeyboard } from './keyboard.js';
 import { initProjectFeatures, populateProjectUI } from './project.js';
 import { initExportFeatures } from './export.js';
 import { initRichText } from './richText.js';
-import { initComments, updateCommentIcon } from './comments.js'; 
+import { initComments, updateCommentIcon } from './comments.js';
+import { initSearch } from './search.js';
 
 function loadMindMap() {
     const savedData = localStorage.getItem('mindmapData');
@@ -25,10 +26,9 @@ function loadMindMap() {
         parsedData.nodes.forEach(n => {
             const newNode = createNode(n.x, n.y, n.parentId, n.text, n.color, n.id, n.controlPoints, n.type, n.lineColor, n.filhosOcultos, n.conteudoOculto, n.textAlign);
             
-            // Se houver comentários na memória, injetamos e LIGAMOS O ÍCONE!
             if (n.comments && n.comments.length > 0) {
                 newNode.comments = n.comments;
-                updateCommentIcon(newNode); // <-- A MÁGICA ACONTECE AQUI!
+                updateCommentIcon(newNode);
             }
         });
         
@@ -52,6 +52,7 @@ async function startApp() {
     initContextMenus();
     initRichText();
     initComments();
+    initSearch();
     
     initProjectFeatures();
     initExportFeatures();

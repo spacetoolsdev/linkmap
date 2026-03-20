@@ -1,7 +1,6 @@
 let currentLang = 'en'; // Padrão
 let translations = {};
 
-// Função para iniciar e carregar o idioma dinamicamente
 export async function initI18n(lang = 'en') {
     currentLang = lang;
     try {
@@ -14,7 +13,6 @@ export async function initI18n(lang = 'en') {
     }
 }
 
-// Procura por {{ chave }} na página e substitui
 export function translatePage() {
     const elements = document.querySelectorAll('*');
 
@@ -39,7 +37,6 @@ export function translatePage() {
         }
     });
 
-    // Traduz os placeholders
     document.querySelectorAll('[placeholder]').forEach(el => {
         if (el.getAttribute('placeholder').includes('{{') && !el.hasAttribute('data-tpl-placeholder')) {
             el.setAttribute('data-tpl-placeholder', el.getAttribute('placeholder'));
@@ -53,7 +50,6 @@ export function translatePage() {
     });
 }
 
-// Muda o idioma e guarda a preferência
 export async function changeLanguage(newLang) {
     if (newLang !== currentLang) {
         await initI18n(newLang);

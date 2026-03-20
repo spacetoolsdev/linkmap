@@ -2,14 +2,9 @@ import { state, saveToHistory, saveMindMap } from './state.js';
 import { startDrag, deselectAll } from './canvas.js';
 import { drawLines } from './lines.js';
 import { enterEditMode } from './richText.js';
-// 👇 NOVA IMPORTAÇÃO DOS COMENTÁRIOS 👇
 import { showCommentBubble, updateCommentIcon } from './comments.js';
 
 const container = document.getElementById('mindmap-container');
-
-// ==========================================
-// FUNÇÕES DE CRIAÇÃO E RENDERIZAÇÃO
-// ==========================================
 
 export function createNode(x, y, parentId = null, text = 'Novo Nó', color = '#333333', id = Date.now(), controlPoints = [], type = 'node', lineColor = null, filhosOcultos = false, conteudoOculto = false, textAlign = 'center') {
     
@@ -37,7 +32,7 @@ export function createNode(x, y, parentId = null, text = 'Novo Nó', color = '#3
     const nodeData = {
         id, x, y, text, parentId, color, controlPoints, type,
         element: newNode,
-        comments: [], // Garante que a lista de comentários começa vazia
+        comments: [],
         lineColor, filhosOcultos, conteudoOculto, textAlign
     };
     
@@ -54,11 +49,9 @@ export function createNode(x, y, parentId = null, text = 'Novo Nó', color = '#3
     newNode.addEventListener('mousedown', (e) => startDrag(e, nodeData));
     newNode.addEventListener('touchstart', (e) => startDrag(e, nodeData), { passive: false });
 
-    // 👇 OUVINTE DE CLIQUE NO ÍCONE DE COMENTÁRIO 👇
     commentIcon.addEventListener('click', (e) => {
         e.stopPropagation();
         const nodeRect = newNode.getBoundingClientRect();
-        // Abre o balão de comentário (modo leitura)
         showCommentBubble(nodeData, nodeRect.right + 10, nodeRect.top, false);
     });
 
@@ -73,10 +66,7 @@ export function createNode(x, y, parentId = null, text = 'Novo Nó', color = '#3
 
     renderNodeContent(nodeData);
     updateAllCollapseToggles();
-    
-    // 👇 ATUALIZA A VISIBILIDADE DO ÍCONE DE COMENTÁRIO 👇
     updateCommentIcon(nodeData);
-    
     drawLines();
     saveMindMap();
     

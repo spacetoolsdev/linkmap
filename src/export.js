@@ -158,14 +158,11 @@ function saveToPng() {
 
     updateNodePositions();
     drawLines();
-
-    // Tira a fotografia 100ms depois para garantir que o navegador atualizou as posições
-    // Tira a fotografia 100ms depois para garantir que o navegador atualizou as posições
     setTimeout(async () => {
         try {
             // Usa o window.html2canvas para garantir que encontra a biblioteca que adicionámos no HTML
             const canvas = await window.html2canvas(container, {
-                scale: 2, // Retira a foto com o dobro da qualidade!
+                scale: 2,
                 logging: false,
                 useCORS: true,
                 backgroundColor: null,
@@ -190,8 +187,6 @@ function saveToPng() {
             showNotification('Erro', 'Ocorreu um erro ao exportar a imagem. Verifique a consola.');
             
         } finally {
-            // O BLOCO FINALLY GARANTE QUE A TELA NUNCA FICA TRAVADA!
-            // Restaura o mapa ao normal invisivelmente!
             container.style.width = originalContainerStyles.width;
             container.style.height = originalContainerStyles.height;
             container.style.position = originalContainerStyles.position;
@@ -210,4 +205,4 @@ function saveToPng() {
             if (selectionBox) selectionBox.style.display = 'block';
         }
     }, 100);
-} // <-- Fim da função saveToPng
+}

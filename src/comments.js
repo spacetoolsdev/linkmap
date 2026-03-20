@@ -2,7 +2,6 @@
  * src/comments.js
  * Módulo responsável pelo sistema de comentários nos nós.
  */
-
 import { state, saveMindMap, saveToHistory } from './state.js';
 
 const commentBubble = document.getElementById('comment-bubble');
@@ -20,10 +19,8 @@ let editingCommentId = null;
 export function initComments() {
     console.log("✅ Sistema de Comentários Inicializado!");
 
-    // Tornar o balão de comentários arrastável
     makeDraggable(commentBubble);
 
-    // 1. Botão "Novo Comentário" (quando já existem comentários)
     newCommentBtn?.addEventListener('click', () => {
         addCommentForm.style.display = 'block';
         newCommentBtn.style.display = 'none';
@@ -31,7 +28,6 @@ export function initComments() {
         editingCommentId = null;
     });
 
-    // 2. Botão "Salvar Comentário"
     saveCommentBtn?.addEventListener('click', () => {
         if (!activeNodeForComments) return;
 
@@ -41,7 +37,6 @@ export function initComments() {
         if (text === '') return;
 
         if (editingCommentId) {
-            // Editando existente
             const commentToEdit = activeNodeForComments.comments.find(c => c.id === editingCommentId);
             if (commentToEdit) {
                 commentToEdit.author = author;
@@ -49,13 +44,11 @@ export function initComments() {
             }
             editingCommentId = null;
         } else {
-            // Criando novo
             const newComment = {
                 id: Date.now(),
                 author: author,
                 text: text
             };
-            // Garante que o array existe
             if (!activeNodeForComments.comments) activeNodeForComments.comments = [];
             activeNodeForComments.comments.push(newComment);
         }
@@ -70,14 +63,12 @@ export function initComments() {
         newCommentBtn.style.display = 'block';
     });
 
-    // 3. Ações nos Comentários (Editar, Responder, Excluir) via Delegação de Eventos
     commentsList?.addEventListener('click', (e) => {
         if (!activeNodeForComments) return;
 
         const target = e.target;
         const commentId = parseInt(target.getAttribute('data-id'));
 
-        // EXCLUIR
         if (target.classList.contains('delete-comment')) {
             e.preventDefault();
             activeNodeForComments.comments = activeNodeForComments.comments.filter(c => c.id !== commentId);
@@ -87,7 +78,6 @@ export function initComments() {
             saveToHistory();
         }
         
-        // EDITAR
         if (target.classList.contains('edit-comment')) {
             e.preventDefault();
             const commentToEdit = activeNodeForComments.comments.find(c => c.id === commentId);
@@ -100,7 +90,6 @@ export function initComments() {
             }
         }
         
-        // RESPONDER
         if (target.classList.contains('reply-comment')) {
             e.preventDefault();
             const commentToReply = activeNodeForComments.comments.find(c => c.id === commentId);
@@ -114,7 +103,6 @@ export function initComments() {
         }
     });
 
-    // 4. Fechar o balão ao clicar fora
     document.addEventListener('mousedown', (e) => {
         if (commentBubble.style.display === 'flex' && !commentBubble.contains(e.target) && !e.target.closest('.comment-icon') && !e.target.closest('#add-comment-btn')) {
             commentBubble.style.display = 'none';
@@ -123,14 +111,9 @@ export function initComments() {
     });
 }
 
-// ==========================================
-// FUNÇÕES DE INTERFACE (Exportadas para uso nos Nós)
-// ==========================================
-
 export function showCommentBubble(nodeData, x, y, showForm = true) {
     activeNodeForComments = nodeData;
     
-    // Garante que o array de comentários existe
     if (!activeNodeForComments.comments) activeNodeForComments.comments = [];
 
     commentBubble.style.display = 'flex';
@@ -145,7 +128,6 @@ export function showCommentBubble(nodeData, x, y, showForm = true) {
         newCommentBtn.style.display = 'block';
     }
     
-    // Puxa o nome do autor do projeto, se existir
     commentAuthorInput.value = projectAuthorInput?.value || 'Jefferson';
     commentTextInput.value = '';
     editingCommentId = null;
@@ -184,7 +166,6 @@ export function updateCommentIcon(nodeData) {
     }
 }
 
-// Lógica de arrastar reaproveitada
 function makeDraggable(menu) {
     const handle = menu.querySelector('.context-menu-header') || menu;
     if (!handle) return;

@@ -2,13 +2,11 @@
  * src/contextMenu.js
  * Módulo para gerir os Menus de Contexto (Botão direito do rato)
  */
-
 import { state, saveToHistory, saveMindMap } from './state.js';
 import { createNode, deleteElement, toggleChildrenVisibility, toggleNodeContent, requestDeleteNode } from './nodes.js';
 import { deselectAll, startRelatingMode } from './canvas.js';
 import { drawLines, getClosestSegmentIndex } from './lines.js';
 import { enterEditMode } from './richText.js';
-// 👇 NOVA IMPORTAÇÃO DOS COMENTÁRIOS 👇
 import { showCommentBubble } from './comments.js';
 
 const containerMenu = document.getElementById('container-context-menu');
@@ -29,8 +27,6 @@ const lineColorPicker = document.getElementById('line-color-picker');
 const addControlPointBtn = document.getElementById('add-control-point-btn');
 const deleteControlPointBtn = document.getElementById('delete-control-point-btn');
 const createNodeFromCPBtn = document.getElementById('create-node-from-cp-btn');
-
-// 👇 NOVO BOTÃO DECLARADO 👇
 const addCommentBtn = document.getElementById('add-comment-btn');
 
 let lastRightClickPos = { x: 0, y: 0 };
@@ -80,13 +76,10 @@ export function initContextMenus() {
     // ==========================================
     // AÇÕES DOS BOTÕES DOS MENUS
     // ==========================================
-    
-    // 👇 ADICIONAR COMENTÁRIO VIA CLIQUE DIREITO 👇
     if (addCommentBtn) {
         addCommentBtn.addEventListener('click', () => {
             if (selectedElementForContext) {
                 const nodeRect = selectedElementForContext.element.getBoundingClientRect();
-                // true = Mostrar o formulário imediatamente para escrever
                 showCommentBubble(selectedElementForContext, nodeRect.right + 10, nodeRect.top, true);
             }
             hideAllMenus();

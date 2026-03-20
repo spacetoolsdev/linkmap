@@ -2,14 +2,14 @@
  * src/canvas.js
  */
 import { state, saveToHistory, saveMindMap } from './state.js';
-import { updateNodePositions, getNodeDimensions } from './nodes.js'; // <-- Adicionámos getNodeDimensions
-import { drawLines, getClosestSegmentIndex } from './lines.js'; // <-- ATUALIZADO 
+import { updateNodePositions, getNodeDimensions } from './nodes.js';
+import { drawLines, getClosestSegmentIndex } from './lines.js';
 
 const container = document.getElementById('mindmap-container');
 const svg = document.getElementById('lines-svg');
 
 export let isDraggingNode = false;
-export let isRelating = false; // <-- NOVO: Modo de criar relação ativa
+export let isRelating = false;
 export let isDraggingControlPoint = false;
 
 let isPanning = false;
@@ -23,8 +23,6 @@ let selectionBox = null;
 let startSelectionX = 0;
 let startSelectionY = 0;
 let activeControlPointInfo = null;
-
-// Variáveis para a Linha Temporária de Relação
 let relationSourceNode = null;
 let tempLine = null;
 
@@ -61,7 +59,6 @@ function handleDoubleClick(e) {
             
             if (!node.controlPoints) node.controlPoints = [];
             
-            // 👇 A MÁGICA ACONTECE AQUI 👇
             const insertIndex = getClosestSegmentIndex(node, cpX, cpY);
             node.controlPoints.splice(insertIndex, 0, { x: cpX, y: cpY });
             
@@ -78,7 +75,7 @@ function handleDoubleClick(e) {
 export function startRelatingMode(nodeData) {
     isRelating = true;
     relationSourceNode = nodeData;
-    container.style.cursor = 'crosshair'; // O cursor muda para uma mira!
+    container.style.cursor = 'crosshair';
     
     // Cria uma linha SVG invisível inicialmente
     tempLine = document.createElementNS('http://www.w3.org/2000/svg', 'path');
@@ -251,7 +248,6 @@ function handlePointerMove(e) {
         drawLines(); 
         
     } else if (isSelecting && selectionBox) {
-        // ... (código de seleção contínua mantido)
         normalizeEvent(e);
         const containerRect = container.getBoundingClientRect();
         const coords = getEventClientCoordinates(e);
@@ -270,7 +266,7 @@ function handlePointerMove(e) {
 
         } else if (isDraggingControlPoint && activeControlPointInfo) {
         // ==========================================
-        // NOVA LÓGICA: Movimento do Ponto de Controlo
+        // NOVA LÓGICA: Movimento do Ponto de Controle
         // ==========================================
         normalizeEvent(e);
         const coords = getEventClientCoordinates(e);
