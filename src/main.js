@@ -15,6 +15,8 @@ import { initExportFeatures } from './export.js';
 import { initRichText } from './richText.js';
 import { initComments, updateCommentIcon } from './comments.js';
 import { initSearch } from './search.js';
+import { initTooltips } from './tooltip.js';
+import { initHelp } from './help.js';
 
 function loadMindMap() {
     const savedData = localStorage.getItem('mindmapData');
@@ -53,6 +55,8 @@ async function startApp() {
     initRichText();
     initComments();
     initSearch();
+    initTooltips();
+    initHelp();
     
     initProjectFeatures();
     initExportFeatures();

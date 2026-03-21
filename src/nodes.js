@@ -14,6 +14,7 @@ export function createNode(x, y, parentId = null, text = 'Novo Nó', color = '#3
     const commentIcon = document.createElement('span');
     commentIcon.classList.add('comment-icon');
     commentIcon.innerHTML = '<i class="fa-solid fa-comment"></i>';
+    commentIcon.setAttribute('data-tooltip', 'Comentários'); 
     newNode.appendChild(commentIcon);
     
     const collapseToggle = document.createElement('div');
@@ -51,8 +52,16 @@ export function createNode(x, y, parentId = null, text = 'Novo Nó', color = '#3
 
     commentIcon.addEventListener('click', (e) => {
         e.stopPropagation();
-        const nodeRect = newNode.getBoundingClientRect();
-        showCommentBubble(nodeData, nodeRect.right + 10, nodeRect.top, false);
+        const bubble = document.getElementById('comment-bubble');
+        
+        if (bubble && bubble.style.display === 'flex' && bubble.getAttribute('data-active-node') === String(nodeData.id)) {
+            bubble.style.display = 'none';
+            bubble.removeAttribute('data-active-node');
+        } else {
+            const nodeRect = newNode.getBoundingClientRect();
+            showCommentBubble(nodeData, nodeRect.right + 10, nodeRect.top, false);
+            if (bubble) bubble.setAttribute('data-active-node', nodeData.id); 
+        }
     });
 
     collapseToggle.addEventListener('click', (e) => {
@@ -158,7 +167,6 @@ export function updateAllCollapseToggles() {
 // ==========================================
 // FUNÇÕES DE EXCLUSÃO
 // ==========================================
-
 export function deleteElement(elementIdToDelete) {
     const elementToDelete = state.nodes.find(n => n.id === elementIdToDelete);
     
@@ -195,7 +203,6 @@ export function deleteElement(elementIdToDelete) {
 // ==========================================
 // MODAL DE CONFIRMAÇÃO DE EXCLUSÃO
 // ==========================================
-
 let nodeToDeleteFromContext = null;
 
 export function requestDeleteNode(nodeId = null) {

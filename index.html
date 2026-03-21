@@ -1,19 +1,22 @@
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LinkMap</title>
-    
+
     <link rel="icon" href="/favicon-light.svg" media="(prefers-color-scheme: light)" type="image/svg+xml">
     <link rel="icon" href="/favicon.svg" media="(prefers-color-scheme: dark)" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-    <link rel="stylesheet" href="/src/style.css"> 
+    <link rel="stylesheet" href="/src/style.css">
 </head>
+
 <body>
     <div id="loading-screen">
         <div class="loader-spinner"></div>
@@ -33,17 +36,19 @@
                     <button id="redo-btn" data-i18n="btn_redo">Refazer (Ctrl + Y)</button>
                 </div>
             </div>
-            
+
             <div class="dropdown">
                 <button class="dropbtn" data-i18n="menu_project">Projeto</button>
                 <div class="dropdown-content dropdown-projeto">
-                    <div class="project-field-wrapper"> 
+                    <div class="project-field-wrapper">
                         <label for="project-name" data-i18n="label_project_name">Nome do projeto:</label>
-                        <input type="text" id="project-name" data-i18n-placeholder="placeholder_project_name" placeholder="Ex: Planejamento de Marketing">
+                        <input type="text" id="project-name" data-i18n-placeholder="placeholder_project_name"
+                            placeholder="Ex: Planejamento de Marketing">
                     </div>
                     <div class="project-field-wrapper">
                         <label for="project-author" data-i18n="label_project_author">Autor:</label>
-                        <input type="text" id="project-author" data-i18n-placeholder="placeholder_project_author" placeholder="Nome">
+                        <input type="text" id="project-author" data-i18n-placeholder="placeholder_project_author"
+                            placeholder="Nome">
                     </div>
                     <div class="project-field-wrapper">
                         <label for="project-date" data-i18n="label_project_date">Data:</label>
@@ -51,11 +56,12 @@
                     </div>
                     <div class="project-field-wrapper">
                         <label for="project-description" data-i18n="label_project_description">Descrição:</label>
-                        <textarea id="project-description" data-i18n-placeholder="placeholder_project_description" placeholder="Uma breve descrição do projeto..."></textarea>
+                        <textarea id="project-description" data-i18n-placeholder="placeholder_project_description"
+                            placeholder="Uma breve descrição do projeto..."></textarea>
                     </div>
                 </div>
             </div>
-            
+
             <div class="dropdown">
                 <button class="dropbtn" data-i18n="menu_save">Salvar</button>
                 <div class="dropdown-content">
@@ -65,15 +71,16 @@
                     <input type="file" id="import-file-input" style="display: none;" accept=".json">
                 </div>
             </div>
-            
+
             <div class="dropdown">
                 <button class="dropbtn" data-i18n="menu_search">Busca</button>
                 <div class="dropdown-content">
-                    <input type="text" id="search-input" data-i18n-placeholder="placeholder_search_input" placeholder="Buscar texto no mapa..." />
+                    <input type="text" id="search-input" data-i18n-placeholder="placeholder_search_input"
+                        placeholder="Buscar texto no mapa..." />
                     <ul id="search-results"></ul>
                 </div>
             </div>
-            
+
             <div class="dropdown">
                 <button id="info-btn" class="dropbtn" data-i18n="menu_info">Informações</button>
                 <div class="dropdown-content">
@@ -88,8 +95,8 @@
                     <span class="dropdown-label" data-i18n="label_theme">Tema:</span>
                     <button id="theme-light-btn" data-i18n="theme_light_btn">Claro</button>
                     <button id="theme-dark-btn" data-i18n="theme_dark_btn">Escuro</button>
-                    
-                    <div class="dropdown-divider"></div> 
+
+                    <div class="dropdown-divider"></div>
 
                     <span class="dropdown-label" data-i18n="label_language">Idioma:</span>
                     <button id="lang-pt-btn" data-lang="pt">Português</button>
@@ -97,7 +104,7 @@
                 </div>
             </div>
         </div>
-        
+
         <button id="hamburger-btn" class="hamburger">
             <span class="hamburger-line"></span>
             <span class="hamburger-line"></span>
@@ -114,25 +121,30 @@
             <i class="fa-solid fa-arrows-up-down-left-right context-menu-drag-icon"></i>
         </div>
         <div class="toolbar-content">
-            <span class="toolbar-label" data-i18n="toolbar_formatting">Formatação:</span>
             <div class="toolbar-buttons-group">
-                <button id="toolbar-title-btn" data-i18n-title="tooltip_title"><i class="fa-solid fa-heading"></i></button>
-                <button id="toolbar-paragraph-btn" data-tooltip="Adicionar Parágrafo"><i class="fa-solid fa-paragraph"></i></button>
-                <button id="toolbar-checkbox-btn" data-i18n-title="tooltip_checkbox"><i class="fa-solid fa-square-check"></i></button>
-                <button id="toolbar-divider-btn" data-tooltip="Adicionar Divisor"><i class="fa-solid fa-minus"></i></button>
-                <button id="toolbar-bold-btn" data-i18n-title="tooltip_bold"><i class="fa-solid fa-bold"></i></button>
-                <button id="toolbar-italic-btn" data-i18n-title="tooltip_italic"><i class="fa-solid fa-italic"></i></button>
-                <button id="toolbar-underline-btn" data-i18n-title="tooltip_underline"><i class="fa-solid fa-underline"></i></button>
-                <button id="toolbar-link-toggle-btn" data-i18n-title="tooltip_link_add"><i class="fa-solid fa-link"></i></button>
+                <button id="toolbar-title-btn" data-tooltip="Adicionar Título"><i
+                        class="fa-solid fa-heading"></i></button>
+                <button id="toolbar-paragraph-btn" data-tooltip="Adicionar Parágrafo"><i
+                        class="fa-solid fa-paragraph"></i></button>
+                <button id="toolbar-checkbox-btn" data-tooltip="Adicionar Tarefa"><i
+                        class="fa-solid fa-square-check"></i></button>
+                <button id="toolbar-divider-btn" data-tooltip="Adicionar Divisor"><i
+                        class="fa-solid fa-minus"></i></button>
+                <button id="toolbar-bold-btn" data-tooltip="Negrito"><i class="fa-solid fa-bold"></i></button>
+                <button id="toolbar-italic-btn" data-tooltip="Itálico"><i class="fa-solid fa-italic"></i></button>
+                <button id="toolbar-underline-btn" data-tooltip="Sublinhado"><i
+                        class="fa-solid fa-underline"></i></button>
+                <button id="toolbar-link-toggle-btn" data-tooltip="Adicionar Link"><i
+                        class="fa-solid fa-link"></i></button>
 
                 <div class="toolbar-color-picker-wrapper">
-                    <input type="color" id="toolbar-color-picker" value="#ffffff" data-i18n-title="tooltip_color_text">
+                    <input type="color" id="toolbar-color-picker" value="#ffffff" data-tooltip="Cor do Texto">
                     <label for="toolbar-color-picker">
                         <i class="fa-solid fa-palette"></i>
                     </label>
                 </div>
 
-                <button id="toolbar-finish-editing-btn" data-i18n-title="tooltip_finish_editing">
+                <button id="toolbar-finish-editing-btn" data-tooltip="Concluir Edição">
                     <i class="fa-solid fa-check"></i>
                 </button>
 
@@ -147,13 +159,7 @@
         </div>
         <label for="color-picker" data-i18n="context_color_node">Cor do nó:</label>
         <input type="color" id="color-picker" value="#333333" class="context-menu-color-picker">
-        <div class="context-menu-divider"></div>
-        <label data-i18n="context_align_text">Alinhamento do texto:</label>
-        <div class="context-menu-align-group">
-            <button id="align-left-btn" data-i18n-title="tooltip_align_left"><i class="fa-solid fa-align-left"></i></button>
-            <button id="align-center-btn" data-i18n-title="tooltip_align_center"><i class="fa-solid fa-align-center"></i></button>
-            <button id="align-right-btn" data-i18n-title="tooltip_align_right"><i class="fa-solid fa-align-right"></i></button>
-        </div>
+        
         <div class="context-menu-divider"></div>
         <button id="edit-node-btn" data-i18n="context_edit_node">Editar nó</button>
         <button id="add-comment-btn" data-i18n="context_comment">Comentar</button>
@@ -205,10 +211,12 @@
         </div>
         <div id="comments-list"></div>
         <div id="add-comment-form">
-            <label for="comment-author" data-i18n="modal_comment_author_label">Autor:</label> 
-            <input type="text" id="comment-author" data-i18n-placeholder="modal_comment_placeholder_author" placeholder="Seu nome">
-            <label for="comment-text" data-i18n="modal_comment_text_label">Comentário:</label> 
-            <textarea id="comment-text" data-i18n-placeholder="modal_comment_placeholder_text" placeholder="Escreva seu comentário aqui..."></textarea>
+            <label for="comment-author" data-i18n="modal_comment_author_label">Autor:</label>
+            <input type="text" id="comment-author" data-i18n-placeholder="modal_comment_placeholder_author"
+                placeholder="Seu nome">
+            <label for="comment-text" data-i18n="modal_comment_text_label">Comentário:</label>
+            <textarea id="comment-text" data-i18n-placeholder="modal_comment_placeholder_text"
+                placeholder="Escreva seu comentário aqui..."></textarea>
             <button id="save-comment-btn" data-i18n="btn_save">Salvar</button>
         </div>
         <button id="new-comment-btn" data-i18n="btn_new_comment">Novo comentário</button>
@@ -217,10 +225,13 @@
     <div id="confirmation-modal" class="modal-overlay">
         <div class="modal-content">
             <h2 data-i18n="modal_confirm_action_title">Confirmar ação</h2>
-            <p data-i18n="modal_confirm_action_message">Tem a certeza de que deseja iniciar um novo projeto? Todas as alterações não salvas serão perdidas.</p>
+            <p data-i18n="modal_confirm_action_message">Tem a certeza de que deseja iniciar um novo projeto? Todas as
+                alterações não salvas serão perdidas.</p>
             <div class="modal-buttons">
-                <button id="confirm-new-project-btn" class="modal-btn confirm-btn" data-i18n="modal_confirm">Confirmar</button>
-                <button id="cancel-new-project-btn" class="modal-btn cancel-btn" data-i18n="modal_cancel">Cancelar</button>
+                <button id="confirm-new-project-btn" class="modal-btn confirm-btn"
+                    data-i18n="modal_confirm">Confirmar</button>
+                <button id="cancel-new-project-btn" class="modal-btn cancel-btn"
+                    data-i18n="modal_cancel">Cancelar</button>
             </div>
         </div>
     </div>
@@ -228,10 +239,13 @@
     <div id="delete-node-modal" class="modal-overlay">
         <div class="modal-content">
             <h2 data-i18n="modal_confirm_delete_title">Confirmar exclusão</h2>
-            <p data-i18n="modal_confirm_delete_message">Tem a certeza de que deseja excluir este nó? Os nós filhos serão ligados ao "nó avô".</p>
+            <p data-i18n="modal_confirm_delete_message">Tem a certeza de que deseja excluir este nó? Os nós filhos serão
+                ligados ao "nó avô".</p>
             <div class="modal-buttons">
-                <button id="confirm-delete-node-btn" class="modal-btn confirm-btn" data-i18n="modal_confirm">Confirmar</button>
-                <button id="cancel-delete-node-btn" class="modal-btn cancel-btn" data-i18n="modal_cancel">Cancelar</button>
+                <button id="confirm-delete-node-btn" class="modal-btn confirm-btn"
+                    data-i18n="modal_confirm">Confirmar</button>
+                <button id="cancel-delete-node-btn" class="modal-btn cancel-btn"
+                    data-i18n="modal_cancel">Cancelar</button>
             </div>
         </div>
     </div>
@@ -239,7 +253,8 @@
     <div id="notification-modal" class="modal-overlay">
         <div class="modal-content">
             <h2 id="notification-title" data-i18n="modal_notification_title_default">Título da notificação</h2>
-            <p id="notification-message" data-i18n="modal_notification_message_default">Mensagem da notificação aqui.</p>
+            <p id="notification-message" data-i18n="modal_notification_message_default">Mensagem da notificação aqui.
+            </p>
             <div class="modal-buttons">
                 <button id="notification-ok-btn" class="modal-btn cancel-btn" data-i18n="btn_ok">OK</button>
             </div>
@@ -249,7 +264,8 @@
     <div id="link-modal" class="modal-overlay">
         <div class="modal-content">
             <h2 id="link-title" data-i18n="modal_link_title">Adicionar/Editar link</h2>
-            <p style="margin-bottom: 15px; color: var(--text-secondary-color);" data-i18n="modal_link_message">Insira o URL completo (ex: https://www.spacetools.dev)</p>
+            <p style="margin-bottom: 15px; color: var(--text-secondary-color);" data-i18n="modal_link_message">Insira o
+                URL completo (ex: https://www.spacetools.dev)</p>
             <input type="text" id="link-url-input" placeholder="https://..." />
             <div class="modal-buttons" style="margin-top: 25px;">
                 <button id="confirm-link-btn" class="modal-btn primary-btn" data-i18n="modal_confirm">Confirmar</button>
@@ -278,10 +294,13 @@
         </div>
     </div>
 
+    
+
     <footer class="rodape-marca-dagua">
         <p data-i18n="footer_copyright">© LinkMap. Space Tools Development. Todos os direitos reservados.</p>
     </footer>
 
     <script type="module" src="/src/main.js"></script>
 </body>
+
 </html>

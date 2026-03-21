@@ -5,6 +5,7 @@
  */
 
 import { state, saveMindMap, saveToHistory } from './state.js';
+import { drawLines } from './lines.js';
 
 const floatingToolbar = document.getElementById('floating-toolbar');
 const linkModal = document.getElementById('link-modal');
@@ -39,6 +40,13 @@ export function initRichText() {
     // ==========================================
     const container = document.getElementById('mindmap-container');
 
+    // Redesenha as linhas em tempo real enquanto o Nó cresce!
+    container.addEventListener('input', (e) => {
+        if (e.target.classList.contains('block-content')) {
+            drawLines();
+        }
+    });
+
     container.addEventListener('keydown', (e) => {
         if (!e.target.classList.contains('block-content')) return;
 
@@ -49,6 +57,10 @@ export function initRichText() {
             const newBlockHTML = createBlockHTML(nextType);
             wrapper.insertAdjacentHTML('afterend', newBlockHTML);
             wrapper.nextElementSibling.querySelector('.block-content').focus();
+            
+            saveMindMap();
+            saveToHistory(); 
+            drawLines();     
         }
 
         if (e.key === 'Backspace' && e.target.textContent === '') {
@@ -57,30 +69,22 @@ export function initRichText() {
             const prevWrapper = wrapper.previousElementSibling;
             const nextWrapper = wrapper.nextElementSibling;
             
-            if (prevWrapper) {
-                const prevContent = prevWrapper.querySelector('.block-content');
-                if (prevContent) {
-                    prevContent.focus();
+            if (prevWrapper || nextWrapper) {
+                const targetContent = prevWrapper ? prevWrapper.querySelector('.block-content') : nextWrapper.querySelector('.block-content');
+                if (targetContent) {
+                    targetContent.focus();
                     const range = document.createRange();
                     const sel = window.getSelection();
-                    range.selectNodeContents(prevContent);
-                    range.collapse(false);
+                    range.selectNodeContents(targetContent);
+                    range.collapse(!prevWrapper);
                     sel.removeAllRanges();
                     sel.addRange(range);
                 }
                 wrapper.remove();
-            } else if (nextWrapper) {
-                const nextContent = nextWrapper.querySelector('.block-content');
-                if (nextContent) {
-                    nextContent.focus();
-                    const range = document.createRange();
-                    const sel = window.getSelection();
-                    range.selectNodeContents(nextContent);
-                    range.collapse(true);
-                    sel.removeAllRanges();
-                    sel.addRange(range);
-                }
-                wrapper.remove();
+                
+                saveMindMap();
+                saveToHistory(); 
+                drawLines();     
             }
         }
     });
@@ -90,12 +94,14 @@ export function initRichText() {
         e.preventDefault();
         const text = (e.originalEvent || e).clipboardData.getData('text/plain');
         document.execCommand('insertText', false, text);
+        
+        saveMindMap();
+        saveToHistory(); 
+        setTimeout(drawLines, 10); 
     });
 
-    // LIDA COM TODOS OS CLIQUES DE BOTÕES DO BLOCO (Remover, Subir, Descer e Checkbox)
     container.addEventListener('click', (e) => {
         
-        // --- Botão de Remover ---
         const removeBtn = e.target.closest('.block-remove-btn');
         if (removeBtn) {
             const editor = removeBtn.closest('.node-text');
@@ -106,6 +112,8 @@ export function initRichText() {
                 editor.querySelector('.block-content').focus();
             }
             saveMindMap();
+            saveToHistory();
+            drawLines();
             return;
         }
 
@@ -117,6 +125,8 @@ export function initRichText() {
             if (prev) {
                 wrapper.parentNode.insertBefore(wrapper, prev);
                 saveMindMap();
+                saveToHistory();
+                drawLines(); 
             }
             return;
         }
@@ -127,14 +137,14 @@ export function initRichText() {
             const wrapper = moveDownBtn.closest('.block-wrapper');
             const next = wrapper.nextElementSibling;
             if (next) {
-                // Insere o elemento atual 'depois' do próximo elemento, invertendo as posições
                 wrapper.parentNode.insertBefore(next, wrapper); 
                 saveMindMap();
+                saveToHistory();
+                drawLines(); 
             }
             return;
         }
 
-        // --- Clique na Checkbox (Fora da Edição) ---
         if (e.target.classList.contains('block-checkbox-ui')) {
             e.target.toggleAttribute('checked');
             saveMindMap();
@@ -220,9 +230,9 @@ function createBlockHTML(type, content = '') {
     // Nova "Cápsula" de Controlos para todos os blocos!
     const controls = `
         <div class="block-controls" contenteditable="false">
-            <button class="block-move-up-btn" title="Mover para Cima"><i class="fa-solid fa-chevron-up"></i></button>
-            <button class="block-move-down-btn" title="Mover para Baixo"><i class="fa-solid fa-chevron-down"></i></button>
-            <button class="block-remove-btn" title="Remover Bloco"><i class="fa-solid fa-xmark"></i></button>
+            <button class="block-move-up-btn" data-tooltip="Mover para Cima"><i class="fa-solid fa-chevron-up"></i></button>
+            <button class="block-move-down-btn" data-tooltip="Mover para Baixo"><i class="fa-solid fa-chevron-down"></i></button>
+            <button class="block-remove-btn" data-tooltip="Remover Bloco"><i class="fa-solid fa-xmark"></i></button>
         </div>
     `;
 
