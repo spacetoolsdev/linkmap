@@ -8,6 +8,13 @@ import { deselectAll, startRelatingMode } from './canvas.js';
 import { drawLines, getClosestSegmentIndex } from './lines.js';
 import { enterEditMode } from './richText.js';
 import { showCommentBubble } from './comments.js';
+import { translations } from './i18n/index.js';
+
+function getDefaultNodeColor() {
+    return getComputedStyle(document.documentElement)
+            .getPropertyValue('--node-bg-color')
+            .trim();
+}
 
 const containerMenu = document.getElementById('container-context-menu');
 const nodeMenu = document.getElementById('context-menu');
@@ -36,7 +43,6 @@ let selectedNodeForLineContext = null;
 let selectedControlPointInfo = null;
 
 export function initContextMenus() {
-    console.log("✅ Menus de contexto inicializados!");
 
     document.addEventListener('click', (e) => {
         if (!e.target.closest('.context-menu')) {
@@ -96,7 +102,7 @@ export function initContextMenus() {
                 ? state.selectedElements[0].id 
                 : null;
                 
-            createNode(clickX, clickY, parentId, "Novo Nó", '#333333');
+            createNode(clickX, clickY, parentId, translations['node_new_default'], getDefaultNodeColor());
             hideAllMenus();
         });
     }
@@ -116,7 +122,7 @@ export function initContextMenus() {
                 const newColor = colorPicker.value;
                 selectedElementForContext.color = newColor;
                 
-                if (newColor && newColor !== '#333333') {
+                if (newColor && newColor.toLowerCase() !== getDefaultNodeColor().toLowerCase()) {
                     selectedElementForContext.element.style.setProperty('--this-node-bg-color', newColor);
                 } else {
                     selectedElementForContext.element.style.removeProperty('--this-node-bg-color');
@@ -231,7 +237,7 @@ export function initContextMenus() {
                 const pontosAntes = node.controlPoints.slice(0, cpIndex);
                 const pontosDepois = node.controlPoints.slice(cpIndex + 1);
                 
-                const newNode = createNode(cp.x, cp.y, node.parentId, "Nova Ideia", '#333333');
+                const newNode = createNode(cp.x, cp.y, node.parentId, translations['node_new_default'], getDefaultNodeColor());
                 
                 node.parentId = newNode.id;
                 
@@ -250,7 +256,6 @@ export function initContextMenus() {
 // ==========================================
 // FUNÇÕES AUXILIARES DE VISUALIZAÇÃO
 // ==========================================
-
 export function hideAllMenus() {
     if (containerMenu) containerMenu.style.display = 'none';
     if (nodeMenu) nodeMenu.style.display = 'none';
@@ -288,15 +293,19 @@ function showNodeMenu(e, nodeElement) {
         nodeMenu.style.left = `${e.clientX}px`;
         nodeMenu.style.top = `${e.clientY}px`;
         
-        colorPicker.value = selectedElementForContext.color === 'var(--node-bg-color)' ? '#333333' : selectedElementForContext.color;
+        colorPicker.value = selectedElementForContext.color === 'var(--node-bg-color)' ? getDefaultNodeColor() : selectedElementForContext.color;
         
         const hasChildren = state.nodes.some(n => n.parentId === selectedElementForContext.id);
         if (toggleChildrenBtn) {
             toggleChildrenBtn.style.display = hasChildren ? 'block' : 'none';
-            toggleChildrenBtn.innerText = selectedElementForContext.filhosOcultos ? "Mostrar Filhos" : "Ocultar Filhos";
+            toggleChildrenBtn.innerText = selectedElementForContext.filhosOcultos 
+                ? translations['context_toggle_children_show'] 
+                : translations['context_toggle_children_hide'];
         }
         if (toggleContentBtn) {
-            toggleContentBtn.innerText = selectedElementForContext.conteudoOculto ? "Mostrar Conteúdo" : "Ocultar Conteúdo";
+            toggleContentBtn.innerText = selectedElementForContext.conteudoOculto 
+                ? translations['context_toggle_content_show'] 
+                : translations['context_toggle_content_hide'];
         }
     }
 }
@@ -332,8 +341,9 @@ function showLineMenu(e, lineElement) {
         contextMenuLine.style.top = `${e.clientY}px`;
         
         if (lineColorPicker) {
-            lineColorPicker.value = selectedNodeForLineContext.lineColor || '#ffffff';
-        }
+            lineColorPicker.value = selectedNodeForLineContext.lineColor || 
+            getComputedStyle(document.documentElement).getPropertyValue('--text-color').trim();
+}
     }
 }
 

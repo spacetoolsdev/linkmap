@@ -7,9 +7,9 @@ import { deleteElement, createNode, requestDeleteNode } from './nodes.js';
 import { deselectAll, isRelating, cancelRelatingMode } from './canvas.js';
 import { drawLines } from './lines.js';
 import { undo, redo } from './history.js';
+import { translations } from './i18n/index.js';
 
 export function initKeyboard() {
-    console.log("✅ Atalhos de teclado inicializados!");
 
     document.addEventListener('keydown', (e) => {
         
@@ -52,8 +52,7 @@ export function initKeyboard() {
                 relEl.classList.add('selected');
                 state.selectedElements.push({ id: relId, element: relEl, type: 'relationship' });
             });
-            
-            console.log(`🎯 Selecionados ${state.selectedElements.length} elementos.`);
+
         }
 
         // ==========================================
@@ -114,7 +113,7 @@ export function initKeyboard() {
             const parentNodeInfo = state.selectedElements[0];
             if (parentNodeInfo.type === 'node') {
                 const parentNode = state.nodes.find(n => n.id === parentNodeInfo.id);
-                const novoFilho = createNode(parentNode.x + 200, parentNode.y + 50, parentNode.id, "Novo Filho");
+                const novoFilho = createNode(parentNode.x + 200, parentNode.y + 50, parentNode.id, translations['node_new_child']);
                 deselectAll();
                 novoFilho.element.classList.add('selected');
                 state.selectedElements.push({ id: novoFilho.id, element: novoFilho.element, type: 'node' });

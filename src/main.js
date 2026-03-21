@@ -22,7 +22,6 @@ function loadMindMap() {
     const savedData = localStorage.getItem('mindmapData');
     
     if (savedData) {
-        console.log("A carregar mapa guardado...");
         const parsedData = JSON.parse(savedData);
         
         parsedData.nodes.forEach(n => {
@@ -36,16 +35,11 @@ function loadMindMap() {
         
         state.relationships = parsedData.relationships || [];
         state.projectData = parsedData.projectData || {};
-        
-    } else {
-        console.log("Novo projeto limpo iniciado.");
     }
 }
 
 async function startApp() {
-    console.log("A iniciar Link Map Pro...");
-
-    const savedLang = localStorage.getItem('mindmapLang') || 'en';
+    // Inicializa o sistema de idiomas (já deteta o idioma do utilizador automaticamente!)
     await initI18n();
 
     initUI();
@@ -78,10 +72,7 @@ async function startApp() {
                 loadingScreen.style.display = 'none';
             }, 400); 
         }
-    }, 1500); 
-
-    document.getElementById('lang-pt-btn')?.addEventListener('click', () => changeLanguage('pt'));
-    document.getElementById('lang-en-btn')?.addEventListener('click', () => changeLanguage('en'));
+    }, 500); 
 }
 
 window.addEventListener('DOMContentLoaded', startApp);

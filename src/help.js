@@ -2,6 +2,7 @@
  * src/help.js
  * Gerencia os modais de Guia de Funcionalidades e Notas da Versão.
  */
+import { translatePage } from './i18n/index.js';
 
 export function initHelp() {
     const infoModal = document.getElementById('info-modal');
@@ -46,24 +47,24 @@ function renderHelpContent() {
     if (guideContainer) {
         guideContainer.innerHTML = `
             <div class="info-content-text">
-                <h3><i class="fa-solid fa-pen-to-square"></i> Editor de Blocos</h3>
+                <h3><i class="fa-solid fa-pen-to-square"></i> {{ help_guide_block_editor }}</h3>
                 <ul>
-                    <li><strong>Criação Flexível:</strong> Use o menu de formatação para adicionar Títulos, Tarefas, Parágrafos e Divisores.</li>
-                    <li><strong>Reorganização:</strong> No modo edição, use as setas para mover blocos para cima ou para baixo.</li>
-                    <li><strong>Links:</strong> Selecione um texto para transformar em hiperligação.</li>
+                    <li><strong>{{ help_guide_creation }}</strong> {{ help_guide_creation_desc }}</li>
+                    <li><strong>{{ help_guide_reorg }}</strong> {{ help_guide_reorg_desc }}</li>
+                    <li><strong>{{ help_guide_links }}</strong> {{ help_guide_links_desc }}</li>
                 </ul>
 
-                <h3><i class="fa-solid fa-mouse-pointer"></i> Seleção e Movimento</h3>
+                <h3><i class="fa-solid fa-mouse-pointer"></i> {{ help_guide_selection }}</h3>
                 <ul>
-                    <li><strong>Seleção Lasso:</strong> Segure <code>Ctrl</code> e arraste para selecionar vários nós ao mesmo tempo.</li>
-                    <li><strong>Arrasto em Grupo:</strong> Mova um nó selecionado para deslocar todo o grupo.</li>
+                    <li><strong>{{ help_guide_lasso }}</strong> {{ help_guide_lasso_desc_1 }} <code>Ctrl</code> {{ help_guide_lasso_desc_2 }}</li>
+                    <li><strong>{{ help_guide_drag }}</strong> {{ help_guide_drag_desc }}</li>
                 </ul>
 
-                <h3><i class="fa-solid fa-keyboard"></i> Atalhos Úteis</h3>
+                <h3><i class="fa-solid fa-keyboard"></i> {{ help_guide_shortcuts }}</h3>
                 <ul>
-                    <li><code>Tab</code>: Cria um nó filho a partir do selecionado.</li>
-                    <li><code>Ctrl + A</code>: Seleciona todos os elementos do mapa.</li>
-                    <li><code>Ctrl + Z / Y</code>: Desfazer e Refazer ações.</li>
+                    <li><code>Tab</code>: {{ help_guide_tab_desc }}</li>
+                    <li><code>Ctrl + A</code>: {{ help_guide_ctrl_a_desc }}</li>
+                    <li><code>Ctrl + Z / Y</code>: {{ help_guide_undo_desc }}</li>
                 </ul>
             </div>
         `;
@@ -72,14 +73,16 @@ function renderHelpContent() {
     if (updatesContainer) {
         updatesContainer.innerHTML = `
             <div class="info-content-text">
-                <h3><i class="fa-solid fa-rocket"></i> Versão 2.0</h3>
+                <h3><i class="fa-solid fa-rocket"></i> {{ help_updates_version }}</h3>
                 <ul>
-                    <li><strong>Novo Editor:</strong> Implementação do sistema de blocos estilo Notion.</li>
-                    <li><strong>Histórico Avançado:</strong> Undo/Redo agora suporta todas as novas interações de blocos.</li>
-                    <li><strong>UI Refinada:</strong> Tooltips inteligentes e menus de contexto arrastáveis.</li>
-                    <li><strong>Performance:</strong> Refatoração completa para módulos ES6 (mais rápido e leve).</li>
+                    <li><strong>{{ help_updates_editor }}</strong> {{ help_updates_editor_desc }}</li>
+                    <li><strong>{{ help_updates_history }}</strong> {{ help_updates_history_desc }}</li>
+                    <li><strong>{{ help_updates_ui }}</strong> {{ help_updates_ui_desc }}</li>
+                    <li><strong>{{ help_updates_perf }}</strong> {{ help_updates_perf_desc }}</li>
                 </ul>
             </div>
         `;
     }
+
+    translatePage();
 }

@@ -67,7 +67,6 @@ export function initProjectFeatures() {
         
         saveTimeout = setTimeout(() => {
             saveMindMap();
-            console.log("💾 Detalhes do projeto guardados automaticamente!");
         }, 500);
     }
 

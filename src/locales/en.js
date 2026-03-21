@@ -65,7 +65,7 @@ export default {
     
     context_container_add_node: "Add new node",
 
-    // --- FLOATING TOOLBAR & TOOLTIPS ---
+    // --- BARRA FLUTUANTE & TOOLTIPS ---
     tooltip_add_title: "Add Title",
     tooltip_add_paragraph: "Add Paragraph",
     tooltip_add_checkbox: "Add Task",
@@ -80,6 +80,14 @@ export default {
     tooltip_move_up: "Move Up",
     tooltip_move_down: "Move Down",
     tooltip_remove_block: "Remove Block",
+
+    tooltip_block_up: "Mover para Cima",
+    tooltip_block_down: "Mover para Baixo",
+    tooltip_block_remove: "Remover Bloco",
+    placeholder_title: "Title...",
+    placeholder_checkbox: "Task...",
+    placeholder_paragraph: "Type here...",
+    
 
     // --- COMMENTS SYSTEM ---
     modal_comments_title: "Comments",
@@ -119,5 +127,53 @@ export default {
     notification_import_success_title: "Import completed",
     notification_import_success_message: "Mind map loaded successfully.",
     notification_import_error_title: "Import error",
-    notification_import_error_message: "The selected file is not valid."
+    notification_import_error_message: "The selected file is not valid.",
+    notification_export_success_message: "Your mind map was saved as",
+    notification_export_error_title: "Export Error",
+    notification_export_error_message: "An error occurred while exporting the image. Check the console.",
+    console_error_import: "Error importing JSON:",
+    console_error_export: "Error generating PNG:",
+
+    // --- FEATURES GUIDE ---
+    help_guide_block_editor: "Block Editor",
+    help_guide_creation: "Flexible Creation:",
+    help_guide_creation_desc: "Use the formatting menu to add Titles, Tasks, Paragraphs, and Dividers.",
+    help_guide_reorg: "Reorganization:",
+    help_guide_reorg_desc: "In edit mode, use the arrows to move blocks up or down.",
+    help_guide_links: "Links:",
+    help_guide_links_desc: "Select a text to transform it into a hyperlink.",
+    
+    help_guide_selection: "Selection and Movement",
+    help_guide_lasso: "Lasso Selection:",
+    help_guide_lasso_desc_1: "Hold",
+    help_guide_lasso_desc_2: "and drag to select multiple nodes at once.",
+    help_guide_drag: "Group Dragging:",
+    help_guide_drag_desc: "Move a selected node to shift the entire group.",
+    
+    help_guide_shortcuts: "Useful Shortcuts",
+    help_guide_tab_desc: "Creates a child node from the selected one.",
+    help_guide_ctrl_a_desc: "Selects all elements on the map.",
+    help_guide_undo_desc: "Undo and Redo actions.",
+
+    // --- RELEASE NOTES ---
+    help_updates_version: "Version 2.0",
+    help_updates_editor: "New Editor:",
+    help_updates_editor_desc: "Implementation of the Notion-style block system.",
+    help_updates_history: "Advanced History:",
+    help_updates_history_desc: "Undo/Redo now supports all new block interactions.",
+    help_updates_ui: "Refined UI:",
+    help_updates_ui_desc: "Smart tooltips and draggable context menus.",
+    help_updates_perf: "Performance:",
+    help_updates_perf_desc: "Complete refactoring to ES6 modules (faster and lighter).",
+
+    // --- keybod.js ---
+    node_new_child: "New Child Node",
+
+    // --- nodes.js ---
+    tooltip_comments: "Comments",
+    tooltip_collapse: "Hide children",
+    tooltip_expand: "Show children",
+
+    // --- SEARCH ---
+    search_no_results: "No results found.",
 };

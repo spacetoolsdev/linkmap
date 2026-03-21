@@ -81,6 +81,13 @@ export default {
     tooltip_move_down: "Mover para Baixo",
     tooltip_remove_block: "Remover Bloco",
 
+    tooltip_block_up: "Mover para Cima",
+    tooltip_block_down: "Mover para Baixo",
+    tooltip_block_remove: "Remover Bloco",
+    placeholder_title: "Título...",
+    placeholder_checkbox: "Tarefa...",
+    placeholder_paragraph: "Escreva aqui...",
+
     // --- SISTEMA DE COMENTÁRIOS ---
     modal_comments_title: "Comentários",
     modal_comment_author_label: "Autor:",
@@ -119,5 +126,54 @@ export default {
     notification_import_success_title: "Importação concluída",
     notification_import_success_message: "Mapa mental carregado com sucesso.",
     notification_import_error_title: "Erro de importação",
-    notification_import_error_message: "O arquivo selecionado não é válido."
+    notification_import_error_message: "O arquivo selecionado não é válido.",
+
+    notification_export_success_message: "O seu mapa mental foi salvo como",
+    notification_export_error_title: "Erro de exportação",
+    notification_export_error_message: "Ocorreu um erro ao exportar a imagem. Verifique a consola.",
+    console_error_import: "Erro ao importar JSON:",
+    console_error_export: "Erro ao gerar PNG:",
+
+    // --- GUIA DE FUNCIONALIDADES ---
+    help_guide_block_editor: "Editor de Blocos",
+    help_guide_creation: "Criação Flexível:",
+    help_guide_creation_desc: "Use o menu de formatação para adicionar Títulos, Tarefas, Parágrafos e Divisores.",
+    help_guide_reorg: "Reorganização:",
+    help_guide_reorg_desc: "No modo edição, use as setas para mover blocos para cima ou para baixo.",
+    help_guide_links: "Links:",
+    help_guide_links_desc: "Selecione um texto para transformar em hiperligação.",
+    
+    help_guide_selection: "Seleção e Movimento",
+    help_guide_lasso: "Seleção Lasso:",
+    help_guide_lasso_desc_1: "Segure",
+    help_guide_lasso_desc_2: "e arraste para selecionar vários nós ao mesmo tempo.",
+    help_guide_drag: "Arrasto em Grupo:",
+    help_guide_drag_desc: "Mova um nó selecionado para deslocar todo o grupo.",
+    
+    help_guide_shortcuts: "Atalhos Úteis",
+    help_guide_tab_desc: "Cria um nó filho a partir do selecionado.",
+    help_guide_ctrl_a_desc: "Seleciona todos os elementos do mapa.",
+    help_guide_undo_desc: "Desfazer e Refazer ações.",
+
+    // --- NOTAS DA VERSÃO ---
+    help_updates_version: "Versão 2.0",
+    help_updates_editor: "Novo Editor:",
+    help_updates_editor_desc: "Implementação do sistema de blocos estilo Notion.",
+    help_updates_history: "Histórico Avançado:",
+    help_updates_history_desc: "Undo/Redo agora suporta todas as novas interações de blocos.",
+    help_updates_ui: "UI Refinada:",
+    help_updates_ui_desc: "Tooltips inteligentes e menus de contexto arrastáveis.",
+    help_updates_perf: "Performance:",
+    help_updates_perf_desc: "Refatoração completa para módulos ES6 (mais rápido e leve).",
+
+    // --- keybod.js ---
+    node_new_child: "Novo Filho",
+
+    // --- nodes.js ---
+    tooltip_comments: "Comentários",
+    tooltip_collapse: "Ocultar filhos",
+    tooltip_expand: "Mostrar filhos",
+
+    // --- PESQUISA ---
+    search_no_results: "Nenhum resultado encontrado.",
 };

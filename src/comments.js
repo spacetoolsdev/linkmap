@@ -3,6 +3,7 @@
  * Módulo responsável pelo sistema de comentários nos nós.
  */
 import { state, saveMindMap, saveToHistory } from './state.js';
+import { translatePage } from './i18n/index.js';
 
 const commentBubble = document.getElementById('comment-bubble');
 const commentAuthorInput = document.getElementById('comment-author');
@@ -29,7 +30,7 @@ export function initComments() {
     saveCommentBtn?.addEventListener('click', () => {
         if (!activeNodeForComments) return;
 
-        const author = commentAuthorInput.value.trim() || 'Usuário';
+        const author = commentAuthorInput.value.trim() || 'User';
         const text = commentTextInput.value.trim();
         
         if (text === '') return;
@@ -126,7 +127,7 @@ export function showCommentBubble(nodeData, x, y, showForm = true) {
         newCommentBtn.style.display = 'block';
     }
     
-    commentAuthorInput.value = projectAuthorInput?.value || 'Jefferson';
+    commentAuthorInput.value = projectAuthorInput?.value || ''; 
     commentTextInput.value = '';
     editingCommentId = null;
     
@@ -139,17 +140,20 @@ function renderComments() {
         activeNodeForComments.comments.forEach(comment => {
             const commentDiv = document.createElement('div');
             commentDiv.classList.add('comment-item');
+            
             commentDiv.innerHTML = `
                 <div class="comment-author">${comment.author}</div>
                 <div class="comment-text">${comment.text}</div>
                 <div class="comment-actions">
-                    <a href="#" class="edit-comment" data-id="${comment.id}">Editar</a>
-                    <a href="#" class="reply-comment" data-id="${comment.id}">Responder</a>
-                    <a href="#" class="delete-comment" data-id="${comment.id}">Excluir</a>
+                    <a href="#" class="edit-comment" data-id="${comment.id}">{{ comment_edit }}</a>
+                    <a href="#" class="reply-comment" data-id="${comment.id}">{{ comment_reply }}</a>
+                    <a href="#" class="delete-comment" data-id="${comment.id}">{{ comment_delete }}</a>
                 </div>
             `;
             commentsList.appendChild(commentDiv);
         });
+        
+        translatePage();
     }
 }
 

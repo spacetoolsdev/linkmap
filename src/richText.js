@@ -6,6 +6,7 @@
 
 import { state, saveMindMap, saveToHistory } from './state.js';
 import { drawLines } from './lines.js';
+import { translations } from './i18n/index.js';
 
 const floatingToolbar = document.getElementById('floating-toolbar');
 const linkModal = document.getElementById('link-modal');
@@ -17,8 +18,6 @@ let activeSelectionRange = null;
 let isOpeningModal = false;
 
 export function initRichText() {
-    console.log("✅ Block Builder Editor Inicializado (Ordenação de Blocos Ativa)!");
-
     // ==========================================
     // 1. BOTÕES UNIVERSAIS
     // ==========================================
@@ -26,7 +25,6 @@ export function initRichText() {
     document.getElementById('toolbar-italic-btn')?.addEventListener('click', () => document.execCommand('italic', false, null));
     document.getElementById('toolbar-underline-btn')?.addEventListener('click', () => document.execCommand('underline', false, null));
     document.getElementById('toolbar-color-picker')?.addEventListener('input', (e) => document.execCommand('foreColor', false, e.target.value));
-
     // ==========================================
     // 2. INSTANCIADORES DE OBJETOS
     // ==========================================
@@ -34,13 +32,11 @@ export function initRichText() {
     document.getElementById('toolbar-checkbox-btn')?.addEventListener('click', () => instantiateBlock('checkbox'));
     document.getElementById('toolbar-paragraph-btn')?.addEventListener('click', () => instantiateBlock('paragraph'));
     document.getElementById('toolbar-divider-btn')?.addEventListener('click', () => instantiateBlock('divider'));
-
     // ==========================================
     // 3. INTELIGÊNCIA GERAL E EVENTOS
     // ==========================================
     const container = document.getElementById('mindmap-container');
 
-    // Redesenha as linhas em tempo real enquanto o Nó cresce!
     container.addEventListener('input', (e) => {
         if (e.target.classList.contains('block-content')) {
             drawLines();
@@ -101,7 +97,6 @@ export function initRichText() {
     });
 
     container.addEventListener('click', (e) => {
-        
         const removeBtn = e.target.closest('.block-remove-btn');
         if (removeBtn) {
             const editor = removeBtn.closest('.node-text');
@@ -117,7 +112,6 @@ export function initRichText() {
             return;
         }
 
-        // --- Botão Mover para Cima ---
         const moveUpBtn = e.target.closest('.block-move-up-btn');
         if (moveUpBtn) {
             const wrapper = moveUpBtn.closest('.block-wrapper');
@@ -131,7 +125,6 @@ export function initRichText() {
             return;
         }
 
-        // --- Botão Mover para Baixo ---
         const moveDownBtn = e.target.closest('.block-move-down-btn');
         if (moveDownBtn) {
             const wrapper = moveDownBtn.closest('.block-wrapper');
@@ -180,10 +173,10 @@ export function initRichText() {
         
         if (icon) {
             if (parentLink) {
-                linkToggleBtn.setAttribute('data-tooltip', 'Remover Link');
+                linkToggleBtn.setAttribute('data-tooltip', translations['tooltip_link_remove']);
                 icon.className = 'fa-solid fa-unlink';
             } else {
-                linkToggleBtn.setAttribute('data-tooltip', 'Adicionar Link');
+                linkToggleBtn.setAttribute('data-tooltip', translations['tooltip_link_add']);
                 icon.className = 'fa-solid fa-link';
             }
         }
@@ -225,14 +218,12 @@ export function initRichText() {
 // ==========================================
 // FUNÇÕES DE CRIAÇÃO E INSTANCIAÇÃO
 // ==========================================
-
 function createBlockHTML(type, content = '') {
-    // Nova "Cápsula" de Controlos para todos os blocos!
     const controls = `
         <div class="block-controls" contenteditable="false">
-            <button class="block-move-up-btn" data-tooltip="Mover para Cima"><i class="fa-solid fa-chevron-up"></i></button>
-            <button class="block-move-down-btn" data-tooltip="Mover para Baixo"><i class="fa-solid fa-chevron-down"></i></button>
-            <button class="block-remove-btn" data-tooltip="Remover Bloco"><i class="fa-solid fa-xmark"></i></button>
+            <button class="block-move-up-btn" data-tooltip="${translations['tooltip_block_up']}"><i class="fa-solid fa-chevron-up"></i></button>
+            <button class="block-move-down-btn" data-tooltip="${translations['tooltip_block_down']}"><i class="fa-solid fa-chevron-down"></i></button>
+            <button class="block-remove-btn" data-tooltip="${translations['tooltip_block_remove']}"><i class="fa-solid fa-xmark"></i></button>
         </div>
     `;
 
@@ -241,7 +232,7 @@ function createBlockHTML(type, content = '') {
     }
 
     let prefix = '';
-    let placeholder = type === 'title' ? 'Título...' : (type === 'checkbox' ? 'Tarefa...' : 'Escreva aqui...');
+    let placeholder = type === 'title' ? translations['placeholder_title'] : (type === 'checkbox' ? translations['placeholder_checkbox'] : translations['placeholder_paragraph']);
     
     if (type === 'checkbox') {
         prefix = `<input type="checkbox" class="block-checkbox-ui">`;
@@ -293,7 +284,6 @@ function instantiateBlock(type) {
 // ==========================================
 // ENTRADA E SAÍDA DO MODO DE EDIÇÃO
 // ==========================================
-
 export function enterEditMode(nodeData) {
     if (!nodeData) return;
     const editor = nodeData.element.querySelector('.node-text');
@@ -303,13 +293,13 @@ export function enterEditMode(nodeData) {
     editor.classList.add('is-editing');
 
     if (!editor.querySelector('.block-wrapper')) {
-        const content = editor.innerHTML === 'Novo Nó' ? '' : editor.innerHTML;
+        const content = editor.innerHTML === translations['node_new_default'] ? '' : editor.innerHTML;
         editor.innerHTML = createBlockHTML('paragraph', content);
     }
 
     if (editor.children.length === 1) {
         const content = editor.querySelector('.block-content');
-        if (content && content.textContent.trim() === 'Novo Nó') {
+        if (content && content.textContent.trim() === translations['node_new_default']) {
             content.textContent = '';
         }
     }
@@ -348,10 +338,10 @@ export function exitEditMode(nodeTextElement) {
     if (remainingWrappers.length === 1) {
         const content = remainingWrappers[0].querySelector('.block-content');
         if (content && content.textContent.trim() === '') {
-            content.textContent = 'Novo Nó';
+            content.textContent = translations['node_new_default'];
         }
     } else if (remainingWrappers.length === 0) {
-        nodeTextElement.innerHTML = createBlockHTML('paragraph', 'Novo Nó');
+        nodeTextElement.innerHTML = createBlockHTML('paragraph', translations['node_new_default']);
         nodeTextElement.querySelector('.block-content').contentEditable = false;
     }
 

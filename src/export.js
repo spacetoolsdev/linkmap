@@ -9,6 +9,7 @@ import { drawLines } from './lines.js';
 import { restoreState } from './history.js';
 import { showNotification } from './ui.js';
 import { populateProjectUI } from './project.js';
+import { translations } from './i18n/index.js';
 
 export function initExportFeatures() {
     const saveJsonBtn = document.getElementById('save-json-btn');
@@ -19,7 +20,6 @@ export function initExportFeatures() {
     if (saveJsonBtn) saveJsonBtn.addEventListener('click', saveToJson);
     if (savePngBtn) savePngBtn.addEventListener('click', saveToPng);
     
-    // O botão do menu apenas simula um clique no <input type="file"> escondido
     if (importJsonBtn && importFileInput) {
         importJsonBtn.addEventListener('click', () => importFileInput.click());
     }
@@ -35,21 +35,21 @@ export function initExportFeatures() {
                     const importedData = event.target.result;
                     const parsedData = JSON.parse(importedData);
                     
-                    // Restaura o mapa usando a nossa função oficial
                     restoreState(parsedData);
-                    
-                    // Atualiza os inputs do projeto com os novos nomes importados
                     populateProjectUI();
-                    
-                    showNotification('notification_import_success_title', 'Mapa importado com sucesso!');
+                    showNotification(
+                        translations['notification_import_success_title'], 
+                        translations['notification_import_success_message']
+                    );
                 } catch (e) {
-                    showNotification('notification_import_error_title', 'Erro ao carregar o ficheiro JSON.');
-                    console.error("Erro ao importar JSON:", e);
+                    showNotification(
+                        translations['notification_import_error_title'], 
+                        translations['notification_import_error_message']
+                    );
+                    console.error(translations['console_error_import'], e);
                 }
             };
             reader.readAsText(file);
-            
-            // Limpa o input para podermos importar o mesmo ficheiro duas vezes seguidas
             e.target.value = '';
         });
     }
@@ -77,7 +77,10 @@ function saveToJson() {
     document.body.removeChild(link);
     URL.revokeObjectURL(url);
     
-    showNotification('notification_export_success_title', `O seu mapa mental foi salvo como "${filename}"!`);
+    showNotification(
+        translations['notification_export_success_title'],
+        `${translations['notification_export_success_message']} "${filename}"!`
+    );
 }
 
 // ==========================================
@@ -122,11 +125,9 @@ function saveToPng() {
     const container = document.getElementById('mindmap-container');
     const body = document.body;
     
-    // Esconde a caixa de seleção azul se existir
     const selectionBox = document.querySelector('.selection-box');
     if (selectionBox) selectionBox.style.display = 'none';
 
-    // Salva os estilos originais para os restaurar no final
     const originalContainerStyles = {
         width: container.style.width, height: container.style.height,
         position: container.style.position, left: container.style.left, top: container.style.top
@@ -137,13 +138,11 @@ function saveToPng() {
     const originalViewOffsetX = state.viewOffsetX;
     const originalViewOffsetY = state.viewOffsetY;
 
-    // Calcula a caixa delimitadora perfeita para não cortar os nós das pontas
     const boundingBox = getBoundingBox();
     const padding = 50;
     const contentWidth = (boundingBox.maxX - boundingBox.minX) + 2 * padding;
     const contentHeight = (boundingBox.maxY - boundingBox.minY) + 2 * padding;
 
-    // Aplica o redimensionamento temporário
     body.style.width = `${contentWidth}px`;
     body.style.height = `${contentHeight}px`;
     body.style.overflow = 'visible';
@@ -160,7 +159,6 @@ function saveToPng() {
     drawLines();
     setTimeout(async () => {
         try {
-            // Usa o window.html2canvas para garantir que encontra a biblioteca que adicionámos no HTML
             const canvas = await window.html2canvas(container, {
                 scale: 2,
                 logging: false,
@@ -180,11 +178,17 @@ function saveToPng() {
             link.download = filename;
             link.click();
             
-            showNotification('Exportação Concluída', `O seu mapa mental foi salvo como "${filename}"!`);
+            showNotification(
+                translations['notification_export_success_title'],
+                `${translations['notification_export_success_message']} "${filename}"!`
+            );
             
         } catch (error) {
-            console.error("Erro ao gerar PNG:", error);
-            showNotification('Erro', 'Ocorreu um erro ao exportar a imagem. Verifique a consola.');
+            console.error(translations['console_error_export'], error);
+            showNotification(
+                translations['notification_export_error_title'], 
+                translations['notification_export_error_message']
+            );
             
         } finally {
             container.style.width = originalContainerStyles.width;

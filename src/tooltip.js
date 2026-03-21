@@ -2,22 +2,23 @@
  * src/tooltip.js
  * Módulo responsável pelos tooltips (balões de dicas) personalizados.
  */
+const customTooltip = document.createElement('div');
+customTooltip.id = 'custom-tooltip';
+let tooltipTimer;
+const tooltipDelay = 70;
+
+export let currentHoveredElement = null;
 
 export function initTooltips() {
-    console.log("✅ Sistema de Tooltips Inicializado!");
-
-    const customTooltip = document.createElement('div');
-    customTooltip.id = 'custom-tooltip';
     document.body.appendChild(customTooltip);
-
-    let tooltipTimer;
-    const tooltipDelay = 70;
 
     // 2. Ouvinte Global para Mostrar o Tooltip
     document.body.addEventListener('mouseover', (e) => {
         const target = e.target.closest('[data-tooltip]');
         if (!target) return;
         
+        currentHoveredElement = target;
+
         const tooltipText = target.getAttribute('data-tooltip');
         if (!tooltipText || tooltipText.trim() === "") return;
 
@@ -40,6 +41,10 @@ export function initTooltips() {
         const target = e.target.closest('[data-tooltip]');
         if (!target) return;
         
+        if (currentHoveredElement === target) {
+            currentHoveredElement = null;
+        }
+
         clearTimeout(tooltipTimer);
         customTooltip.style.opacity = '0';
         
@@ -49,6 +54,16 @@ export function initTooltips() {
              }
         }, 200);
     });
+}
+
+export function refreshTooltipText() {
+    if (currentHoveredElement && customTooltip.style.opacity === '1') {
+        const tooltipText = currentHoveredElement.getAttribute('data-tooltip');
+        if (tooltipText) {
+            customTooltip.textContent = tooltipText;
+            positionTooltip(currentHoveredElement, customTooltip);
+        }
+    }
 }
 
 // 4. Lógica de Matemática e Posicionamento na Tela

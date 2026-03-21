@@ -3,23 +3,34 @@ import { startDrag, deselectAll } from './canvas.js';
 import { drawLines } from './lines.js';
 import { enterEditMode } from './richText.js';
 import { showCommentBubble, updateCommentIcon } from './comments.js';
+import { translations } from './i18n/index.js';
+import { refreshTooltipText } from './tooltip.js';
+
+function getDefaultNodeColor() {
+    return getComputedStyle(document.documentElement).getPropertyValue('--node-bg-color').trim();
+}
 
 const container = document.getElementById('mindmap-container');
 
-export function createNode(x, y, parentId = null, text = 'Novo Nó', color = '#333333', id = Date.now(), controlPoints = [], type = 'node', lineColor = null, filhosOcultos = false, conteudoOculto = false, textAlign = 'center') {
+export function createNode(x, y, parentId = null, text = null, color = null, id = Date.now(), controlPoints = [], type = 'node', lineColor = null, filhosOcultos = false, conteudoOculto = false, textAlign = 'center') {
     
+    const finalNodeText = text || translations['node_new_default'];
+    const finalNodeColor = color || getDefaultNodeColor();
+
     const newNode = document.createElement('div');
     newNode.classList.add('node');
 
     const commentIcon = document.createElement('span');
     commentIcon.classList.add('comment-icon');
     commentIcon.innerHTML = '<i class="fa-solid fa-comment"></i>';
-    commentIcon.setAttribute('data-tooltip', 'Comentários'); 
+
+    commentIcon.setAttribute('data-tooltip', translations['tooltip_comments']); 
     newNode.appendChild(commentIcon);
     
     const collapseToggle = document.createElement('div');
     collapseToggle.classList.add('collapse-toggle');
-    collapseToggle.innerHTML = '−';
+    collapseToggle.innerHTML = filhosOcultos ? '+' : '−';
+    collapseToggle.setAttribute('data-tooltip', filhosOcultos ? translations['tooltip_expand'] : translations['tooltip_collapse']);
     newNode.appendChild(collapseToggle);
 
     const nodeText = document.createElement('div');
@@ -31,7 +42,7 @@ export function createNode(x, y, parentId = null, text = 'Novo Nó', color = '#3
     container.appendChild(newNode);
 
     const nodeData = {
-        id, x, y, text, parentId, color, controlPoints, type,
+        id, x, y, text: finalNodeText, parentId, color: finalNodeColor, controlPoints, type,
         element: newNode,
         comments: [],
         lineColor, filhosOcultos, conteudoOculto, textAlign
@@ -41,8 +52,9 @@ export function createNode(x, y, parentId = null, text = 'Novo Nó', color = '#3
 
     newNode.style.left = `${x + state.viewOffsetX}px`;
     newNode.style.top = `${y + state.viewOffsetY}px`;
-    if (color && color !== '#333333') { 
-        newNode.style.setProperty('--this-node-bg-color', color);
+    
+    if (finalNodeColor && finalNodeColor.toLowerCase() !== getDefaultNodeColor().toLowerCase()) { 
+        newNode.style.setProperty('--this-node-bg-color', finalNodeColor);
     } else {
         newNode.style.removeProperty('--this-node-bg-color'); 
     }
@@ -157,6 +169,8 @@ export function updateAllCollapseToggles() {
             if (children.length > 0) {
                 toggleIcon.style.display = 'flex';
                 toggleIcon.innerHTML = node.filhosOcultos ? '+' : '−';
+                toggleIcon.setAttribute('data-tooltip', node.filhosOcultos ? translations['tooltip_expand'] : translations['tooltip_collapse']);
+                refreshTooltipText();
             } else {
                 toggleIcon.style.display = 'none';
             }

@@ -2,11 +2,10 @@
  * src/i18n/index.js
  */
 
-// Faz o scan automático da pasta locales
 const localeFiles = import.meta.glob('../locales/*.js');
 
-let currentLang = 'en';
-let translations = {};
+export let currentLang = 'en';
+export let translations = {};
 
 function detectLanguage(availableLocales) {
     const saved = localStorage.getItem('mindmapLang');
@@ -47,11 +46,9 @@ export function translatePage() {
         if (el.childNodes.length > 0) {
             el.childNodes.forEach(node => {
                 if (node.nodeType === Node.TEXT_NODE) {
-                    // Guarda o template original com as chaves {{ }} na primeira vez
                     if (node.textContent.includes('{{') && !el.hasAttribute('data-tpl')) {
                         el.setAttribute('data-tpl', node.textContent);
                     }
-                    // Usa o template guardado para injetar a tradução
                     if (el.hasAttribute('data-tpl')) {
                         let text = el.getAttribute('data-tpl');
                         text = text.replace(/\{\{\s*([\w_]+)\s*\}\}/g, (match, key) => {

@@ -25,7 +25,7 @@ body.light-theme {
     --surface-color: #d1d1d1;
     --text-color: #222222;
     --text-secondary-color: #444444;
-    --node-bg-color: #e9e9e9;
+    --node-bg-color: #dbdbdb;
     --node-text-color: #111111;
     --accent-color: #0077cc;
     --accent-color-hover: #0099ff;
@@ -1185,6 +1185,33 @@ body.light-theme .task-line.is-checked .checkbox::after {
 .block-content h3 {
     margin: 0 !important;
     padding: 0 !important;
+}
+
+/* ==========================================
+   PLACEHOLDERS DOS BLOCOS (RICH TEXT)
+========================================== */
+.block-content[data-placeholder]:empty::before {
+    content: attr(data-placeholder);
+    color: var(--text-secondary-color);
+    pointer-events: none;
+    opacity: 0.5;
+    cursor: text;
+    display: block;
+}
+
+/* Quando o navegador "ajuda" inserindo um <br> invisível (muito comum no Chrome) */
+.block-content[data-placeholder]:has(br:only-child)::before {
+    content: attr(data-placeholder);
+    color: var(--text-secondary-color);
+    pointer-events: none;
+    opacity: 0.5;
+    cursor: text;
+    display: block;
+}
+
+/* Garante que o placeholder não "empurra" o texto se começarmos a digitar */
+.block-content[data-placeholder] {
+    position: relative; 
 }
 
 .block-type-title .block-content {

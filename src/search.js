@@ -7,13 +7,13 @@ import { state } from './state.js';
 import { deselectAll } from './canvas.js';
 import { updateNodePositions } from './nodes.js';
 import { drawLines } from './lines.js';
+import { translations } from './i18n/index.js'; // 👈 NOVA IMPORTAÇÃO
 
 const searchInput = document.getElementById('search-input');
 const searchResultsList = document.getElementById('search-results');
 const container = document.getElementById('mindmap-container');
 
 export function initSearch() {
-    console.log("✅ Sistema de Busca Inicializado!");
     if (!searchInput || !searchResultsList) return;
 
     searchInput.addEventListener('input', searchNodes);
@@ -30,7 +30,9 @@ function searchNodes() {
         tempDiv.innerHTML = node.text;
         const plainText = tempDiv.textContent.toLowerCase();
         
-        return plainText.includes(query) && plainText !== 'novo nó';
+        // 👇 A lógica de exclusão agora respeita o idioma ativo!
+        const defaultNodeText = translations['node_new_default'].toLowerCase();
+        return plainText.includes(query) && plainText !== defaultNodeText;
     });
 
     if (results.length > 0) {
@@ -64,7 +66,8 @@ function searchNodes() {
         });
     } else {
         const li = document.createElement('li');
-        li.textContent = 'Nenhum resultado encontrado.'; 
+        // 👇 Mensagem vazia agora é dinâmica!
+        li.textContent = translations['search_no_results']; 
         searchResultsList.appendChild(li);
     }
 }
