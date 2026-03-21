@@ -1,8 +1,3 @@
-/**
- * src/locales/en.js
- * Dicionário principal - Inglês Americano
- */
-
 export default {
     // --- GENERAL ---
     seo_title_app: "LinkMap - Workspace.",
@@ -17,7 +12,6 @@ export default {
     btn_new_project: "New Project",
     btn_undo: "Undo (Ctrl + Z)",
     btn_redo: "Redo (Ctrl + Y)",
-    
     menu_project: "Project",
     label_project_name: "Project name:",
     placeholder_project_name: "Ex: Marketing Plan",
@@ -26,19 +20,15 @@ export default {
     label_project_date: "Date:",
     label_project_description: "Description:",
     placeholder_project_description: "A brief description of the project...",
-    
     menu_save: "Save",
     btn_save_json: "Save JSON",
     btn_import_json: "Import JSON",
     btn_save_png: "Save as PNG",
-    
     menu_search: "Search",
     placeholder_search_input: "Search text in map...",
-    
     menu_info: "Information",
     btn_guide: "Features Guide",
     btn_updates: "Release Notes",
-    
     menu_settings: "Settings",
     label_theme: "Theme:",
     theme_light_btn: "Light",
@@ -55,15 +45,11 @@ export default {
     context_toggle_content_hide: "Hide content",
     context_toggle_content_show: "Show content",
     context_delete_node: "Delete node",
-    
     context_delete_relationship: "Delete relationship",
-    
     context_line_color: "Line color:",
     context_line_add_point: "Add point",
-    
     context_cp_create_node: "Create node",
     context_cp_delete_point: "Delete point",
-    
     context_container_add_node: "Add new node",
 
     // --- BARRA FLUTUANTE & TOOLTIPS ---
@@ -81,7 +67,6 @@ export default {
     tooltip_move_up: "Move Up",
     tooltip_move_down: "Move Down",
     tooltip_remove_block: "Remove Block",
-
     tooltip_block_up: "Mover para Cima",
     tooltip_block_down: "Mover para Baixo",
     tooltip_block_remove: "Remover Bloco",
@@ -108,16 +93,12 @@ export default {
     btn_ok: "OK",
     modal_confirm: "Confirm",
     modal_cancel: "Cancel",
-
     modal_confirm_action_title: "Confirm action",
     modal_confirm_action_message: "Are you sure you want to start a new project? All unsaved changes will be lost.",
-    
     modal_confirm_delete_title: "Confirm deletion",
     modal_confirm_delete_message: "Are you sure you want to delete this node? Child nodes will be linked to the grandparent node.",
-
     modal_link_title: "Add/Edit link",
     modal_link_message: "Enter the full URL (e.g., https://www.spacetools.dev)",
-    
     guide_title: "Features Guide",
     updates_title: "Release Notes",
 
@@ -143,14 +124,12 @@ export default {
     help_guide_reorg_desc: "In edit mode, use the arrows to move blocks up or down.",
     help_guide_links: "Links:",
     help_guide_links_desc: "Select a text to transform it into a hyperlink.",
-    
     help_guide_selection: "Selection and Movement",
     help_guide_lasso: "Lasso Selection:",
     help_guide_lasso_desc_1: "Hold",
     help_guide_lasso_desc_2: "and drag to select multiple nodes at once.",
     help_guide_drag: "Group Dragging:",
     help_guide_drag_desc: "Move a selected node to shift the entire group.",
-    
     help_guide_shortcuts: "Useful Shortcuts",
     help_guide_tab_desc: "Creates a child node from the selected one.",
     help_guide_ctrl_a_desc: "Selects all elements on the map.",
@@ -178,27 +157,42 @@ export default {
     // --- SEARCH ---
     search_no_results: "No results found.",
 
-    // Página Inicial
+    //=============================== Página Inicial ====================================
     lang: 'en',
+
+    lang_name: "English",
+
     routes: {
         'home': ''
     },
 
     seo: {
-        title: "LinkMap Pro | Organize Your Mind",
-        description: "The ultimate offline mind mapping tool."
+        title: "LinkMap Pro - The Best Offline Mind Mapping Tool",
+        description: "Organize your ideas visually with LinkMap Pro. Notion-style block editor, 100% offline, secure and free. Start mapping now!"
     },
 
     home: {
-        hero_title: "Unleash your mind.",
-        hero_subtitle: "Create unlimited mind maps directly in your browser.",
-        btn_start: "Start Mapping Now"
+        hero_title: "Turn your ideas into powerful visual maps.",
+        hero_subtitle: "Link Map Pro is the ultimate workspace for visual thinking. Organize projects, notes, and tasks in a fluid and intuitive interface.",
+        btn_start: "Open Tool for Free",
+        btn_learn_more: "Learn More",
+        badge_fast: "Ultra-fast",
+        badge_privacy: "Privacy Focused",
+        badge_offline: "Offline Support"
+    },
+
+    features: {
+        block_editor_title: "Block Editor",
+        block_editor_desc: "Notion-style writing inside every node. Create titles, lists, and tasks effortlessly.",
+        visual_title: "Infinite Connections",
+        visual_desc: "Create complex relationships and organize your mental chaos visually.",
+        privacy_title: "Local-First Data",
+        privacy_desc: "Your data never leaves your browser. Security and privacy by default."
     },
 
     header: {
         features: "Features",
         about: "About",
-        faq: "FAQ",
         btn_app: "Open App"
     },
     
@@ -210,4 +204,5 @@ export default {
         terms: "Terms of Service",
         rights: "All rights reserved"
     },
+    //=================================Página Inicial Fim ===============================
 };

@@ -1,8 +1,3 @@
-/**
- * src/locales/pt.js
- * Dicionário principal - Português
- */
-
 export default {
     // --- GERAL ---
     seo_title_app: "LinkMap - Espaço de Trabalho.",
@@ -26,19 +21,15 @@ export default {
     label_project_date: "Data:",
     label_project_description: "Descrição:",
     placeholder_project_description: "Uma breve descrição do projeto...",
-    
     menu_save: "Salvar",
     btn_save_json: "Salvar JSON",
     btn_import_json: "Importar JSON",
     btn_save_png: "Salvar em PNG",
-    
     menu_search: "Busca",
     placeholder_search_input: "Buscar texto no mapa...",
-    
     menu_info: "Informações",
     btn_guide: "Funcionalidades",
     btn_updates: "Atualizações",
-    
     menu_settings: "Opções",
     label_theme: "Tema:",
     theme_light_btn: "Claro",
@@ -55,15 +46,11 @@ export default {
     context_toggle_content_hide: "Ocultar conteúdo",
     context_toggle_content_show: "Mostrar conteúdo",
     context_delete_node: "Excluir nó",
-    
     context_delete_relationship: "Excluir relação",
-    
     context_line_color: "Cor da linha:",
     context_line_add_point: "Adicionar ponto",
-    
     context_cp_create_node: "Criar nó",
     context_cp_delete_point: "Excluir ponto",
-    
     context_container_add_node: "Adicionar novo nó",
 
     // --- BARRA FLUTUANTE & TOOLTIPS ---
@@ -81,7 +68,6 @@ export default {
     tooltip_move_up: "Mover para Cima",
     tooltip_move_down: "Mover para Baixo",
     tooltip_remove_block: "Remover Bloco",
-
     tooltip_block_up: "Mover para Cima",
     tooltip_block_down: "Mover para Baixo",
     tooltip_block_remove: "Remover Bloco",
@@ -107,16 +93,12 @@ export default {
     btn_ok: "OK",
     modal_confirm: "Confirmar",
     modal_cancel: "Cancelar",
-
     modal_confirm_action_title: "Confirmar ação",
     modal_confirm_action_message: "Tem a certeza de que deseja iniciar um novo projeto? Todas as alterações não salvas serão perdidas.",
-    
     modal_confirm_delete_title: "Confirmar exclusão",
     modal_confirm_delete_message: "Tem a certeza de que deseja excluir este nó? Os nós filhos serão ligados ao 'nó avô'.",
-
     modal_link_title: "Adicionar/Editar link",
     modal_link_message: "Insira o URL completo (ex: https://www.spacetools.dev)",
-    
     guide_title: "Guia de funcionalidades",
     updates_title: "Notas da versão",
 
@@ -128,7 +110,6 @@ export default {
     notification_import_success_message: "Mapa mental carregado com sucesso.",
     notification_import_error_title: "Erro de importação",
     notification_import_error_message: "O arquivo selecionado não é válido.",
-
     notification_export_success_message: "O seu mapa mental foi salvo como",
     notification_export_error_title: "Erro de exportação",
     notification_export_error_message: "Ocorreu um erro ao exportar a imagem. Verifique a consola.",
@@ -143,14 +124,12 @@ export default {
     help_guide_reorg_desc: "No modo edição, use as setas para mover blocos para cima ou para baixo.",
     help_guide_links: "Links:",
     help_guide_links_desc: "Selecione um texto para transformar em hiperligação.",
-    
     help_guide_selection: "Seleção e Movimento",
     help_guide_lasso: "Seleção Lasso:",
     help_guide_lasso_desc_1: "Segure",
     help_guide_lasso_desc_2: "e arraste para selecionar vários nós ao mesmo tempo.",
     help_guide_drag: "Arrasto em Grupo:",
     help_guide_drag_desc: "Mova um nó selecionado para deslocar todo o grupo.",
-    
     help_guide_shortcuts: "Atalhos Úteis",
     help_guide_tab_desc: "Cria um nó filho a partir do selecionado.",
     help_guide_ctrl_a_desc: "Seleciona todos os elementos do mapa.",
@@ -178,29 +157,42 @@ export default {
     // --- PESQUISA ---
     search_no_results: "Nenhum resultado encontrado.",
 
-
-    // Página Inicial
+    //=============================== Página Inicial ====================================
     lang: 'pt-PT',
 
+    lang_name: "Português",
+    
     routes: {
         'home': ''
     },
 
     seo: {
-        title: "LinkMap Pro | Organize a sua Mente",
-        description: "A melhor ferramenta offline para mapas mentais."
+        title: "LinkMap Pro | O Melhor Criador de Mapas Mentais Offline",
+        description: "Organize as suas ideias visualmente com o LinkMap Pro. Editor de blocos estilo Notion, 100% offline, seguro e gratuito. Comece a mapear agora!"
     },
 
     home: {
-        hero_title: "Liberte a sua mente.",
-        hero_subtitle: "Crie mapas mentais ilimitados no seu navegador.",
-        btn_start: "Começar a Mapear Agora"
+        hero_title: "Transforme as suas ideias em mapas visuais poderosos.",
+        hero_subtitle: "O LinkMap Pro é o espaço de trabalho definitivo para pensamento visual. Organize projetos, notas e tarefas numa interface fluida e intuitiva.",
+        btn_start: "Abrir Ferramenta Grátis",
+        btn_learn_more: "Saber Mais",
+        badge_fast: "Ultrarrápido",
+        badge_privacy: "Privacidade Total",
+        badge_offline: "Suporte Offline"
+    },
+
+    features: {
+        block_editor_title: "Editor de Blocos",
+        block_editor_desc: "Estilo Notion dentro de cada nó. Escreva títulos, listas e tarefas com facilidade.",
+        visual_title: "Conexões Infinitas",
+        visual_desc: "Crie relações complexas e organize o seu caos mental visualmente.",
+        privacy_title: "Dados Locais",
+        privacy_desc: "Os seus dados nunca saem do seu navegador. Segurança e privacidade por padrão."
     },
 
     header: {
         features: "Funcionalidades",
         about: "Sobre",
-        faq: "Perguntas Frequentes",
         btn_app: "Abrir App"
     },
     
@@ -212,4 +204,5 @@ export default {
         terms: "Termos de Serviço",
         rights: "Todos os direitos reservados"
     },
+    //=============================== Página Inicial Fim ====================================
 };

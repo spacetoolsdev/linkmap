@@ -1,27 +1,35 @@
 <header class="site-header">
     <div class="container header-inner">
-        <a href="{{ canonical_url }}" class="brand-link">
-            <span class="logo">
-                <i class="fa-solid fa-diagram-project"></i> LinkMap Pro
-            </span>
+        <a href="/" class="brand-link">
+            <div class="logo-group">
+                <img src="/link-map.svg" alt="LinkMap Logo" class="logo-image">
+            </div>
         </a>
 
         <nav class="main-nav">
             <ul>
                 <li><a href="#features">{{ header.features }}</a></li>
-                <li><a href="#about">{{ header.about }}</a></li>
-                <li><a href="#faq">{{ header.faq }}</a></li>
+                <li><a href="#solutions">{{ header.about }}</a></li>
             </ul>
         </nav>
 
         <div class="header-actions">
-            <div class="lang-switcher">
-                <a href="/" class="lang-link">EN</a>
-                <span class="lang-separator">|</span>
-                <a href="/pt/" class="lang-link">PT</a>
+            <div class="dropdown lang-dropdown">
+                <button class="dropbtn">
+                    <i class="fa-solid fa-globe"></i>
+                    <span>{{ lang_name }}</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div class="dropdown-content">
+                    <a href="/">English</a>
+                    <a href="/pt/">Português</a>
+                </div>
             </div>
             
-            <a href="/app/" class="btn-primary">{{ header.btn_app }}</a>
+            <a href="/app/" class="btn-primary app-btn">
+                <span>{{ header.btn_app }}</span>
+                <i class="fa-solid fa-arrow-right-to-bracket"></i>
+            </a>
         </div>
     </div>
 </header>

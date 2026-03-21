@@ -1,7 +1,8 @@
 /**
  * src/main.js
  */
-import './style.css'; 
+import './css/global.css';
+import './css/app.css'; 
 import { initI18n } from './i18n/index.js';
 import { initUI } from './ui.js';
 import { initCanvas } from './canvas.js';

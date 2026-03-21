@@ -2,54 +2,152 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LinkMap Pro | Organize Your Mind</title>
-    <meta name="description" content="The ultimate offline mind mapping tool.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
     
+    <title>LinkMap Pro - The Best Offline Mind Mapping Tool</title>
+    <meta name="description" content="Organize your ideas visually with LinkMap Pro. Notion-style block editor, 100% offline, secure and free. Start mapping now!">
+    <meta name="author" content="SpaceTools Dev">
+    <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://linkmap.spacetools.dev/">
-    
-    <link rel="alternate" hreflang="pt" href="https://linkmap.spacetools.dev/pt/" />
+
     <link rel="alternate" hreflang="en" href="https://linkmap.spacetools.dev/" />
+    <link rel="alternate" hreflang="pt" href="https://linkmap.spacetools.dev/pt/" />
     <link rel="alternate" hreflang="x-default" href="https://linkmap.spacetools.dev/" />
 
-    <link rel="stylesheet" href="/src/style.css">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://linkmap.spacetools.dev/">
+    <meta property="og:title" content="LinkMap Pro - The Best Offline Mind Mapping Tool">
+    <meta property="og:description" content="Organize your ideas visually with LinkMap Pro. Notion-style block editor, 100% offline, secure and free. Start mapping now!">
+    <meta property="og:image" content="https://www.spacetools.dev/assets/og-image-en.png">
+    <meta property="og:site_name" content="LinkMap Pro">
+    <meta property="og:locale" content="en">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://linkmap.spacetools.dev/">
+    <meta name="twitter:title" content="LinkMap Pro - The Best Offline Mind Mapping Tool">
+    <meta name="twitter:description" content="Organize your ideas visually with LinkMap Pro. Notion-style block editor, 100% offline, secure and free. Start mapping now!">
+    <meta name="twitter:image" content="https://www.spacetools.dev/assets/og-image-en.png">
+
+    <link rel="icon" href="/favicon-light.svg" media="(prefers-color-scheme: light)" type="image/svg+xml">
+    <link rel="icon" href="/favicon.svg" media="(prefers-color-scheme: dark)" type="image/svg+xml">
+    <meta name="theme-color" content="#121212">
+
+    <link rel="stylesheet" href="/src/css/global.css">
+    <link rel="stylesheet" href="/src/css/pages.css">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "LinkMap Pro",
+      "operatingSystem": "Windows, MacOS, Linux, Android, iOS",
+      "applicationCategory": "ProductivityApplication",
+      "description": "Organize your ideas visually with LinkMap Pro. Notion-style block editor, 100% offline, secure and free. Start mapping now!",
+      "url": "https://linkmap.spacetools.dev/",
+      "author": {
+        "@type": "Organization",
+        "name": "SpaceTools Dev",
+        "url": "https://www.spacetools.dev"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.9",
+        "reviewCount": "1250"
+      }
+    }
+    </script>
 </head>
+
 <body>
     <header class="site-header">
     <div class="container header-inner">
-        <a href="{{ canonical_url }}" class="brand-link">
-            <span class="logo">
-                <i class="fa-solid fa-diagram-project"></i> LinkMap Pro
-            </span>
+        <a href="/" class="brand-link">
+            <div class="logo-group">
+                <img src="/link-map.svg" alt="LinkMap Logo" class="logo-image">
+            </div>
         </a>
 
         <nav class="main-nav">
             <ul>
                 <li><a href="#features">Features</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#faq">FAQ</a></li>
+                <li><a href="#solutions">About</a></li>
             </ul>
         </nav>
 
         <div class="header-actions">
-            <div class="lang-switcher">
-                <a href="/" class="lang-link">EN</a>
-                <span class="lang-separator">|</span>
-                <a href="/pt/" class="lang-link">PT</a>
+            <div class="dropdown lang-dropdown">
+                <button class="dropbtn">
+                    <i class="fa-solid fa-globe"></i>
+                    <span>English</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div class="dropdown-content">
+                    <a href="/">English</a>
+                    <a href="/pt/">Português</a>
+                </div>
             </div>
             
-            <a href="/app/" class="btn-primary">Open App</a>
+            <a href="/app/" class="btn-primary app-btn">
+                <span>Open App</span>
+                <i class="fa-solid fa-arrow-right-to-bracket"></i>
+            </a>
         </div>
     </div>
 </header>
 
     <main>
-        <section class="hero">
-            <h1>Unleash your mind.</h1>
-            <p>Create unlimited mind maps directly in your browser.</p>
-            <a href="/app/" class="btn-primary">Start Mapping Now</a>
-        </section>
-    </main>
+    <section class="hero">
+        <div class="container hero-inner">
+            <div class="hero-content">
+                <h1 class="hero-title">Turn your ideas into powerful visual maps.</h1>
+                <p class="hero-subtitle">Link Map Pro is the ultimate workspace for visual thinking. Organize projects, notes, and tasks in a fluid and intuitive interface.</p>
+                
+                <div class="hero-actions">
+                    <a href="/app/" class="btn-primary btn-large">Open Tool for Free</a>
+                    <a href="#features" class="btn-secondary">Learn More</a>
+                </div>
+
+                <div class="hero-badges">
+                    <span><i class="fa-solid fa-bolt"></i> Ultra-fast</span>
+                    <span><i class="fa-solid fa-shield-halved"></i> Privacy Focused</span>
+                    <span><i class="fa-solid fa-cloud-sun"></i> Offline Support</span>
+                </div>
+            </div>
+            
+            <div class="hero-visual">
+                <div class="hero-mockup">
+                    <img src="/link-map.svg" alt="App Preview" class="floating-icon">
+                    <div class="mockup-line"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="features-brief">
+        <div class="container grid-features">
+            <div class="feature-card">
+                <i class="fa-solid fa-pen-to-square"></i>
+                <h3>Block Editor</h3>
+                <p>Notion-style writing inside every node. Create titles, lists, and tasks effortlessly.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fa-solid fa-sitemap"></i>
+                <h3>Infinite Connections</h3>
+                <p>Create complex relationships and organize your mental chaos visually.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fa-solid fa-lock"></i>
+                <h3>Local-First Data</h3>
+                <p>Your data never leaves your browser. Security and privacy by default.</p>
+            </div>
+        </div>
+    </section>
+</main>
 
     <footer class="site-footer">
     <div class="container footer-inner">
@@ -83,7 +181,7 @@
 
     <div class="footer-bottom">
         <div class="container">
-            <p>&copy; 2024 LinkMap Pro. All rights reserved.</p>
+            <p>&copy; 2026 LinkMap. All rights reserved.</p>
         </div>
     </div>
 </footer>
