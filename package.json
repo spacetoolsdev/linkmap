@@ -4,7 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "predev": "node src/scripts/build-pages.js",
     "dev": "vite",
+    "prebuild": "node src/scripts/build-pages.js",
     "build": "vite build",
     "preview": "vite preview"
   },

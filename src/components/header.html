@@ -1,0 +1,27 @@
+<header class="site-header">
+    <div class="container header-inner">
+        <a href="{{ canonical_url }}" class="brand-link">
+            <span class="logo">
+                <i class="fa-solid fa-diagram-project"></i> LinkMap Pro
+            </span>
+        </a>
+
+        <nav class="main-nav">
+            <ul>
+                <li><a href="#features">{{ header.features }}</a></li>
+                <li><a href="#about">{{ header.about }}</a></li>
+                <li><a href="#faq">{{ header.faq }}</a></li>
+            </ul>
+        </nav>
+
+        <div class="header-actions">
+            <div class="lang-switcher">
+                <a href="/" class="lang-link">EN</a>
+                <span class="lang-separator">|</span>
+                <a href="/pt/" class="lang-link">PT</a>
+            </div>
+            
+            <a href="/app/" class="btn-primary">{{ header.btn_app }}</a>
+        </div>
+    </div>
+</header>

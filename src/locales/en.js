@@ -5,6 +5,7 @@
 
 export default {
     // --- GENERAL ---
+    seo_title_app: "LinkMap - Workspace.",
     lang_name: "English",
     footer_copyright: "© LinkMap. Space Tools Development. All rights reserved.",
     node_new_default: "New Node",
@@ -176,4 +177,37 @@ export default {
 
     // --- SEARCH ---
     search_no_results: "No results found.",
+
+    // Página Inicial
+    lang: 'en',
+    routes: {
+        'home': ''
+    },
+
+    seo: {
+        title: "LinkMap Pro | Organize Your Mind",
+        description: "The ultimate offline mind mapping tool."
+    },
+
+    home: {
+        hero_title: "Unleash your mind.",
+        hero_subtitle: "Create unlimited mind maps directly in your browser.",
+        btn_start: "Start Mapping Now"
+    },
+
+    header: {
+        features: "Features",
+        about: "About",
+        faq: "FAQ",
+        btn_app: "Open App"
+    },
+    
+    footer: {
+        description: "The ultimate tool to organize your mind. 100% offline, fast, and secure.",
+        product_title: "Product",
+        legal_title: "Legal",
+        privacy: "Privacy Policy",
+        terms: "Terms of Service",
+        rights: "All rights reserved"
+    },
 };

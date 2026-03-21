@@ -5,6 +5,7 @@
 
 export default {
     // --- GERAL ---
+    seo_title_app: "LinkMap - Espaço de Trabalho.",
     lang_name: "Português",
     footer_copyright: "© LinkMap. Space Tools Development. Todos os direitos reservados.",
     node_new_default: "Novo Nó",
@@ -176,4 +177,39 @@ export default {
 
     // --- PESQUISA ---
     search_no_results: "Nenhum resultado encontrado.",
+
+
+    // Página Inicial
+    lang: 'pt-PT',
+
+    routes: {
+        'home': ''
+    },
+
+    seo: {
+        title: "LinkMap Pro | Organize a sua Mente",
+        description: "A melhor ferramenta offline para mapas mentais."
+    },
+
+    home: {
+        hero_title: "Liberte a sua mente.",
+        hero_subtitle: "Crie mapas mentais ilimitados no seu navegador.",
+        btn_start: "Começar a Mapear Agora"
+    },
+
+    header: {
+        features: "Funcionalidades",
+        about: "Sobre",
+        faq: "Perguntas Frequentes",
+        btn_app: "Abrir App"
+    },
+    
+    footer: {
+        description: "A ferramenta definitiva para organizar a sua mente. 100% offline, rápida e segura.",
+        product_title: "Produto",
+        legal_title: "Legal",
+        privacy: "Política de Privacidade",
+        terms: "Termos de Serviço",
+        rights: "Todos os direitos reservados"
+    },
 };
