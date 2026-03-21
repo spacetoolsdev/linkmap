@@ -2,7 +2,7 @@
  * src/main.js
  */
 import './style.css'; 
-import { initI18n, changeLanguage } from './i18n/index.js';
+import { initI18n } from './i18n/index.js';
 import { initUI } from './ui.js';
 import { initCanvas } from './canvas.js';
 import { createNode, initDeleteModal } from './nodes.js';
@@ -46,7 +46,7 @@ async function startApp() {
     console.log("A iniciar Link Map Pro...");
 
     const savedLang = localStorage.getItem('mindmapLang') || 'en';
-    await initI18n(savedLang);
+    await initI18n();
 
     initUI();
     initCanvas();

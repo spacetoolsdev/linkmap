@@ -17,8 +17,6 @@ export let activeNodeForComments = null;
 let editingCommentId = null;
 
 export function initComments() {
-    console.log("✅ Sistema de Comentários Inicializado!");
-
     makeDraggable(commentBubble);
 
     newCommentBtn?.addEventListener('click', () => {
