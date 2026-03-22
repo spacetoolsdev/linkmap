@@ -157,15 +157,44 @@ export default {
     // --- SEARCH ---
     search_no_results: "No results found.",
 
-    //=============================== Página Inicial ====================================
+    // ========================================================= //
+
+    // Global =====================================================
     lang: 'en',
 
     lang_name: "English",
 
     routes: {
-        'home': ''
+        'home': '',
+        privacy: "privacy",
+        terms: "terms",
     },
 
+    links: {
+        home_url: "/",
+        features_url: "/#features",
+        about_url: "/#about",
+        privacy_url: "/privacy/",
+        terms_url: "/terms/",
+    },
+
+    // Componentes ================================================
+    header: {
+        home: "Home",
+        features: "Features",
+        about: "About",
+        btn_app: "Open App"
+    },
+    
+    footer: {
+        spacetools_info: "LinkMap is a project by SpaceTools, dedicated to building simple and powerful tools for visual thinkers and creators. Explore more at",
+        legal_title: "Legal",
+        privacy: "Privacy Policy",
+        terms: "Terms of Service",
+        rights: "All rights reserved",
+    },
+
+    // Página Inicial =============================================
     seo: {
         title: "LinkMap - The Best Offline Mind Mapping Tool",
         description: "Organize your ideas visually with LinkMap. Notion-style block editor, 100% offline, secure and free. Start mapping now!"
@@ -215,18 +244,29 @@ export default {
         topic_3_text: "Pour your thoughts onto the screen at the speed of light. No complicated menus or strict formatting. Drag, drop, connect, and reorganize your ideas until chaos transforms into a clear, actionable map."
     },
 
-    header: {
-        features: "Features",
-        about: "About",
-        btn_app: "Open App"
+    // Página Privacidade =======================================
+    privacy: {
+        seo_title: "Privacy Policy | LinkMap",
+        seo_description: "Learn how LinkMap protects your data and privacy.",
+        title: "Privacy Policy",
+        last_updated: "Last updated: March 2026",
+        topic_1_title: "1. Data Collection",
+        topic_1_text: "We collect minimal data required to provide you with the best visual mapping experience. Your mind maps are stored securely.",
+        topic_2_title: "2. Data Usage",
+        topic_2_text: "Your data is never sold to third parties. We use it solely to improve our application and provide customer support.",
+        topic_3_title: "3. Your Rights",
+        topic_3_text: "You have full control over your data. You can export or delete your account and all associated maps at any time from the app settings."
     },
-    
-    footer: {
-        spacetools_info: "LinkMap is a project by SpaceTools, dedicated to building simple and powerful tools for visual thinkers and creators. Explore more at",
-        legal_title: "Legal",
-        privacy: "Privacy Policy",
-        terms: "Terms of Service",
-        rights: "All rights reserved"
+
+    // Página Termos ===========================================
+    terms: {
+        seo_title: "Terms of Service LinkMap",
+        seo_description: "Read the terms and conditions of use for LinkMap.",
+        title: "Terms of Service",
+        last_updated: "Last updated: March 2026",
+        topic_1_title: "1. Acceptance of Terms",
+        topic_1_text: "By accessing LinkMap Pro, you agree to comply with these terms of service and all applicable laws.",
+        topic_2_title: "2. License to Use",
+        topic_2_text: "Permission is granted to use the tool for personal or commercial purposes, provided you do not attempt to reverse engineer the software."
     },
-    //=================================Página Inicial Fim ===============================
 };

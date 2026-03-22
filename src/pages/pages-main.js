@@ -77,10 +77,11 @@ function initPages() {
 
     // 4. SINCRONIZAÇÃO DA ESCOLHA DE IDIOMA
     document.querySelectorAll('.lang-dropdown .dropdown-content a').forEach(link => {
-        link.addEventListener('click', (e) => {
-            let lang = e.target.getAttribute('href').replace(/\//g, '') || 'en';
-            localStorage.setItem(STORAGE_KEY, lang);
-            if (dropdownContainer) dropdownContainer.classList.remove('is-active');
+        link.addEventListener('click', () => {
+            const lang = link.getAttribute('data-lang');
+            if (lang) {
+                localStorage.setItem(STORAGE_KEY, lang);
+            }
         });
     });
 

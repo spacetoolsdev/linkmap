@@ -157,15 +157,44 @@ export default {
     // --- PESQUISA ---
     search_no_results: "Nenhum resultado encontrado.",
 
-    //=============================== Página Inicial ====================================
-    lang: 'pt-PT',
+    // ========================================================= //
+
+    // Global =====================================================
+    lang: 'pt-BR',
 
     lang_name: "Português",
     
     routes: {
-        'home': ''
+        'home': '',
+        privacy: "privacidade",
+        terms: "termos-de-uso",
     },
 
+    links: {
+        home_url: "/pt/",
+        features_url: "/pt/#features",
+        about_url: "/pt/#about",
+        privacy_url: "/pt/privacidade/",
+        terms_url: "/pt/termos-de-uso/",
+    },
+
+    // Componentes ================================================
+    header: {
+        home: "Início",
+        features: "Funcionalidades",
+        about: "Sobre",
+        btn_app: "Abrir App"
+    },
+    
+    footer: {
+        spacetools_info: "O LinkMap é um projeto do ecossistema SpaceTools, focado em criar ferramentas simples e poderosas para criadores e pensadores visuais. Explore mais em",
+        legal_title: "Legal",
+        privacy: "Política de Privacidade",
+        terms: "Termos de Serviço",
+        rights: "Todos os direitos reservados"
+    },
+
+    // Página Inicial ==============================================
     seo: {
         title: "LinkMap - O Melhor Criador de Mapas Mentais Offline",
         description: "Organize as suas ideias visualmente com o LinkMap. Editor de blocos estilo Notion, 100% offline, seguro e gratuito. Comece a mapear agora!"
@@ -215,18 +244,29 @@ export default {
         topic_3_text: "Despeje os seus pensamentos no ecrã à velocidade da luz. Sem menus complicados ou formatações restritas. Arraste, solte, conecte e reorganize as suas ideias até que o caos se transforme num mapa claro e acionável."
     },
 
-    header: {
-        features: "Funcionalidades",
-        about: "Sobre",
-        btn_app: "Abrir App"
+    // Página Privacidade ===============================
+    privacy: {
+        seo_title: "Política de Privacidade LinkMap",
+        seo_description: "Saiba como o LinkMap protege os seus dados e privacidade.",
+        title: "Política de Privacidade",
+        last_updated: "Última atualização: Março de 2026",
+        topic_1_title: "1. Recolha de Dados",
+        topic_1_text: "Recolhemos apenas os dados mínimos necessários para lhe fornecer a melhor experiência de mapeamento visual. Os seus mapas mentais são armazenados com segurança.",
+        topic_2_title: "2. Uso dos Dados",
+        topic_2_text: "Os seus dados nunca são vendidos a terceiros. Utilizamo-los exclusivamente para melhorar a nossa aplicação e fornecer suporte ao cliente.",
+        topic_3_title: "3. Os Seus Direitos",
+        topic_3_text: "Tem controlo total sobre os seus dados. Pode exportar ou eliminar a sua conta e todos os mapas associados a qualquer momento através das definições da aplicação."
     },
-    
-    footer: {
-        spacetools_info: "O LinkMap é um projeto do ecossistema SpaceTools, focado em criar ferramentas simples e poderosas para criadores e pensadores visuais. Explore mais em",
-        legal_title: "Legal",
-        privacy: "Política de Privacidade",
-        terms: "Termos de Serviço",
-        rights: "Todos os direitos reservados"
+
+    // Página Termos ===============================
+    terms: {
+        seo_title: "Termos de Uso LinkMap",
+        seo_description: "Leia os termos e condições de uso do LinkMap.",
+        title: "Termos de Uso",
+        last_updated: "Última atualização: Março de 2026",
+        topic_1_title: "1. Aceitação dos Termos",
+        topic_1_text: "Ao aceder ao LinkMap Pro, concorda em cumprir estes termos de serviço e todas as leis aplicáveis.",
+        topic_2_title: "2. Licença de Uso",
+        topic_2_text: "É concedida permissão para usar a ferramenta de forma pessoal ou comercial, desde que não tente fazer engenharia reversa do software."
     },
-    //=============================== Página Inicial Fim ====================================
 };

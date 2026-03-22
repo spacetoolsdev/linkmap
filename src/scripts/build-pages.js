@@ -49,6 +49,7 @@ function generateHreflangTags(pageName, localesMap) {
 }
 
 // Transformámos a função principal em assíncrona (async) para suportar importações dinâmicas
+// Transformámos a função principal em assíncrona (async) para suportar importações dinâmicas
 async function buildPages() {
     console.log('🚀 A ler idiomas e a iniciar o SSG...');
     
@@ -74,6 +75,7 @@ async function buildPages() {
     
     const pages = fs.readdirSync(pagesDir);
 
+    // 2. PROCESSAR CADA PÁGINA
     for (const page of pages) {
         const pagePath = path.join(pagesDir, page, 'index.html');
         if (!fs.existsSync(pagePath)) continue;
@@ -85,27 +87,48 @@ async function buildPages() {
             const routeName = locale.routes[page] ?? page;
             const isDefault = langKey === 'en'; 
             
+            // Define o caminho de saída no sistema de ficheiros
             const outDirPath = isDefault 
-                ? path.join(rootDir, routeName) 
-                : path.join(rootDir, langKey, routeName);
+                ? path.join(rootDir, (routeName === 'home' ? '' : routeName)) 
+                : path.join(rootDir, langKey, (routeName === 'home' ? '' : routeName));
             
             const outFilePath = path.join(outDirPath, 'index.html');
 
+            // Calcula a URL canónica
             const canonicalPath = isDefault 
-                ? (routeName ? `${routeName}/` : '') 
-                : (routeName ? `${langKey}/${routeName}/` : `${langKey}/`);
+                ? (routeName === 'home' ? '' : `${routeName}/`) 
+                : (routeName === 'home' ? `${langKey}/` : `${langKey}/${routeName}/`);
             const canonicalUrl = `${domain}/${canonicalPath}`;
 
-            let translatedHeader = translateHTML(headerTemplate, locale);
+            // --- NOVO: CÁLCULO DINÂMICO DOS LINKS DO SELETOR DE IDIOMAS ---
+            // Isto permite que o header em /pt/privacidade saiba que o link EN é /privacy/
+            let headerWithUrls = headerTemplate;
+            for (const [lKey, lLocale] of Object.entries(locales)) {
+                const rName = lLocale.routes[page] ?? page;
+                const isHome = rName === '' || rName === 'home';
+                
+                const targetUrl = lKey === 'en' 
+                    ? (isHome ? '/' : `/${rName}/`) 
+                    : (isHome ? `/${lKey}/` : `/${lKey}/${rName}/`);
+                
+                const regex = new RegExp(`{{\\s*lang_url\\.${lKey}\\s*}}`, 'g');
+                headerWithUrls = headerWithUrls.replace(regex, targetUrl);
+            }
+
+            // Traduzir componentes
+            let translatedHeader = translateHTML(headerWithUrls, locale);
             let translatedFooter = translateHTML(footerTemplate, locale);
 
+            // Traduzir conteúdo da página
             let html = translateHTML(template, locale);
             
+            // Injeção de Meta Tags e Componentes
             html = html.replace(/\{\{\s*canonical_url\s*\}\}/g, canonicalUrl);
             html = html.replace(/\{\{\s*hreflang_tags\s*\}\}/g, hreflangs);
             html = html.replace(/<div\s+id="global-header-placeholder"\s*>\s*<\/div>/i, translatedHeader);
             html = html.replace(/<div\s+id="global-footer-placeholder"\s*>\s*<\/div>/i, translatedFooter);
 
+            // Garantir que a pasta de destino existe e gravar o ficheiro
             if (!fs.existsSync(outDirPath)) {
                 fs.mkdirSync(outDirPath, { recursive: true });
             }
