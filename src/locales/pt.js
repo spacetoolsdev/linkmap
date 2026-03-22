@@ -196,7 +196,7 @@ export default {
 
     // Página Inicial ==============================================
     seo: {
-        title: "LinkMap - O Melhor Criador de Mapas Mentais Offline",
+        title: "LinkMap - Organize sua Mente com Melhor Criador de Mapas Mentais",
         description: "Organize as suas ideias visualmente com o LinkMap. Editor de blocos estilo Notion, 100% offline, seguro e gratuito. Comece a mapear agora!"
     },
 
@@ -255,7 +255,7 @@ export default {
         topic_2_title: "2. Uso dos Dados",
         topic_2_text: "Os seus dados nunca são vendidos a terceiros. Utilizamo-los exclusivamente para melhorar a nossa aplicação e fornecer suporte ao cliente.",
         topic_3_title: "3. Os Seus Direitos",
-        topic_3_text: "Tem controlo total sobre os seus dados. Pode exportar ou eliminar a sua conta e todos os mapas associados a qualquer momento através das definições da aplicação."
+        topic_3_text: "Você tem controle total sobre os seus dados. Pode exportar ou eliminar a sua conta e todos os mapas associados a qualquer momento através das definições da aplicação."
     },
 
     // Página Termos ===============================
@@ -265,7 +265,7 @@ export default {
         title: "Termos de Uso",
         last_updated: "Última atualização: Março de 2026",
         topic_1_title: "1. Aceitação dos Termos",
-        topic_1_text: "Ao aceder ao LinkMap Pro, concorda em cumprir estes termos de serviço e todas as leis aplicáveis.",
+        topic_1_text: "Ao aceder ao LinkMap, concorda em cumprir estes termos de serviço e todas as leis aplicáveis.",
         topic_2_title: "2. Licença de Uso",
         topic_2_text: "É concedida permissão para usar a ferramenta de forma pessoal ou comercial, desde que não tente fazer engenharia reversa do software."
     },

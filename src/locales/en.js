@@ -196,7 +196,7 @@ export default {
 
     // Página Inicial =============================================
     seo: {
-        title: "LinkMap - The Best Offline Mind Mapping Tool",
+        title: "LinkMap - Organize Your Mind with the Best Mind Map Maker",
         description: "Organize your ideas visually with LinkMap. Notion-style block editor, 100% offline, secure and free. Start mapping now!"
     },
 
@@ -265,7 +265,7 @@ export default {
         title: "Terms of Service",
         last_updated: "Last updated: March 2026",
         topic_1_title: "1. Acceptance of Terms",
-        topic_1_text: "By accessing LinkMap Pro, you agree to comply with these terms of service and all applicable laws.",
+        topic_1_text: "By accessing LinkMap, you agree to comply with these terms of service and all applicable laws.",
         topic_2_title: "2. License to Use",
         topic_2_text: "Permission is granted to use the tool for personal or commercial purposes, provided you do not attempt to reverse engineer the software."
     },
