@@ -190,6 +190,16 @@ export default {
         privacy_desc: "Your data never leaves your browser. Security and privacy by default."
     },
 
+    about: {
+        subtitle: "Our Philosophy",
+        title: "Designed for those who value focus and clarity.",
+        text_p1: "LinkMap Pro was born from the need for a mind mapping tool that is not only visual but also functional. We believe software should be an extension of your brain, not an obstacle.",
+        text_p2: "Unlike other tools, we focus on speed and privacy. Being 100% offline-first, your data never leaves your device, ensuring total security for your most confidential projects.",
+        item_1: "Minimalist and distraction-free interface",
+        item_2: "Secure local storage",
+        item_3: "High-resolution export for presentations"
+    },
+
     header: {
         features: "Features",
         about: "About",
@@ -197,8 +207,7 @@ export default {
     },
     
     footer: {
-        description: "The ultimate tool to organize your mind. 100% offline, fast, and secure.",
-        product_title: "Product",
+        spacetools_info: "LinkMap is a project by SpaceTools, dedicated to building simple and powerful tools for visual thinkers and creators. Explore more at",
         legal_title: "Legal",
         privacy: "Privacy Policy",
         terms: "Terms of Service",

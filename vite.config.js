@@ -1,18 +1,53 @@
 import { defineConfig } from 'vite';
 import { resolve } from 'path';
 import fs from 'fs';
+import { execSync } from 'child_process';
 
-// Função mágica que descobre todas as páginas geradas automaticamente
+// --- 1. O NOSSO PLUGIN MÁGICO ---
+function watchAndBuildPages() {
+  const runBuild = () => {
+    try {
+      console.log('🔄 A gerar páginas estáticas (SSG)...');
+      execSync('node src/scripts/build-pages.js', { stdio: 'inherit' });
+    } catch (error) {
+      console.error('❌ Erro ao gerar as páginas:', error.message);
+    }
+  };
+
+  return {
+    name: 'watch-and-build-pages',
+    
+    buildStart() {
+      runBuild();
+    },
+
+    configureServer(server) {
+      server.watcher.add([
+        resolve(__dirname, 'src/pages'),
+        resolve(__dirname, 'src/components'),
+        resolve(__dirname, 'src/locales')
+      ]);
+
+      server.watcher.on('change', (file) => {
+        if (
+          file.includes('src/pages') || 
+          file.includes('src/components') || 
+          file.includes('src/locales')
+        ) {
+          runBuild();
+        }
+      });
+    }
+  };
+}
+
+// --- 2. A TUA FUNÇÃO ORIGINAL DE ROTAS ---
 function getRollupInputs() {
   const inputs = {
-    // 1. A Landing Page raiz (Inglês)
     main: resolve(__dirname, 'index.html'),
-    
-    // 2. A sua Ferramenta LinkMap
     app: resolve(__dirname, 'app/index.html') 
   };
 
-  // 3. Lê os idiomas disponíveis para empacotar as rotas geradas (/pt/, /es/, etc.)
   try {
     const localesDir = resolve(__dirname, 'src/locales');
     if (fs.existsSync(localesDir)) {
@@ -33,9 +68,11 @@ function getRollupInputs() {
   return inputs;
 }
 
+// --- 3. CONFIGURAÇÃO FINAL ---
 export default defineConfig({
   base: '/', 
   
+  plugins: [watchAndBuildPages()],
   build: {
     outDir: 'dist',
     emptyOutDir: true,

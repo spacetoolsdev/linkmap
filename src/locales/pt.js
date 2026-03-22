@@ -167,7 +167,7 @@ export default {
     },
 
     seo: {
-        title: "LinkMap Pro | O Melhor Criador de Mapas Mentais Offline",
+        title: "LinkMap Pro - O Melhor Criador de Mapas Mentais Offline",
         description: "Organize as suas ideias visualmente com o LinkMap Pro. Editor de blocos estilo Notion, 100% offline, seguro e gratuito. Comece a mapear agora!"
     },
 
@@ -190,6 +190,16 @@ export default {
         privacy_desc: "Os seus dados nunca saem do seu navegador. Segurança e privacidade por padrão."
     },
 
+    about: {
+        subtitle: "A Nossa Filosofia",
+        title: "Pensado para quem valoriza o foco e a clareza.",
+        text_p1: "O LinkMap Pro nasceu da necessidade de uma ferramenta de mapeamento mental que não fosse apenas visual, mas também funcional. Acreditamos que o software deve ser uma extensão do seu cérebro, não um obstáculo.",
+        text_p2: "Diferente de outras ferramentas, focamos na velocidade e na privacidade. Por ser 100% offline-first, os seus dados nunca saem do seu dispositivo, garantindo segurança total para os seus projetos mais confidenciais.",
+        item_1: "Interface minimalista e sem distrações",
+        item_2: "Armazenamento local e seguro",
+        item_3: "Exportação em alta resolução para apresentações"
+    },
+
     header: {
         features: "Funcionalidades",
         about: "Sobre",
@@ -197,8 +207,7 @@ export default {
     },
     
     footer: {
-        description: "A ferramenta definitiva para organizar a sua mente. 100% offline, rápida e segura.",
-        product_title: "Produto",
+        spacetools_info: "O LinkMap é um projeto do ecossistema SpaceTools, focado em criar ferramentas simples e poderosas para criadores e pensadores visuais. Explore mais em",
         legal_title: "Legal",
         privacy: "Política de Privacidade",
         terms: "Termos de Serviço",
