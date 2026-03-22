@@ -246,7 +246,7 @@ export default {
 
     // Página Privacidade =======================================
     privacy: {
-        seo_title: "Privacy Policy | LinkMap",
+        seo_title: "Privacy Policy LinkMap",
         seo_description: "Learn how LinkMap protects your data and privacy.",
         title: "Privacy Policy",
         last_updated: "Last updated: March 2026",
