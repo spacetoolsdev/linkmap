@@ -6,7 +6,7 @@
     
     <title>{{ seo.title }}</title>
     <meta name="description" content="{{ seo.description }}">
-    <meta name="author" content="SpaceTools Dev">
+    <meta name="author" content="SpaceTools dev">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="{{ canonical_url }}">
 
@@ -17,7 +17,7 @@
     <meta property="og:title" content="{{ seo.title }}">
     <meta property="og:description" content="{{ seo.description }}">
     <meta property="og:image" content="https://www.spacetools.dev/assets/og-image-{{ lang }}.png">
-    <meta property="og:site_name" content="LinkMap Pro">
+    <meta property="og:site_name" content="LinkMap">
     <meta property="og:locale" content="{{ lang }}">
 
     <meta name="twitter:card" content="summary_large_image">
@@ -32,21 +32,21 @@
 
     <link rel="stylesheet" href="/src/css/global.css">
     <link rel="stylesheet" href="/src/css/pages.css">
-
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <script type="module" src="/src/pages/pages-main.js"></script>
 
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",
-      "name": "LinkMap Pro",
+      "name": "LinkMap",
       "operatingSystem": "Windows, MacOS, Linux, Android, iOS",
       "applicationCategory": "ProductivityApplication",
       "description": "{{ seo.description }}",
       "url": "{{ canonical_url }}",
       "author": {
         "@type": "Organization",
-        "name": "SpaceTools Dev",
+        "name": "SpaceTools dev",
         "url": "https://www.spacetools.dev"
       },
       "offers": {
@@ -84,13 +84,13 @@
                     <span><i class="fa-solid fa-cloud-sun"></i> {{ home.badge_offline }}</span>
                 </div>
             </div>
-            
+
             <div class="hero-visual">
                 <div class="hero-mockup">
-                    <img src="/favicon-light.svg" alt="App Preview" class="floating-icon">
-                    <div class="mockup-line"></div>
+                    <img src="/favicon-light.svg" alt="LinkMap Icon" class="floating-icon">
                 </div>
             </div>
+
         </div>
     </section>
 
@@ -116,11 +116,33 @@
 
     <section id="about" class="about-section">
         <div class="container about-inner">
+
             <div class="about-image">
-                <div class="about-visual-box">
-                    <img src="/link-map.svg" alt="LinkMap Philosophy" class="about-svg">
+                <div class="mock-node-container">
+                    <svg class="mock-connection-line" viewBox="0 0 100 100" preserveAspectRatio="none">
+                        <path d="M -50,150 Q 50,50 150,-50" />
+                    </svg>
+                    
+                    <div class="mock-node">
+                        <div class="mock-block mock-title">
+                            <i class="fa-solid fa-rocket" style="color: var(--accent-color);"></i> 
+                            {{ about.mock_title }}
+                        </div>
+                        <div class="mock-block mock-text">
+                            {{ about.mock_text }}
+                        </div>
+                        <div class="mock-block mock-task">
+                            <input type="checkbox" checked disabled> 
+                            <span style="text-decoration: line-through; opacity: 0.6;">{{ about.mock_task_1 }}</span>
+                        </div>
+                        <div class="mock-block mock-task">
+                            <input type="checkbox" disabled> 
+                            <span>{{ about.mock_task_2 }}</span>
+                        </div>
+                    </div>
                 </div>
             </div>
+
             <div class="about-content">
                 <span class="section-subtitle">{{ about.subtitle }}</span>
                 <h2 class="section-title">{{ about.title }}</h2>
@@ -144,6 +166,31 @@
             </div>
         </div>
     </section>
+
+    <section class="editorial-section">
+        <div class="container editorial-inner">
+            <div class="editorial-heading">
+                <h2>{{ editorial.title }}</h2>
+            </div>
+            <div class="editorial-content">
+                <article class="editorial-article">
+                    <h3>{{ editorial.topic_1_title }}</h3>
+                    <p>{{ editorial.topic_1_text }}</p>
+                </article>
+                
+                <article class="editorial-article">
+                    <h3>{{ editorial.topic_2_title }}</h3>
+                    <p>{{ editorial.topic_2_text }}</p>
+                </article>
+
+                <article class="editorial-article">
+                    <h3>{{ editorial.topic_3_title }}</h3>
+                    <p>{{ editorial.topic_3_text }}</p>
+                </article>
+            </div>
+        </div>
+    </section>
+    
 </main>
 
     <div id="global-footer-placeholder"></div>

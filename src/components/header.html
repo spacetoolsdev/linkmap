@@ -6,30 +6,36 @@
             </div>
         </a>
 
-        <nav class="main-nav">
-            <ul>
-                <li><a href="#features">{{ header.features }}</a></li>
-                <li><a href="#about">{{ header.about }}</a></li>
-            </ul>
-        </nav>
+        <button class="mobile-menu-toggle" aria-label="Abrir Menu">
+            <span class="hamburger-line"></span>
+        </button>
 
-        <div class="header-actions">
-            <div class="dropdown lang-dropdown">
-                <button class="dropbtn">
-                    <i class="fa-solid fa-globe"></i>
-                    <span>{{ lang_name }}</span>
-                    <i class="fa-solid fa-chevron-down"></i>
-                </button>
-                <div class="dropdown-content">
-                    <a href="/">English</a>
-                    <a href="/pt/">Português</a>
+        <div class="header-nav-wrapper">
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#features">{{ header.features }}</a></li>
+                    <li><a href="#about">{{ header.about }}</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <div class="dropdown lang-dropdown">
+                    <button class="dropbtn">
+                        <i class="fa-solid fa-globe"></i>
+                        <span>{{ lang_name }}</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                    <div class="dropdown-content">
+                        <a href="/">English</a>
+                        <a href="/pt/">Português</a>
+                    </div>
                 </div>
+                
+                <a href="/app/" class="btn-primary app-btn">
+                    <span>{{ header.btn_app }}</span>
+                    <i class="fa-solid fa-arrow-right-to-bracket"></i>
+                </a>
             </div>
-            
-            <a href="/app/" class="btn-primary app-btn">
-                <span>{{ header.btn_app }}</span>
-                <i class="fa-solid fa-arrow-right-to-bracket"></i>
-            </a>
         </div>
-    </div>
+        </div>
 </header>

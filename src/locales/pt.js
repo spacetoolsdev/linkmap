@@ -15,7 +15,7 @@ export default {
     
     menu_project: "Projeto",
     label_project_name: "Nome do projeto:",
-    placeholder_project_name: "Ex: Planejamento de Marketing",
+    placeholder_project_name: "Ex: Planejamento de marketing",
     label_project_author: "Autor:",
     placeholder_project_author: "Nome",
     label_project_date: "Data:",
@@ -54,23 +54,23 @@ export default {
     context_container_add_node: "Adicionar novo nó",
 
     // --- BARRA FLUTUANTE & TOOLTIPS ---
-    tooltip_add_title: "Adicionar Título",
-    tooltip_add_paragraph: "Adicionar Parágrafo",
-    tooltip_add_checkbox: "Adicionar Tarefa",
-    tooltip_add_divider: "Adicionar Divisor",
+    tooltip_add_title: "Adicionar título",
+    tooltip_add_paragraph: "Adicionar parágrafo",
+    tooltip_add_checkbox: "Adicionar tarefa",
+    tooltip_add_divider: "Adicionar divisor",
     tooltip_bold: "Negrito",
     tooltip_italic: "Itálico",
     tooltip_underline: "Sublinhado",
-    tooltip_link_add: "Adicionar Link",
-    tooltip_link_remove: "Remover Link",
-    tooltip_color_text: "Cor do Texto",
-    tooltip_finish_editing: "Concluir Edição",
-    tooltip_move_up: "Mover para Cima",
-    tooltip_move_down: "Mover para Baixo",
-    tooltip_remove_block: "Remover Bloco",
-    tooltip_block_up: "Mover para Cima",
-    tooltip_block_down: "Mover para Baixo",
-    tooltip_block_remove: "Remover Bloco",
+    tooltip_link_add: "Adicionar link",
+    tooltip_link_remove: "Remover link",
+    tooltip_color_text: "Cor do texto",
+    tooltip_finish_editing: "Concluir edição",
+    tooltip_move_up: "Mover para cima",
+    tooltip_move_down: "Mover para baixo",
+    tooltip_remove_block: "Remover bloco",
+    tooltip_block_up: "Mover para cima",
+    tooltip_block_down: "Mover para baixo",
+    tooltip_block_remove: "Remover bloco",
     placeholder_title: "Título...",
     placeholder_checkbox: "Tarefa...",
     placeholder_paragraph: "Escreva aqui...",
@@ -112,34 +112,34 @@ export default {
     notification_import_error_message: "O arquivo selecionado não é válido.",
     notification_export_success_message: "O seu mapa mental foi salvo como",
     notification_export_error_title: "Erro de exportação",
-    notification_export_error_message: "Ocorreu um erro ao exportar a imagem. Verifique a consola.",
+    notification_export_error_message: "Ocorreu um erro ao exportar a imagem. Verifique o console.",
     console_error_import: "Erro ao importar JSON:",
     console_error_export: "Erro ao gerar PNG:",
 
     // --- GUIA DE FUNCIONALIDADES ---
-    help_guide_block_editor: "Editor de Blocos",
-    help_guide_creation: "Criação Flexível:",
-    help_guide_creation_desc: "Use o menu de formatação para adicionar Títulos, Tarefas, Parágrafos e Divisores.",
+    help_guide_block_editor: "Editor de blocos",
+    help_guide_creation: "Criação flexível:",
+    help_guide_creation_desc: "Use o menu de formatação para adicionar títulos, tarefas, parágrafos e divisores.",
     help_guide_reorg: "Reorganização:",
     help_guide_reorg_desc: "No modo edição, use as setas para mover blocos para cima ou para baixo.",
     help_guide_links: "Links:",
     help_guide_links_desc: "Selecione um texto para transformar em hiperligação.",
-    help_guide_selection: "Seleção e Movimento",
-    help_guide_lasso: "Seleção Lasso:",
+    help_guide_selection: "Seleção e movimento",
+    help_guide_lasso: "Seleção lasso:",
     help_guide_lasso_desc_1: "Segure",
     help_guide_lasso_desc_2: "e arraste para selecionar vários nós ao mesmo tempo.",
-    help_guide_drag: "Arrasto em Grupo:",
+    help_guide_drag: "Arrasto em grupo:",
     help_guide_drag_desc: "Mova um nó selecionado para deslocar todo o grupo.",
-    help_guide_shortcuts: "Atalhos Úteis",
+    help_guide_shortcuts: "Atalhos úteis",
     help_guide_tab_desc: "Cria um nó filho a partir do selecionado.",
     help_guide_ctrl_a_desc: "Seleciona todos os elementos do mapa.",
-    help_guide_undo_desc: "Desfazer e Refazer ações.",
+    help_guide_undo_desc: "Desfazer e refazer ações.",
 
     // --- NOTAS DA VERSÃO ---
     help_updates_version: "Versão 2.0",
-    help_updates_editor: "Novo Editor:",
+    help_updates_editor: "Novo editor:",
     help_updates_editor_desc: "Implementação do sistema de blocos estilo Notion.",
-    help_updates_history: "Histórico Avançado:",
+    help_updates_history: "Histórico avançado:",
     help_updates_history_desc: "Undo/Redo agora suporta todas as novas interações de blocos.",
     help_updates_ui: "UI Refinada:",
     help_updates_ui_desc: "Tooltips inteligentes e menus de contexto arrastáveis.",
@@ -147,7 +147,7 @@ export default {
     help_updates_perf_desc: "Refatoração completa para módulos ES6 (mais rápido e leve).",
 
     // --- keybod.js ---
-    node_new_child: "Novo Filho",
+    node_new_child: "Novo filho",
 
     // --- nodes.js ---
     tooltip_comments: "Comentários",
@@ -167,13 +167,13 @@ export default {
     },
 
     seo: {
-        title: "LinkMap Pro - O Melhor Criador de Mapas Mentais Offline",
-        description: "Organize as suas ideias visualmente com o LinkMap Pro. Editor de blocos estilo Notion, 100% offline, seguro e gratuito. Comece a mapear agora!"
+        title: "LinkMap - O Melhor Criador de Mapas Mentais Offline",
+        description: "Organize as suas ideias visualmente com o LinkMap. Editor de blocos estilo Notion, 100% offline, seguro e gratuito. Comece a mapear agora!"
     },
 
     home: {
         hero_title: "Transforme as suas ideias em mapas visuais poderosos.",
-        hero_subtitle: "O LinkMap Pro é o espaço de trabalho definitivo para pensamento visual. Organize projetos, notas e tarefas numa interface fluida e intuitiva.",
+        hero_subtitle: "O LinkMap é o espaço de trabalho definitivo para pensamento visual. Organize projetos, notas e tarefas numa interface fluida e intuitiva.",
         btn_start: "Abrir Ferramenta Grátis",
         btn_learn_more: "Saber Mais",
         badge_fast: "Ultrarrápido",
@@ -193,11 +193,26 @@ export default {
     about: {
         subtitle: "A Nossa Filosofia",
         title: "Pensado para quem valoriza o foco e a clareza.",
-        text_p1: "O LinkMap Pro nasceu da necessidade de uma ferramenta de mapeamento mental que não fosse apenas visual, mas também funcional. Acreditamos que o software deve ser uma extensão do seu cérebro, não um obstáculo.",
+        text_p1: "O LinkMap nasceu da necessidade de uma ferramenta de mapeamento mental que não fosse apenas visual, mas também funcional. Acreditamos que o software deve ser uma extensão do seu cérebro, não um obstáculo.",
         text_p2: "Diferente de outras ferramentas, focamos na velocidade e na privacidade. Por ser 100% offline-first, os seus dados nunca saem do seu dispositivo, garantindo segurança total para os seus projetos mais confidenciais.",
         item_1: "Interface minimalista e sem distrações",
         item_2: "Armazenamento local e seguro",
-        item_3: "Exportação em alta resolução para apresentações"
+        item_3: "Exportação em alta resolução para apresentações",
+
+        mock_title: "Lançamento do Projeto",
+        mock_text: "Ideias principais para a campanha de marketing. Não esquecer de rever os prazos!",
+        mock_task_1: "Definir público-alvo",
+        mock_task_2: "Criar rascunhos visuais",
+    },
+
+    editorial: {
+        title: "Todos os seus pensamentos. Em um só lugar.",
+        topic_1_title: "Arquitetura de Informação",
+        topic_1_text: "Estruture projetos complexos sem se sentir preso numa página linear. O LinkMap permite que comece com um conceito central e expanda o seu pensamento para qualquer direção, criando ramificações naturais para o seu planeamento de software, fluxos de utilizador ou árvores de decisão.",
+        topic_2_title: "Pesquisa e Conexão de Conceitos",
+        topic_2_text: "Ao investigar novos tópicos ou estudar materiais complexos, a verdadeira aprendizagem acontece nas conexões. Utilize os nossos nós em estilo bloco para redigir anotações ricas e interligá-las livremente, visualizando a relação exata entre diferentes pedaços de conhecimento.",
+        topic_3_title: "Brainstorming Dinâmico",
+        topic_3_text: "Despeje os seus pensamentos no ecrã à velocidade da luz. Sem menus complicados ou formatações restritas. Arraste, solte, conecte e reorganize as suas ideias até que o caos se transforme num mapa claro e acionável."
     },
 
     header: {

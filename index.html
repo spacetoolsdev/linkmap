@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
     
-    <title>LinkMap Pro - The Best Offline Mind Mapping Tool</title>
-    <meta name="description" content="Organize your ideas visually with LinkMap Pro. Notion-style block editor, 100% offline, secure and free. Start mapping now!">
-    <meta name="author" content="SpaceTools Dev">
+    <title>LinkMap - The Best Offline Mind Mapping Tool</title>
+    <meta name="description" content="Organize your ideas visually with LinkMap. Notion-style block editor, 100% offline, secure and free. Start mapping now!">
+    <meta name="author" content="SpaceTools dev">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://linkmap.spacetools.dev/">
 
@@ -16,16 +16,16 @@
 
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://linkmap.spacetools.dev/">
-    <meta property="og:title" content="LinkMap Pro - The Best Offline Mind Mapping Tool">
-    <meta property="og:description" content="Organize your ideas visually with LinkMap Pro. Notion-style block editor, 100% offline, secure and free. Start mapping now!">
+    <meta property="og:title" content="LinkMap - The Best Offline Mind Mapping Tool">
+    <meta property="og:description" content="Organize your ideas visually with LinkMap. Notion-style block editor, 100% offline, secure and free. Start mapping now!">
     <meta property="og:image" content="https://www.spacetools.dev/assets/og-image-en.png">
-    <meta property="og:site_name" content="LinkMap Pro">
+    <meta property="og:site_name" content="LinkMap">
     <meta property="og:locale" content="en">
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://linkmap.spacetools.dev/">
-    <meta name="twitter:title" content="LinkMap Pro - The Best Offline Mind Mapping Tool">
-    <meta name="twitter:description" content="Organize your ideas visually with LinkMap Pro. Notion-style block editor, 100% offline, secure and free. Start mapping now!">
+    <meta name="twitter:title" content="LinkMap - The Best Offline Mind Mapping Tool">
+    <meta name="twitter:description" content="Organize your ideas visually with LinkMap. Notion-style block editor, 100% offline, secure and free. Start mapping now!">
     <meta name="twitter:image" content="https://www.spacetools.dev/assets/og-image-en.png">
 
     <link rel="icon" href="/favicon-light.svg" media="(prefers-color-scheme: light)" type="image/svg+xml">
@@ -34,21 +34,21 @@
 
     <link rel="stylesheet" href="/src/css/global.css">
     <link rel="stylesheet" href="/src/css/pages.css">
-
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <script type="module" src="/src/pages/pages-main.js"></script>
 
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",
-      "name": "LinkMap Pro",
+      "name": "LinkMap",
       "operatingSystem": "Windows, MacOS, Linux, Android, iOS",
       "applicationCategory": "ProductivityApplication",
-      "description": "Organize your ideas visually with LinkMap Pro. Notion-style block editor, 100% offline, secure and free. Start mapping now!",
+      "description": "Organize your ideas visually with LinkMap. Notion-style block editor, 100% offline, secure and free. Start mapping now!",
       "url": "https://linkmap.spacetools.dev/",
       "author": {
         "@type": "Organization",
-        "name": "SpaceTools Dev",
+        "name": "SpaceTools dev",
         "url": "https://www.spacetools.dev"
       },
       "offers": {
@@ -74,32 +74,38 @@
             </div>
         </a>
 
-        <nav class="main-nav">
-            <ul>
-                <li><a href="#features">Features</a></li>
-                <li><a href="#about">About</a></li>
-            </ul>
-        </nav>
+        <button class="mobile-menu-toggle" aria-label="Abrir Menu">
+            <span class="hamburger-line"></span>
+        </button>
 
-        <div class="header-actions">
-            <div class="dropdown lang-dropdown">
-                <button class="dropbtn">
-                    <i class="fa-solid fa-globe"></i>
-                    <span>English</span>
-                    <i class="fa-solid fa-chevron-down"></i>
-                </button>
-                <div class="dropdown-content">
-                    <a href="/">English</a>
-                    <a href="/pt/">Português</a>
+        <div class="header-nav-wrapper">
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#about">About</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <div class="dropdown lang-dropdown">
+                    <button class="dropbtn">
+                        <i class="fa-solid fa-globe"></i>
+                        <span>English</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                    <div class="dropdown-content">
+                        <a href="/">English</a>
+                        <a href="/pt/">Português</a>
+                    </div>
                 </div>
+                
+                <a href="/app/" class="btn-primary app-btn">
+                    <span>Open App</span>
+                    <i class="fa-solid fa-arrow-right-to-bracket"></i>
+                </a>
             </div>
-            
-            <a href="/app/" class="btn-primary app-btn">
-                <span>Open App</span>
-                <i class="fa-solid fa-arrow-right-to-bracket"></i>
-            </a>
         </div>
-    </div>
+        </div>
 </header>
 
     <main>
@@ -107,7 +113,7 @@
         <div class="container hero-inner">
             <div class="hero-content">
                 <h1 class="hero-title">Turn your ideas into powerful visual maps.</h1>
-                <p class="hero-subtitle">Link Map Pro is the ultimate workspace for visual thinking. Organize projects, notes, and tasks in a fluid and intuitive interface.</p>
+                <p class="hero-subtitle">LinkMap is the ultimate workspace for visual thinking. Organize projects, notes, and tasks in a fluid and intuitive interface.</p>
                 
                 <div class="hero-actions">
                     <a href="/app/" class="btn-primary btn-large">Open Tool for Free</a>
@@ -120,13 +126,15 @@
                     <span><i class="fa-solid fa-cloud-sun"></i> Offline Support</span>
                 </div>
             </div>
-            
+
             <div class="hero-visual">
+                <div class="canvas-grid-bg" aria-hidden="true"></div>
+                
                 <div class="hero-mockup">
-                    <img src="/favicon-light.svg" alt="App Preview" class="floating-icon">
-                    <div class="mockup-line"></div>
+                    <img src="/favicon-light.svg" alt="MindMap Icon" class="floating-icon">
                 </div>
             </div>
+
         </div>
     </section>
 
@@ -152,15 +160,37 @@
 
     <section id="about" class="about-section">
         <div class="container about-inner">
+
             <div class="about-image">
-                <div class="about-visual-box">
-                    <img src="/link-map.svg" alt="LinkMap Philosophy" class="about-svg">
+                <div class="mock-node-container">
+                    <svg class="mock-connection-line" viewBox="0 0 100 100" preserveAspectRatio="none">
+                        <path d="M -50,150 Q 50,50 150,-50" />
+                    </svg>
+                    
+                    <div class="mock-node">
+                        <div class="mock-block mock-title">
+                            <i class="fa-solid fa-rocket" style="color: var(--accent-color);"></i> 
+                            Project Launch
+                        </div>
+                        <div class="mock-block mock-text">
+                            Main ideas for the marketing campaign. Don't forget to review the deadlines!
+                        </div>
+                        <div class="mock-block mock-task">
+                            <input type="checkbox" checked disabled> 
+                            <span style="text-decoration: line-through; opacity: 0.6;">Define target audience</span>
+                        </div>
+                        <div class="mock-block mock-task">
+                            <input type="checkbox" disabled> 
+                            <span>Create visual drafts</span>
+                        </div>
+                    </div>
                 </div>
             </div>
+
             <div class="about-content">
                 <span class="section-subtitle">Our Philosophy</span>
                 <h2 class="section-title">Designed for those who value focus and clarity.</h2>
-                <p class="about-text">LinkMap Pro was born from the need for a mind mapping tool that is not only visual but also functional. We believe software should be an extension of your brain, not an obstacle.</p>
+                <p class="about-text">LinkMap was born from the need for a mind mapping tool that is not only visual but also functional. We believe software should be an extension of your brain, not an obstacle.</p>
                 <p class="about-text">Unlike other tools, we focus on speed and privacy. Being 100% offline-first, your data never leaves your device, ensuring total security for your most confidential projects.</p>
                 
                 <div class="about-check-list">
@@ -180,6 +210,31 @@
             </div>
         </div>
     </section>
+
+    <section class="editorial-section">
+        <div class="container editorial-inner">
+            <div class="editorial-heading">
+                <h2>All your thoughts. In one place.</h2>
+            </div>
+            <div class="editorial-content">
+                <article class="editorial-article">
+                    <h3>Information Architecture</h3>
+                    <p>Structure complex projects without feeling trapped on a linear page. LinkMap allows you to start with a core concept and expand your thinking in any direction, creating natural branches for software planning, user flows, or decision trees.</p>
+                </article>
+                
+                <article class="editorial-article">
+                    <h3>Research and Concept Connection</h3>
+                    <p>When investigating new topics or studying complex materials, true learning happens in the connections. Use our block-style nodes to draft rich notes and link them freely, visualizing the exact relationship between different pieces of knowledge.</p>
+                </article>
+
+                <article class="editorial-article">
+                    <h3>Dynamic Brainstorming</h3>
+                    <p>Pour your thoughts onto the screen at the speed of light. No complicated menus or strict formatting. Drag, drop, connect, and reorganize your ideas until chaos transforms into a clear, actionable map.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+    
 </main>
 
     <footer class="site-footer">
@@ -191,11 +246,10 @@
             </div>
             <p class="footer-about-spacetools">
                 LinkMap is a project by SpaceTools, dedicated to building simple and powerful tools for visual thinkers and creators. Explore more at 
-                <a href="https://spacetools.dev" target="_blank" class="spacetools-link">spacetools.dev</a>
+                <a href="https://spacetools.dev" target="_blank" rel="noopener noreferrer" class="spacetools-link">spacetools.dev</a>
             </p>
             <div class="social-links">
-                <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
-                <a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                <a href="https://github.com/spacetoolsdev/" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
             </div>
         </div>
 
@@ -211,7 +265,7 @@
 
     <div class="footer-bottom">
         <div class="container">
-            <p>&copy; 2026 LinkMap. All rights reserved.</p>
+            <p>&copy; <span id="current-year"></span> LinkMap. Space Tools Development. All rights reserved.</p>
         </div>
     </div>
 </footer>

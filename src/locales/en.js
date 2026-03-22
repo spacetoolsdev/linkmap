@@ -9,12 +9,12 @@ export default {
 
     // --- TOP MENU ---
     menu_edit: "Edit",
-    btn_new_project: "New Project",
+    btn_new_project: "New project",
     btn_undo: "Undo (Ctrl + Z)",
     btn_redo: "Redo (Ctrl + Y)",
     menu_project: "Project",
     label_project_name: "Project name:",
-    placeholder_project_name: "Ex: Marketing Plan",
+    placeholder_project_name: "Ex: Marketing plan",
     label_project_author: "Author:",
     placeholder_project_author: "Name",
     label_project_date: "Date:",
@@ -27,8 +27,8 @@ export default {
     menu_search: "Search",
     placeholder_search_input: "Search text in map...",
     menu_info: "Information",
-    btn_guide: "Features Guide",
-    btn_updates: "Release Notes",
+    btn_guide: "Features guide",
+    btn_updates: "Release notes",
     menu_settings: "Settings",
     label_theme: "Theme:",
     theme_light_btn: "Light",
@@ -53,23 +53,23 @@ export default {
     context_container_add_node: "Add new node",
 
     // --- BARRA FLUTUANTE & TOOLTIPS ---
-    tooltip_add_title: "Add Title",
-    tooltip_add_paragraph: "Add Paragraph",
-    tooltip_add_checkbox: "Add Task",
-    tooltip_add_divider: "Add Divider",
+    tooltip_add_title: "Add title",
+    tooltip_add_paragraph: "Add paragraph",
+    tooltip_add_checkbox: "Add task",
+    tooltip_add_divider: "Add divider",
     tooltip_bold: "Bold",
     tooltip_italic: "Italic",
     tooltip_underline: "Underline",
-    tooltip_link_add: "Add Link",
-    tooltip_link_remove: "Remove Link",
-    tooltip_color_text: "Text Color",
-    tooltip_finish_editing: "Finish Editing",
-    tooltip_move_up: "Move Up",
-    tooltip_move_down: "Move Down",
-    tooltip_remove_block: "Remove Block",
-    tooltip_block_up: "Mover para Cima",
-    tooltip_block_down: "Mover para Baixo",
-    tooltip_block_remove: "Remover Bloco",
+    tooltip_link_add: "Add link",
+    tooltip_link_remove: "Remove link",
+    tooltip_color_text: "Text color",
+    tooltip_finish_editing: "Finish editing",
+    tooltip_move_up: "Move up",
+    tooltip_move_down: "Move down",
+    tooltip_remove_block: "Remove block",
+    tooltip_block_up: "Move up",
+    tooltip_block_down: "Move down",
+    tooltip_block_remove: "Remove block",
     placeholder_title: "Title...",
     placeholder_checkbox: "Task...",
     placeholder_paragraph: "Type here...",
@@ -99,11 +99,11 @@ export default {
     modal_confirm_delete_message: "Are you sure you want to delete this node? Child nodes will be linked to the grandparent node.",
     modal_link_title: "Add/Edit link",
     modal_link_message: "Enter the full URL (e.g., https://www.spacetools.dev)",
-    guide_title: "Features Guide",
-    updates_title: "Release Notes",
+    guide_title: "Features guide",
+    updates_title: "Release notes",
 
     // --- SYSTEM NOTIFICATIONS ---
-    modal_notification_title_default: "Notification Title",
+    modal_notification_title_default: "Notification title",
     modal_notification_message_default: "Notification message here.",
     notification_export_success_title: "Export completed",
     notification_import_success_title: "Import completed",
@@ -111,35 +111,35 @@ export default {
     notification_import_error_title: "Import error",
     notification_import_error_message: "The selected file is not valid.",
     notification_export_success_message: "Your mind map was saved as",
-    notification_export_error_title: "Export Error",
+    notification_export_error_title: "Export error",
     notification_export_error_message: "An error occurred while exporting the image. Check the console.",
     console_error_import: "Error importing JSON:",
     console_error_export: "Error generating PNG:",
 
     // --- FEATURES GUIDE ---
-    help_guide_block_editor: "Block Editor",
-    help_guide_creation: "Flexible Creation:",
-    help_guide_creation_desc: "Use the formatting menu to add Titles, Tasks, Paragraphs, and Dividers.",
+    help_guide_block_editor: "Block editor",
+    help_guide_creation: "Flexible creation:",
+    help_guide_creation_desc: "Use the formatting menu to add titles, tasks, paragraphs, and dividers.",
     help_guide_reorg: "Reorganization:",
     help_guide_reorg_desc: "In edit mode, use the arrows to move blocks up or down.",
     help_guide_links: "Links:",
     help_guide_links_desc: "Select a text to transform it into a hyperlink.",
-    help_guide_selection: "Selection and Movement",
-    help_guide_lasso: "Lasso Selection:",
+    help_guide_selection: "Selection and movement",
+    help_guide_lasso: "Lasso selection:",
     help_guide_lasso_desc_1: "Hold",
     help_guide_lasso_desc_2: "and drag to select multiple nodes at once.",
-    help_guide_drag: "Group Dragging:",
+    help_guide_drag: "Group dragging:",
     help_guide_drag_desc: "Move a selected node to shift the entire group.",
-    help_guide_shortcuts: "Useful Shortcuts",
+    help_guide_shortcuts: "Useful shortcuts",
     help_guide_tab_desc: "Creates a child node from the selected one.",
     help_guide_ctrl_a_desc: "Selects all elements on the map.",
-    help_guide_undo_desc: "Undo and Redo actions.",
+    help_guide_undo_desc: "Undo and redo actions.",
 
     // --- RELEASE NOTES ---
     help_updates_version: "Version 2.0",
-    help_updates_editor: "New Editor:",
+    help_updates_editor: "New editor:",
     help_updates_editor_desc: "Implementation of the Notion-style block system.",
-    help_updates_history: "Advanced History:",
+    help_updates_history: "Advanced history:",
     help_updates_history_desc: "Undo/Redo now supports all new block interactions.",
     help_updates_ui: "Refined UI:",
     help_updates_ui_desc: "Smart tooltips and draggable context menus.",
@@ -147,7 +147,7 @@ export default {
     help_updates_perf_desc: "Complete refactoring to ES6 modules (faster and lighter).",
 
     // --- keybod.js ---
-    node_new_child: "New Child Node",
+    node_new_child: "New child node",
 
     // --- nodes.js ---
     tooltip_comments: "Comments",
@@ -167,13 +167,13 @@ export default {
     },
 
     seo: {
-        title: "LinkMap Pro - The Best Offline Mind Mapping Tool",
-        description: "Organize your ideas visually with LinkMap Pro. Notion-style block editor, 100% offline, secure and free. Start mapping now!"
+        title: "LinkMap - The Best Offline Mind Mapping Tool",
+        description: "Organize your ideas visually with LinkMap. Notion-style block editor, 100% offline, secure and free. Start mapping now!"
     },
 
     home: {
         hero_title: "Turn your ideas into powerful visual maps.",
-        hero_subtitle: "Link Map Pro is the ultimate workspace for visual thinking. Organize projects, notes, and tasks in a fluid and intuitive interface.",
+        hero_subtitle: "LinkMap is the ultimate workspace for visual thinking. Organize projects, notes, and tasks in a fluid and intuitive interface.",
         btn_start: "Open Tool for Free",
         btn_learn_more: "Learn More",
         badge_fast: "Ultra-fast",
@@ -193,11 +193,26 @@ export default {
     about: {
         subtitle: "Our Philosophy",
         title: "Designed for those who value focus and clarity.",
-        text_p1: "LinkMap Pro was born from the need for a mind mapping tool that is not only visual but also functional. We believe software should be an extension of your brain, not an obstacle.",
+        text_p1: "LinkMap was born from the need for a mind mapping tool that is not only visual but also functional. We believe software should be an extension of your brain, not an obstacle.",
         text_p2: "Unlike other tools, we focus on speed and privacy. Being 100% offline-first, your data never leaves your device, ensuring total security for your most confidential projects.",
         item_1: "Minimalist and distraction-free interface",
         item_2: "Secure local storage",
-        item_3: "High-resolution export for presentations"
+        item_3: "High-resolution export for presentations",
+
+        mock_title: "Project Launch",
+        mock_text: "Main ideas for the marketing campaign. Don't forget to review the deadlines!",
+        mock_task_1: "Define target audience",
+        mock_task_2: "Create visual drafts",
+    },
+
+    editorial: {
+        title: "All your thoughts. In one place.",
+        topic_1_title: "Information Architecture",
+        topic_1_text: "Structure complex projects without feeling trapped on a linear page. LinkMap allows you to start with a core concept and expand your thinking in any direction, creating natural branches for software planning, user flows, or decision trees.",
+        topic_2_title: "Research and Concept Connection",
+        topic_2_text: "When investigating new topics or studying complex materials, true learning happens in the connections. Use our block-style nodes to draft rich notes and link them freely, visualizing the exact relationship between different pieces of knowledge.",
+        topic_3_title: "Dynamic Brainstorming",
+        topic_3_text: "Pour your thoughts onto the screen at the speed of light. No complicated menus or strict formatting. Drag, drop, connect, and reorganize your ideas until chaos transforms into a clear, actionable map."
     },
 
     header: {
