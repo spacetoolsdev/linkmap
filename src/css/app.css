@@ -1132,6 +1132,8 @@ body.light-theme .task-line.is-checked .checkbox::after {
     word-break: break-word;
     color: var(--text-color);
     text-align: left;
+    user-select: text;
+    -webkit-user-select: text;
 }
 
 .block-content p, 

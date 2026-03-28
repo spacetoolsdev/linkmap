@@ -63,10 +63,18 @@ export function createNode(x, y, parentId = null, text = null, color = null, id 
     // 1. ESCUDO DE ARRASTO DO NÓ
     // ==========================================
     const handleNodeDragStart = (e) => {
-        // Se tocou nos botões azuis, IGNORA o arrasto e deixa o clique funcionar!
         if (e.target.closest('.comment-icon') || e.target.closest('.collapse-toggle')) {
             return; 
         }
+
+        const isEditing = nodeText.classList.contains('is-editing');
+        const isInsideText = e.target.closest('.node-text');
+        
+        if (isEditing && isInsideText) {
+            e.stopPropagation(); 
+            return; 
+        }
+
         startDrag(e, nodeData);
     };
 
