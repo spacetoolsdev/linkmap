@@ -381,6 +381,8 @@ export function enterEditMode(nodeData) {
 export function exitEditMode(nodeTextElement) {
     if (!nodeTextElement) return;
 
+    window.getSelection().removeAllRanges();
+
     nodeTextElement.classList.remove('is-editing');
 
     nodeTextElement.querySelectorAll('.block-content').forEach(el => el.contentEditable = false);

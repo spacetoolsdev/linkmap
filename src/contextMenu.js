@@ -59,9 +59,6 @@ export function initContextMenus() {
         if (!isMenu) {
             hideAllMenus(); // Fecha os menus imediatamente
 
-            // 👇 A MÁGICA ESTÁ AQUI: Adicionámos "&& e.button === 0" 👇
-            // Só desmarcamos se for clique ESQUERDO! O botão direito (2) não pode desmarcar,
-            // caso contrário o sistema esquece quem é o "pai" antes de abrir o menu.
             if (e.type === 'mousedown' && e.button === 0) {
                 const isNode = e.target.closest('.node');
                 const isLine = e.target.closest('.line-clickable-area') || 
@@ -99,12 +96,16 @@ export function initContextMenus() {
     // ==========================================
     let touchTimer;
     let touchStartX, touchStartY;
-    let isTouchDragging = false; // Variável nova para saber se arrastou o mapa
-    const TOUCH_DURATION = 500; // 500 milissegundos = Toque Longo
+    let isTouchDragging = false; 
+    const TOUCH_DURATION = 500; 
 
     document.addEventListener('touchstart', (e) => {
         if (e.touches.length > 1) return; 
-        isTouchDragging = false; // Reseta a variável a cada toque
+        isTouchDragging = false; 
+        
+        if (e.target.closest('.node-text.is-editing')) {
+            return; // Sai da função, permitindo a seleção nativa de texto do telemóvel
+        }
         
         const touch = e.touches[0];
         touchStartX = touch.clientX;
@@ -113,7 +114,6 @@ export function initContextMenus() {
         touchTimer = setTimeout(() => {
             touchTimer = null;
             
-            // Cria o "Evento Fantasma" de Botão Direito após 500ms
             const simulatedEvent = new MouseEvent('contextmenu', {
                 bubbles: true,
                 cancelable: true,
@@ -172,7 +172,14 @@ export function initContextMenus() {
     // ==========================================
     // 4. EVENTO ORIGINAL DO MENU DE CONTEXTO
     // ==========================================
+    // ==========================================
+    // 4. EVENTO ORIGINAL DO MENU DE CONTEXTO
+    // ==========================================
     document.addEventListener('contextmenu', (e) => {
+        if (e.target.closest('.node-text.is-editing') || e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') {
+            return;
+        }
+
         e.preventDefault(); 
         
         if (e.target.closest('.context-menu')) return;
