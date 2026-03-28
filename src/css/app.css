@@ -988,6 +988,7 @@ body.light-theme .logo-light-theme {
     background-color: var(--button-bg-color); 
     border: 1px solid var(--border-color-input);
     color: var(--text-color);
+    font-family: inherit;
 }
 
 #project-description,
@@ -1283,6 +1284,25 @@ body.light-theme .task-line.is-checked .checkbox::after {
     display: none;
 }
 
+/* Modo ativo do bloco dentro do nó */
+.node-text.is-editing .block-wrapper {
+    border-left: 3px solid transparent;
+    padding-left: 8px;
+    border-radius: 6px;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.node-text.is-editing .block-wrapper.is-active-block {
+    border-left-color: var(--accent-color); 
+    background-color: rgba(0, 170, 255, 0.05);
+}
+
+.block-wrapper.is-active-block .block-controls {
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+/* Modo ativo do bloco dentro do nó fim */
+
 @keyframes spin {
     0% { transform: rotate(0deg); }
     100% { transform: rotate(360deg); }
@@ -1343,6 +1363,18 @@ body.light-theme .task-line.is-checked .checkbox::after {
         border-radius: 0;
         margin-top: 0;
         border-bottom: 1px solid var(--bg-color);
+        padding: 15px; 
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .dropdown-projeto {
+        width: 100%;
+    }
+
+    #top-menu .dropdown-content input#search-input {
+        width: 100%;
+        margin-top: 10px;
     }
 
     .menu-section.is-open .dropdown.is-active .dropdown-content {

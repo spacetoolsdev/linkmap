@@ -59,11 +59,28 @@ export function createNode(x, y, parentId = null, text = null, color = null, id 
         newNode.style.removeProperty('--this-node-bg-color'); 
     }
 
-    newNode.addEventListener('mousedown', (e) => startDrag(e, nodeData));
-    newNode.addEventListener('touchstart', (e) => startDrag(e, nodeData), { passive: false });
+    // ==========================================
+    // 1. ESCUDO DE ARRASTO DO NÓ
+    // ==========================================
+    const handleNodeDragStart = (e) => {
+        // Se tocou nos botões azuis, IGNORA o arrasto e deixa o clique funcionar!
+        if (e.target.closest('.comment-icon') || e.target.closest('.collapse-toggle')) {
+            return; 
+        }
+        startDrag(e, nodeData);
+    };
 
-    commentIcon.addEventListener('click', (e) => {
+    newNode.addEventListener('mousedown', handleNodeDragStart);
+    newNode.addEventListener('touchstart', handleNodeDragStart, { passive: false });
+
+    // ==========================================
+    // 2. BOTÃO DE COMENTÁRIOS (Click + Touch)
+    // ==========================================
+    const handleCommentAction = (e) => {
         e.stopPropagation();
+        // Previne o "clique duplo fantasma" no mobile e garante resposta instantânea
+        if (e.type === 'touchstart') e.preventDefault(); 
+        
         const bubble = document.getElementById('comment-bubble');
         
         if (bubble && bubble.style.display === 'flex' && bubble.getAttribute('data-active-node') === String(nodeData.id)) {
@@ -74,12 +91,23 @@ export function createNode(x, y, parentId = null, text = null, color = null, id 
             showCommentBubble(nodeData, nodeRect.right + 10, nodeRect.top, false);
             if (bubble) bubble.setAttribute('data-active-node', nodeData.id); 
         }
-    });
+    };
 
-    collapseToggle.addEventListener('click', (e) => {
+    commentIcon.addEventListener('click', handleCommentAction);
+    commentIcon.addEventListener('touchstart', handleCommentAction, { passive: false });
+
+    // ==========================================
+    // 3. BOTÃO DE OCULTAR/MOSTRAR FILHOS (Click + Touch)
+    // ==========================================
+    const handleCollapseAction = (e) => {
         e.stopPropagation();
+        if (e.type === 'touchstart') e.preventDefault(); 
+        
         toggleChildrenVisibility(nodeData);
-    });
+    };
+
+    collapseToggle.addEventListener('click', handleCollapseAction);
+    collapseToggle.addEventListener('touchstart', handleCollapseAction, { passive: false });
 
     nodeText.addEventListener('dblclick', () => {
         enterEditMode(nodeData);

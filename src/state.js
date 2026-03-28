@@ -61,11 +61,32 @@ export function saveToHistory() {
 }
 
 export function saveMindMap() {
+    // 1. Criamos uma cópia LIMPA dos nós, contendo apenas texto e números.
+    // Ignoramos o "element: newNode" para que o LocalStorage não dê erro.
+    const cleanNodes = state.nodes.map(n => ({
+        id: n.id,
+        x: n.x,
+        y: n.y,
+        text: n.text, // Aqui vai estar o nosso HTML com a checkbox guardada!
+        parentId: n.parentId,
+        color: n.color,
+        controlPoints: n.controlPoints,
+        type: n.type,
+        comments: n.comments || [],
+        lineColor: n.lineColor,
+        filhosOcultos: n.filhosOcultos || false,
+        conteudoOculto: n.conteudoOculto || false,
+        textAlign: n.textAlign || 'center'
+    }));
+
+    // 2. Preparamos o pacote final
     const dataToSave = {
-        nodes: state.nodes,
+        nodes: cleanNodes,
         relationships: state.relationships,
         projectData: state.projectData
     };
+    
+    // 3. Guardamos em formato texto no navegador
     localStorage.setItem('mindmapData', JSON.stringify(dataToSave));
     return dataToSave;
 }

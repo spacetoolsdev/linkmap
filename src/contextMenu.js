@@ -44,12 +44,134 @@ let selectedControlPointInfo = null;
 
 export function initContextMenus() {
 
-    document.addEventListener('click', (e) => {
-        if (!e.target.closest('.context-menu')) {
-            hideAllMenus();
+    // ==========================================
+    // 1. FECHAR MENUS E DESMARCAR AO TOCAR FORA
+    // ==========================================
+    const handleOutsideClick = (e) => {
+        // Verifica se o toque foi DENTRO de algum menu de contexto
+        const isMenu = e.target.closest('.context-menu') || 
+                       e.target.closest('#container-context-menu') || 
+                       e.target.closest('#context-menu') || 
+                       e.target.closest('#context-menu-relationship') || 
+                       e.target.closest('#context-menu-line') || 
+                       e.target.closest('#context-menu-control-point');
+        
+        if (!isMenu) {
+            hideAllMenus(); // Fecha os menus imediatamente
+
+            // 👇 A MÁGICA ESTÁ AQUI: Adicionámos "&& e.button === 0" 👇
+            // Só desmarcamos se for clique ESQUERDO! O botão direito (2) não pode desmarcar,
+            // caso contrário o sistema esquece quem é o "pai" antes de abrir o menu.
+            if (e.type === 'mousedown' && e.button === 0) {
+                const isNode = e.target.closest('.node');
+                const isLine = e.target.closest('.line-clickable-area') || 
+                               e.target.closest('.line-relationship-clickable-area') || 
+                               e.target.closest('.line-control-point');
+                
+                const isModal = e.target.closest('.modal-overlay');
+                
+                // Só desmarca se não tocou num nó, numa linha, nem num modal
+                if (!isNode && !isLine && !isModal) {
+                    deselectAll();
+                }
+            }
+        }
+    };
+
+    // Escutamos o mousedown (para o rato) e o touchstart (para o dedo no ecrã)
+    document.addEventListener('mousedown', handleOutsideClick);
+    document.addEventListener('touchstart', handleOutsideClick, { passive: true });
+
+    // ==========================================
+    // 2. ESCUDO DOS BOTÕES (EVITAR BLOQUEIO DO CANVAS)
+    // ==========================================
+    const menus = [containerMenu, nodeMenu, contextMenuRelationship, contextMenuLine, contextMenuControlPoint];
+    menus.forEach(menu => {
+        if (menu) {
+            // Impede que o toque nos botões "vaze" para o fundo e arraste o mapa
+            menu.addEventListener('touchstart', (e) => e.stopPropagation(), { passive: true });
+            menu.addEventListener('mousedown', (e) => e.stopPropagation());
         }
     });
 
+    // ==========================================
+    // 3. SUPORTE A TOQUE LONGO (MOBILE)
+    // ==========================================
+    let touchTimer;
+    let touchStartX, touchStartY;
+    let isTouchDragging = false; // Variável nova para saber se arrastou o mapa
+    const TOUCH_DURATION = 500; // 500 milissegundos = Toque Longo
+
+    document.addEventListener('touchstart', (e) => {
+        if (e.touches.length > 1) return; 
+        isTouchDragging = false; // Reseta a variável a cada toque
+        
+        const touch = e.touches[0];
+        touchStartX = touch.clientX;
+        touchStartY = touch.clientY;
+
+        touchTimer = setTimeout(() => {
+            touchTimer = null;
+            
+            // Cria o "Evento Fantasma" de Botão Direito após 500ms
+            const simulatedEvent = new MouseEvent('contextmenu', {
+                bubbles: true,
+                cancelable: true,
+                clientX: touch.clientX,
+                clientY: touch.clientY,
+                button: 2
+            });
+            
+            e.target.dispatchEvent(simulatedEvent);
+            if (navigator.vibrate) navigator.vibrate(50);
+        }, TOUCH_DURATION);
+    }, { capture: true }); 
+
+    document.addEventListener('touchmove', (e) => {
+        if (!touchTimer) return;
+        const touch = e.touches[0];
+        const moveX = Math.abs(touch.clientX - touchStartX);
+        const moveY = Math.abs(touch.clientY - touchStartY);
+        
+        if (moveX > 10 || moveY > 10) {
+            isTouchDragging = true; // Marca que o utilizador arrastou o ecrã
+            clearTimeout(touchTimer);
+            touchTimer = null;
+        }
+    }, { capture: true });
+
+    document.addEventListener('touchend', (e) => {
+        if (touchTimer) {
+            // Dedo levantou antes dos 500ms (Toque Rápido)
+            clearTimeout(touchTimer);
+            touchTimer = null;
+
+            // Se foi só um toque rápido no vazio (sem arrastar), desmarcamos o nó
+            if (!isTouchDragging) {
+                const isMenu = e.target.closest('.context-menu') || e.target.closest('#container-context-menu');
+                const isNode = e.target.closest('.node');
+                const isLine = e.target.closest('.line-clickable-area') || e.target.closest('.line-control-point');
+                
+                if (!isMenu && !isNode && !isLine) {
+                    deselectAll();
+                }
+            }
+        }
+    }, { capture: true });
+
+    document.addEventListener('touchcancel', () => {
+        if (touchTimer) {
+            clearTimeout(touchTimer);
+            touchTimer = null;
+        }
+    });
+    // ==========================================
+    // FIM DO SUPORTE MOBILE
+    // ==========================================
+
+    // ==========================================
+    // 4. EVENTO ORIGINAL DO MENU DE CONTEXTO
+    // ==========================================
     document.addEventListener('contextmenu', (e) => {
         e.preventDefault(); 
         
@@ -80,7 +202,7 @@ export function initContextMenus() {
     makeDraggable(contextMenuControlPoint);
 
     // ==========================================
-    // AÇÕES DOS BOTÕES DOS MENUS
+    // 5. AÇÕES DOS BOTÕES DOS MENUS
     // ==========================================
     if (addCommentBtn) {
         addCommentBtn.addEventListener('click', () => {
@@ -98,6 +220,7 @@ export function initContextMenus() {
             const clickX = lastRightClickPos.x - containerRect.left - state.viewOffsetX;
             const clickY = lastRightClickPos.y - containerRect.top - state.viewOffsetY;
             
+            // Pega o ID do nó pai se houver apenas UM nó selecionado (Funciona agora no mobile!)
             const parentId = state.selectedElements.length === 1 && state.selectedElements[0].type === 'node' 
                 ? state.selectedElements[0].id 
                 : null;
@@ -375,33 +498,58 @@ function makeDraggable(menu) {
     let offsetX, offsetY;
 
     const startDragMenu = (e) => {
-        if (e.button !== 0 && !e.type.startsWith('touch')) return;
+        // Ignora cliques que não sejam o botão esquerdo do rato
+        if (e.type === 'mousedown' && e.button !== 0) return; 
+        
         isDragging = true;
         
-        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        // Pega as coordenadas, seja do rato ou do dedo no ecrã
+        const clientX = e.type.includes('touch') ? e.touches[0].clientX : e.clientX;
+        const clientY = e.type.includes('touch') ? e.touches[0].clientY : e.clientY;
         
         offsetX = clientX - menu.offsetLeft;
         offsetY = clientY - menu.offsetTop;
 
-        document.addEventListener('mousemove', onMouseMove);
-        document.addEventListener('mouseup', onMouseUp);
-        e.preventDefault();
+        // Ativa os "ouvidos" para o movimento
+        document.addEventListener('mousemove', onMoveMenu);
+        document.addEventListener('touchmove', onMoveMenu, { passive: false }); // passive: false permite cancelar o scroll
+        
+        document.addEventListener('mouseup', stopDragMenu);
+        document.addEventListener('touchend', stopDragMenu);
+        
+        // Evita que tentar arrastar o menu acabe por fazer scroll na página ou arrastar o mapa
+        if (e.cancelable) e.preventDefault();
+        e.stopPropagation();
     };
 
-    const onMouseMove = (e) => {
+    const onMoveMenu = (e) => {
         if (!isDragging) return;
-        const newX = e.clientX - offsetX;
-        const newY = e.clientY - offsetY;
+        
+        // Lê as coordenadas de movimento (rato ou dedo)
+        const clientX = e.type.includes('touch') ? e.touches[0].clientX : e.clientX;
+        const clientY = e.type.includes('touch') ? e.touches[0].clientY : e.clientY;
+
+        const newX = clientX - offsetX;
+        const newY = clientY - offsetY;
+        
         menu.style.left = `${newX}px`;
         menu.style.top = `${newY}px`;
+        
+        // Bloqueia o arrasto do fundo enquanto move o menu
+        if (e.cancelable) e.preventDefault();
+        e.stopPropagation();
     };
 
-    const onMouseUp = () => {
+    const stopDragMenu = () => {
         isDragging = false;
-        document.removeEventListener('mousemove', onMouseMove);
-        document.removeEventListener('mouseup', onMouseUp);
+        // Limpa os "ouvidos" para poupar memória do navegador
+        document.removeEventListener('mousemove', onMoveMenu);
+        document.removeEventListener('touchmove', onMoveMenu);
+        document.removeEventListener('mouseup', stopDragMenu);
+        document.removeEventListener('touchend', stopDragMenu);
     };
 
+    // Agora o cabeçalho do menu escuta tanto o rato quanto o toque do dedo!
     handle.addEventListener('mousedown', startDragMenu);
+    handle.addEventListener('touchstart', startDragMenu, { passive: false });
 }

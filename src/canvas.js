@@ -202,8 +202,6 @@ function handlePointerDown(e) {
 
     if (e.target.closest('.node') || e.target.closest('.context-menu-header') || e.target.closest('.context-menu') || e.button === 2) return;
 
-    if (!e.ctrlKey) deselectAll();
-
     if (e.ctrlKey) {
         isSelecting = true;
         const containerRect = container.getBoundingClientRect();

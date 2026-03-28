@@ -37,6 +37,27 @@ export function initRichText() {
     // ==========================================
     const container = document.getElementById('mindmap-container');
 
+    container.addEventListener('mousedown', (e) => {
+        const wrapper = e.target.closest('.block-wrapper');
+        // Limpa a classe ativa de todos os blocos
+        document.querySelectorAll('.block-wrapper.is-active-block').forEach(el => {
+            if (el !== wrapper) el.classList.remove('is-active-block');
+        });
+        // Adiciona ao bloco clicado
+        if (wrapper) {
+            wrapper.classList.add('is-active-block');
+        }
+    });
+
+    // 2. Deteta foco pelo teclado (ex: tecla Tab ou navegação)
+    container.addEventListener('focusin', (e) => {
+        const wrapper = e.target.closest('.block-wrapper');
+        if (wrapper && !wrapper.classList.contains('is-active-block')) {
+            document.querySelectorAll('.block-wrapper.is-active-block').forEach(el => el.classList.remove('is-active-block'));
+            wrapper.classList.add('is-active-block');
+        }
+    });
+
     container.addEventListener('input', (e) => {
         if (e.target.classList.contains('block-content')) {
             drawLines();
@@ -140,6 +161,16 @@ export function initRichText() {
 
         if (e.target.classList.contains('block-checkbox-ui')) {
             e.target.toggleAttribute('checked');
+            
+            const nodeElement = e.target.closest('.node');
+            const nodeTextElement = nodeElement.querySelector('.node-text');
+            
+            const elementData = state.nodes.find(n => n.element === nodeElement);
+            
+            if (elementData && nodeTextElement) {
+                elementData.text = nodeTextElement.innerHTML; 
+            }
+            
             saveMindMap();
             saveToHistory();
         }
@@ -153,7 +184,10 @@ export function initRichText() {
         if (activeNodeForEditing) exitEditMode(activeNodeForEditing.element.querySelector('.node-text'));
     });
 
-    document.addEventListener('mousedown', (e) => {
+    // ==========================================
+    // SAÍDA DO MODO DE EDIÇÃO (DESKTOP E MOBILE)
+    // ==========================================
+    const handleOutsideEditClick = (e) => {
         if (e.target.closest('.modal-overlay') || e.target.closest('.context-menu')) return;
         if (activeNodeForEditing) {
             const activeNodeElement = activeNodeForEditing.element;
@@ -161,7 +195,33 @@ export function initRichText() {
                 exitEditMode(activeNodeElement.querySelector('.node-text'));
             }
         }
-    });
+    };
+    
+    // Agora o nó fecha a edição tanto com o rato (mousedown) quanto com o toque (touchstart) no fundo
+    document.addEventListener('mousedown', handleOutsideEditClick);
+    document.addEventListener('touchstart', handleOutsideEditClick, { passive: true });
+
+    // ==========================================
+    // ESCUDO MOBILE PARA BOTÕES DE EDIÇÃO
+    // ==========================================
+    document.addEventListener('touchstart', (e) => {
+        const toolbarBtn = e.target.closest('#floating-toolbar button');
+        const blockCtrlBtn = e.target.closest('.block-controls button');
+        const colorPicker = e.target.closest('#toolbar-color-picker');
+        const isFloatingToolbar = e.target.closest('#floating-toolbar');
+        
+        if (toolbarBtn || blockCtrlBtn) {
+            e.stopPropagation(); // Impede o mapa de tentar arrastar o ecrã
+            e.preventDefault();  // Impede o teclado do telemóvel de fechar (mantém o foco no texto!)
+            
+            // Como bloqueámos o evento natural para salvar o teclado, 
+            // forçamos o clique manualmente no botão exato que foi tocado:
+            (toolbarBtn || blockCtrlBtn).click();
+            
+        } else if (colorPicker || isFloatingToolbar) {
+            e.stopPropagation(); // Protege o resto da barra preta para não arrastar o ecrã
+        }
+    }, { capture: true, passive: false }); // capture: true garante que este escudo age antes de tudo o resto
 
     document.addEventListener('selectionchange', () => {
         if (!activeNodeForEditing) return;

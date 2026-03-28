@@ -102,12 +102,22 @@ export function initComments() {
         }
     });
 
-    document.addEventListener('mousedown', (e) => {
+    // FECHAR AO TOCAR FORA (DESKTOP E MOBILE)
+    const handleOutsideCommentClick = (e) => {
         if (commentBubble.style.display === 'flex' && !commentBubble.contains(e.target) && !e.target.closest('.comment-icon') && !e.target.closest('#add-comment-btn')) {
             commentBubble.style.display = 'none';
             activeNodeForComments = null;
         }
-    });
+    };
+
+    document.addEventListener('mousedown', handleOutsideCommentClick);
+    document.addEventListener('touchstart', handleOutsideCommentClick, { passive: true });
+
+    // ESCUDO DO BALÃO DE COMENTÁRIOS
+    if (commentBubble) {
+        commentBubble.addEventListener('touchstart', (e) => e.stopPropagation(), { passive: true });
+        commentBubble.addEventListener('mousedown', (e) => e.stopPropagation());
+    }
 }
 
 export function showCommentBubble(nodeData, x, y, showForm = true) {
@@ -176,33 +186,55 @@ function makeDraggable(menu) {
     let offsetX, offsetY;
 
     const startDragMenu = (e) => {
-        if (e.target.tagName.toLowerCase() === 'input' || e.target.tagName.toLowerCase() === 'textarea' || e.target.tagName.toLowerCase() === 'button') return;
-        if (e.button !== 0 && !e.type.startsWith('touch')) return;
+        // Não arrasta se o utilizador estiver a tentar clicar num input ou botão
+        const tagName = e.target.tagName.toLowerCase();
+        if (tagName === 'input' || tagName === 'textarea' || tagName === 'button') return;
+        
+        // Ignora se não for o botão esquerdo do rato
+        if (e.type === 'mousedown' && e.button !== 0) return;
 
         isDragging = true;
-        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        
+        // Pega as coordenadas (rato ou dedo)
+        const clientX = e.type.includes('touch') ? e.touches[0].clientX : e.clientX;
+        const clientY = e.type.includes('touch') ? e.touches[0].clientY : e.clientY;
         
         offsetX = clientX - menu.offsetLeft;
         offsetY = clientY - menu.offsetTop;
 
-        document.addEventListener('mousemove', onMouseMove);
-        document.addEventListener('mouseup', onMouseUp);
+        // Ativa os ouvintes de movimento
+        document.addEventListener('mousemove', onMoveMenu);
+        document.addEventListener('touchmove', onMoveMenu, { passive: false });
+        
+        document.addEventListener('mouseup', stopDragMenu);
+        document.addEventListener('touchend', stopDragMenu);
+        
+        // Previne o comportamento padrão (scroll/arrasto do ecrã) exceto em inputs
+        if (e.cancelable && !tagName.match(/input|textarea|button/i)) e.preventDefault();
+        e.stopPropagation();
     };
 
-    const onMouseMove = (e) => {
+    const onMoveMenu = (e) => {
         if (!isDragging) return;
-        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        
+        const clientX = e.type.includes('touch') ? e.touches[0].clientX : e.clientX;
+        const clientY = e.type.includes('touch') ? e.touches[0].clientY : e.clientY;
+        
         menu.style.left = `${clientX - offsetX}px`;
         menu.style.top = `${clientY - offsetY}px`;
+        
+        if (e.cancelable) e.preventDefault();
+        e.stopPropagation();
     };
 
-    const onMouseUp = () => {
+    const stopDragMenu = () => {
         isDragging = false;
-        document.removeEventListener('mousemove', onMouseMove);
-        document.removeEventListener('mouseup', onMouseUp);
+        document.removeEventListener('mousemove', onMoveMenu);
+        document.removeEventListener('touchmove', onMoveMenu);
+        document.removeEventListener('mouseup', stopDragMenu);
+        document.removeEventListener('touchend', stopDragMenu);
     };
 
     handle.addEventListener('mousedown', startDragMenu);
+    handle.addEventListener('touchstart', startDragMenu, { passive: false });
 }
