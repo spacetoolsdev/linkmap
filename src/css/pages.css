@@ -681,6 +681,10 @@ body, html {
     right: 20px;
 }
 
+.mobile-logo-img {
+    display: none;
+}
+
 @media (max-width: 992px) {
     .mobile-menu-toggle {
         display: block;
@@ -827,35 +831,50 @@ body, html {
     }
 
     .hero {
-        padding: 80px 0;
+        padding: 150px 0 150px 0;
     }
 
     .hero-inner {
-        flex-direction: column-reverse; 
-        text-align: center;
-        gap: 30px;
+        flex-direction: column; 
+        text-align: left; /* Garante alinhamento à esquerda */
+        gap: 0;
     }
 
-    .floating-icon {
-        width: 250px;
+    /* Ativa o flex apenas no mobile para o logo e título */
+    .hero-mobile-header {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 20px;
+    }
+
+    .mobile-logo-img {
+        display: block; /* Mostra o ícone apenas aqui */
+        width: 60px;
+        height: auto;
     }
 
     .hero-title {
-        font-size: 2.5rem;
+        font-size: 2.2rem;
+        margin-bottom: 0; /* Remove a margem para alinhar com o centro do logo */
     }
 
     .hero-subtitle {
         max-width: 100%;
+        margin-bottom: 30px;
     }
 
-    .hero-actions {
-        justify-content: center;
+    .hero-actions, .hero-badges {
+        justify-content: flex-start;
     }
 
-    .hero-badges {
-        justify-content: center;
-        flex-wrap: wrap;
+    /* Esconde o visual grande da direita no mobile */
+    .hero-visual { 
+        display: none; 
     }
+
+    /* Esconde o visual antigo se ele ainda existir */
+    .hero-visual { display: none; }
 
     .grid-features { grid-template-columns: 1fr; }
     .about-inner { flex-direction: column; text-align: center; gap: 40px; }
