@@ -172,9 +172,6 @@ export function initContextMenus() {
     // ==========================================
     // 4. EVENTO ORIGINAL DO MENU DE CONTEXTO
     // ==========================================
-    // ==========================================
-    // 4. EVENTO ORIGINAL DO MENU DE CONTEXTO
-    // ==========================================
     document.addEventListener('contextmenu', (e) => {
         if (e.target.closest('.node-text.is-editing') || e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') {
             return;

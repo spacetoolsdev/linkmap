@@ -43,6 +43,17 @@ export function initCanvas() {
     container.addEventListener('touchstart', handlePointerDown, { passive: false });
     container.addEventListener('touchmove', handlePointerMove, { passive: false });
     container.addEventListener('touchend', handlePointerUp);
+
+    const centerBtn = document.getElementById('center-map-btn');
+    if (centerBtn) {
+        centerBtn.addEventListener('click', centerOnFirstNode);
+        
+        centerBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault(); 
+            e.stopPropagation();
+            centerOnFirstNode();
+        }, { passive: false });
+    }
 }
 
 function handleDoubleClick(e) {
@@ -348,4 +359,21 @@ function handlePointerUp(e) {
         selectionBox = null;
         saveToHistory();
     }
+}
+
+// CENTRALIZAR MAPA (VOLTAR À RAIZ)
+export function centerOnFirstNode() {
+    if (state.nodes.length === 0) return;
+
+    const rootNode = state.nodes[0];
+    const container = document.getElementById('mindmap-container');
+    const centerX = container.clientWidth / 2;
+    const centerY = container.clientHeight / 2;
+    const rect = rootNode.element.getBoundingClientRect();
+    
+    state.viewOffsetX = centerX - rootNode.x - (rect.width / 2);
+    state.viewOffsetY = centerY - rootNode.y - (rect.height / 2);
+    
+    updateNodePositions();
+    drawLines();
 }

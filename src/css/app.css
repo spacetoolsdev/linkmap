@@ -1202,7 +1202,7 @@ body.light-theme .task-line.is-checked .checkbox::after {
 }
 
 .block-type-divider {
-    padding: 4px 4px !important;
+    padding: 4px 4px;
     display: flex;
     align-items: center;
     user-select: none;
@@ -1305,6 +1305,46 @@ body.light-theme .task-line.is-checked .checkbox::after {
 }
 /* Modo ativo do bloco dentro do nó fim */
 
+/* ==========================================
+   BOTÃO FLUTUANTE (CENTRALIZAR MAPA)
+========================================== */
+.floating-action-btn {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background-color: var(--surface-color);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 10px var(--shadow-color);
+    cursor: pointer;
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    transition: all 0.2s ease;
+}
+
+.floating-action-btn:hover {
+    background-color: var(--button-bg-hover);
+    transform: scale(1.1);
+    color: var(--accent-color);
+}
+
+/* Esconde ou ajusta o botão se o ecrã for muito pequeno, se preferir */
+@media (max-width: 768px) {
+    .floating-action-btn {
+        bottom: 20px;
+        right: 20px;
+        width: 40px;
+        height: 40px;
+        font-size: 16px;
+    }
+}
+
 @keyframes spin {
     0% { transform: rotate(0deg); }
     100% { transform: rotate(360deg); }
@@ -1385,5 +1425,36 @@ body.light-theme .task-line.is-checked .checkbox::after {
     
     .modal-content {
         max-width: 90%;
+    }
+
+    /* ==========================================
+       DOCK DA BARRA DE EDIÇÃO NO MOBILE
+    ========================================== */
+    #floating-toolbar {
+        position: fixed !important;
+        top: 60px !important;
+        bottom: auto !important;
+        left: 50% !important;
+        transform: translateX(-50%) !important;
+        width: 92vw !important;
+        max-width: 400px;
+        z-index: 999999 !important;
+        overflow-x: auto !important; 
+        border: 2px solid var(--accent-color) !important;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.5) !important;
+    }
+
+    /* Esconde a barra de rolagem visual do toolbar, mas mantém o deslize por toque */
+    #floating-toolbar::-webkit-scrollbar {
+        height: 0px; 
+        display: none;
+    }
+
+    #floating-toolbar .toolbar-content,
+    #floating-toolbar .toolbar-buttons-group {
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        width: max-content !important;
+        justify-content: flex-start !important;
     }
 }
