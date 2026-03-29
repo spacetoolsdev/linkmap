@@ -1,6 +1,7 @@
 /**
  * src/i18n/index.js
  */
+import { updateAllCollapseToggles } from '../nodes.js';
 
 const localeFiles = import.meta.glob('../locales/*.js');
 
@@ -35,7 +36,9 @@ async function loadTranslations(lang) {
         currentLang = lang;
         localStorage.setItem('mindmapLang', lang);
         document.documentElement.lang = lang;
+        
         translatePage();
+        updateAllCollapseToggles(); 
     }
 }
 

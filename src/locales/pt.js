@@ -71,6 +71,9 @@ export default {
     tooltip_block_up: "Mover para cima",
     tooltip_block_down: "Mover para baixo",
     tooltip_block_remove: "Remover bloco",
+
+    tooltip_go_home: "Centralizar no início",
+
     placeholder_title: "Título...",
     placeholder_checkbox: "Tarefa...",
     placeholder_paragraph: "Escreva aqui...",

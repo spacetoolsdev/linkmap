@@ -70,6 +70,9 @@ export default {
     tooltip_block_up: "Move up",
     tooltip_block_down: "Move down",
     tooltip_block_remove: "Remove block",
+
+    tooltip_go_home: "Center on home",
+
     placeholder_title: "Title...",
     placeholder_checkbox: "Task...",
     placeholder_paragraph: "Type here...",
