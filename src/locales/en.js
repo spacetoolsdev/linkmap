@@ -6,6 +6,7 @@ export default {
     node_new_default: "New Node",
     search_no_results: "No results found.",
     project_author_default: "Jefferson",
+    home_link: "/",
 
     // --- TOP MENU ---
     menu_edit: "Edit",

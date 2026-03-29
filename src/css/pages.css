@@ -191,8 +191,11 @@ body, html {
    LANDING PAGE - HERO & FEATURES
 ========================================== */
 .hero {
-    padding: 140px 0 100px 0;
-    background: radial-gradient(circle at top right, rgba(0, 170, 255, 0.05), transparent);
+    padding: 150px 0 150px 0;
+    background: 
+        linear-gradient(to bottom, transparent 50%, #121212 100%),
+        radial-gradient(circle at top right, rgba(0, 170, 255, 0.05), transparent);
+    background-color: #121212; 
 }
 
 .hero-inner {
