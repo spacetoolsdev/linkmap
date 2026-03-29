@@ -147,8 +147,8 @@ export default {
     help_updates_history_desc: "Undo/Redo now supports all new block interactions.",
     help_updates_ui: "Refined UI:",
     help_updates_ui_desc: "Smart tooltips and draggable context menus.",
-    help_updates_perf: "Performance:",
-    help_updates_perf_desc: "Complete refactoring to ES6 modules (faster and lighter).",
+    help_updates_perf: "Auto-Center",
+    help_updates_perf_desc: "A smart shortcut to center the camera and return to the root node with a single click.",
 
     // --- keybod.js ---
     node_new_child: "New child node",

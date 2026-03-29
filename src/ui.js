@@ -93,11 +93,23 @@ function setupMobileMenu() {
             menuSection.classList.toggle('is-open');
         });
 
-        // Fecha o menu mobile quando clicas num botão principal lá dentro
         menuSection.addEventListener('click', (e) => {
             if (e.target.classList.contains('dropbtn') && window.innerWidth <= 768) {
                 const parentDropdown = e.target.parentElement;
                 parentDropdown.classList.toggle('is-active');
+            }
+        });
+
+        document.addEventListener('click', (e) => {
+            if (menuSection.classList.contains('is-open')) {
+                if (!menuSection.contains(e.target) && !hamburgerBtn.contains(e.target)) {
+                    menuSection.classList.remove('is-open');
+                    hamburgerBtn.classList.remove('is-active');
+                    
+                    document.querySelectorAll('.dropdown').forEach(dropdown => {
+                        dropdown.classList.remove('is-active');
+                    });
+                }
             }
         });
     }

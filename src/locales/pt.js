@@ -147,8 +147,8 @@ export default {
     help_updates_history_desc: "Undo/Redo agora suporta todas as novas interações de blocos.",
     help_updates_ui: "UI Refinada:",
     help_updates_ui_desc: "Tooltips inteligentes e menus de contexto arrastáveis.",
-    help_updates_perf: "Performance:",
-    help_updates_perf_desc: "Refatoração completa para módulos ES6 (mais rápido e leve).",
+    help_updates_perf: "Auto-Center:",
+    help_updates_perf_desc: "Atalho inteligente para centralizar a câmera e retornar ao nó raiz com um clique.",
 
     // --- keybod.js ---
     node_new_child: "Novo filho",

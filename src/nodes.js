@@ -25,6 +25,7 @@ export function createNode(x, y, parentId = null, text = null, color = null, id 
     commentIcon.innerHTML = '<i class="fa-solid fa-comment"></i>';
 
     commentIcon.setAttribute('data-tooltip', translations['tooltip_comments']); 
+    commentIcon.setAttribute('data-tpl-tooltip', '{{tooltip_comments}}');
     newNode.appendChild(commentIcon);
     
     const collapseToggle = document.createElement('div');
