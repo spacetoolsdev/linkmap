@@ -22,3 +22,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Arquivos gerados pelo sistema de tradução
+/index.html
+/privacy/
+/terms/
+/pt/
