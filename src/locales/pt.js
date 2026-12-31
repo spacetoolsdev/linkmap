@@ -1,22 +1,23 @@
 export default {
-    // --- GERAL ---
-    seo_title_app: "LinkMap - Espaço de Trabalho.",
+    // General
+    lang: 'pt-BR',
     lang_name: "Português",
+    seo_title_app: "LinkMap - Espaço de trabalho",
     footer_copyright: "© LinkMap. SpaceTools.",
-    node_new_default: "Novo Nó",
+    node_new_default: "Novo nó",
+    node_new_child: "Novo filho",
     search_no_results: "Nenhum resultado encontrado.",
     project_author_default: "Jefferson",
     home_link: "/pt/",
 
-    // --- MENU SUPERIOR ---
+    // Top menu
     menu_edit: "Editar",
     btn_new_project: "Novo projeto",
     btn_undo: "Desfazer (Ctrl + Z)",
     btn_redo: "Refazer (Ctrl + Y)",
-    
     menu_project: "Projeto",
     label_project_name: "Nome do projeto:",
-    placeholder_project_name: "Ex: Planejamento de marketing",
+    placeholder_project_name: "Ex: planejamento de marketing",
     label_project_author: "Autor:",
     placeholder_project_author: "Nome",
     label_project_date: "Data:",
@@ -37,7 +38,7 @@ export default {
     theme_dark_btn: "Escuro",
     label_language: "Idioma:",
 
-    // --- MENUS DE CONTEXTO (CLIQUE DIREITO) ---
+    // Context menus (right-click)
     context_color_node: "Cor do nó:",
     context_edit_node: "Editar nó",
     context_comment: "Comentar",
@@ -54,7 +55,7 @@ export default {
     context_cp_delete_point: "Excluir ponto",
     context_container_add_node: "Adicionar novo nó",
 
-    // --- BARRA FLUTUANTE & TOOLTIPS ---
+    // Floating toolbar and tooltips
     tooltip_add_title: "Adicionar título",
     tooltip_add_paragraph: "Adicionar parágrafo",
     tooltip_add_checkbox: "Adicionar tarefa",
@@ -72,14 +73,17 @@ export default {
     tooltip_block_up: "Mover para cima",
     tooltip_block_down: "Mover para baixo",
     tooltip_block_remove: "Remover bloco",
-
     tooltip_go_home: "Centralizar no início",
+    tooltip_comments: "Comentários",
+    tooltip_collapse: "Ocultar filhos",
+    tooltip_expand: "Mostrar filhos",
 
+    // Block placeholders
     placeholder_title: "Título...",
     placeholder_checkbox: "Tarefa...",
     placeholder_paragraph: "Escreva aqui...",
 
-    // --- SISTEMA DE COMENTÁRIOS ---
+    // Comments
     modal_comments_title: "Comentários",
     modal_comment_author_label: "Autor:",
     modal_comment_placeholder_author: "Seu nome",
@@ -91,45 +95,45 @@ export default {
     comment_delete: "Excluir",
     comment_reply_prefix: "Em resposta a",
 
-    // --- MODAIS E BOTÕES ---
+    // Modals and buttons
     btn_save: "Salvar",
     btn_close: "Fechar",
     btn_ok: "OK",
     modal_confirm: "Confirmar",
     modal_cancel: "Cancelar",
     modal_confirm_action_title: "Confirmar ação",
-    modal_confirm_action_message: "Tem a certeza de que deseja iniciar um novo projeto? Todas as alterações não salvas serão perdidas.",
+    modal_confirm_action_message: "Tem certeza de que deseja iniciar um novo projeto? Todas as alterações não salvas serão perdidas.",
     modal_confirm_delete_title: "Confirmar exclusão",
-    modal_confirm_delete_message: "Tem a certeza de que deseja excluir este nó? Os nós filhos serão ligados ao 'nó avô'.",
-    modal_link_title: "Adicionar/Editar link",
+    modal_confirm_delete_message: "Tem certeza de que deseja excluir este nó? Os nós filhos serão ligados ao 'nó avô'.",
+    modal_link_title: "Adicionar ou editar link",
     modal_link_message: "Insira o URL completo (ex: https://www.spacetools.dev)",
     guide_title: "Guia de funcionalidades",
     updates_title: "Notas da versão",
 
-    // --- NOTIFICAÇÕES DE SISTEMA ---
+    // System notifications
     modal_notification_title_default: "Título da notificação",
     modal_notification_message_default: "Mensagem da notificação aqui.",
     notification_export_success_title: "Exportação concluída",
+    notification_export_success_message: "Seu mapa mental foi salvo como",
+    notification_export_error_title: "Erro de exportação",
+    notification_export_error_message: "Ocorreu um erro ao exportar a imagem. Verifique o console.",
     notification_import_success_title: "Importação concluída",
     notification_import_success_message: "Mapa mental carregado com sucesso.",
     notification_import_error_title: "Erro de importação",
     notification_import_error_message: "O arquivo selecionado não é válido.",
-    notification_export_success_message: "O seu mapa mental foi salvo como",
-    notification_export_error_title: "Erro de exportação",
-    notification_export_error_message: "Ocorreu um erro ao exportar a imagem. Verifique o console.",
     console_error_import: "Erro ao importar JSON:",
     console_error_export: "Erro ao gerar PNG:",
 
-    // --- GUIA DE FUNCIONALIDADES ---
+    // Feature guide
     help_guide_block_editor: "Editor de blocos",
     help_guide_creation: "Criação flexível:",
     help_guide_creation_desc: "Use o menu de formatação para adicionar títulos, tarefas, parágrafos e divisores.",
     help_guide_reorg: "Reorganização:",
     help_guide_reorg_desc: "No modo edição, use as setas para mover blocos para cima ou para baixo.",
     help_guide_links: "Links:",
-    help_guide_links_desc: "Selecione um texto para transformar em hiperligação.",
+    help_guide_links_desc: "Selecione um texto para transformar em link.",
     help_guide_selection: "Seleção e movimento",
-    help_guide_lasso: "Seleção lasso:",
+    help_guide_lasso: "Seleção em área:",
     help_guide_lasso_desc_1: "Segure",
     help_guide_lasso_desc_2: "e arraste para selecionar vários nós ao mesmo tempo.",
     help_guide_drag: "Arrasto em grupo:",
@@ -139,37 +143,20 @@ export default {
     help_guide_ctrl_a_desc: "Seleciona todos os elementos do mapa.",
     help_guide_undo_desc: "Desfazer e refazer ações.",
 
-    // --- NOTAS DA VERSÃO ---
+    // Release notes
     help_updates_version: "Versão 2.0",
     help_updates_editor: "Novo editor:",
-    help_updates_editor_desc: "Implementação do sistema de blocos estilo Notion.",
-    help_updates_history: "Histórico avançado:",
-    help_updates_history_desc: "Undo/Redo agora suporta todas as novas interações de blocos.",
-    help_updates_ui: "UI Refinada:",
-    help_updates_ui_desc: "Tooltips inteligentes e menus de contexto arrastáveis.",
-    help_updates_perf: "Auto-Center:",
-    help_updates_perf_desc: "Atalho inteligente para centralizar a câmera e retornar ao nó raiz com um clique.",
+    help_updates_editor_desc: "Sistema de blocos dentro de cada nó, estilo Notion.",
+    help_updates_history: "Histórico completo:",
+    help_updates_history_desc: "Desfazer e refazer agora cobrem todas as interações com blocos.",
+    help_updates_ui: "Interface mais limpa:",
+    help_updates_ui_desc: "Dicas de ferramenta ajustadas e menus de contexto arrastáveis.",
+    help_updates_perf: "Centralizar mapa:",
+    help_updates_perf_desc: "Botão para centralizar a tela e voltar ao nó inicial com um clique.",
 
-    // --- keybod.js ---
-    node_new_child: "Novo filho",
-
-    // --- nodes.js ---
-    tooltip_comments: "Comentários",
-    tooltip_collapse: "Ocultar filhos",
-    tooltip_expand: "Mostrar filhos",
-
-    // --- PESQUISA ---
-    search_no_results: "Nenhum resultado encontrado.",
-
-    // ========================================================= //
-
-    // Global =====================================================
-    lang: 'pt-BR',
-
-    lang_name: "Português",
-    
+    // Routes and links
     routes: {
-        'home': '',
+        home: '',
         privacy: "privacidade",
         terms: "termos-de-uso",
     },
@@ -182,94 +169,98 @@ export default {
         terms_url: "/pt/termos-de-uso/",
     },
 
-    // Componentes ================================================
+    // Components
     header: {
         home: "Início",
         features: "Funcionalidades",
         about: "Sobre",
-        btn_app: "Abrir App"
-    },
-    
-    footer: {
-        spacetools_info: "O LinkMap é um projeto do ecossistema SpaceTools, focado em criar ferramentas simples e poderosas para criadores e pensadores visuais. Explore mais em",
-        legal_title: "Legal",
-        privacy: "Política de Privacidade",
-        terms: "Termos de Serviço"
+        btn_app: "Abrir app"
     },
 
-    // Página Inicial ==============================================
+    footer: {
+        spacetools_info: "O LinkMap faz parte do SpaceTools, uma coleção de ferramentas simples para quem precisa organizar ideias e trabalhar direto no navegador. Veja mais em",
+        legal_title: "Legal",
+        privacy: "Política de privacidade",
+        terms: "Termos de uso"
+    },
+
+    // Home page
     seo: {
-        title: "LinkMap - Organize sua Mente com Melhor Criador de Mapas Mentais",
-        description: "Organize as suas ideias visualmente com o LinkMap. Editor de blocos estilo Notion, 100% offline, seguro e gratuito. Comece a mapear agora!"
+        title: "LinkMap - Mapas mentais simples direto no navegador",
+        description: "Organize suas ideias, notas e tarefas de forma visual com o LinkMap. Editor em blocos, gratuito, local e sem precisar de conta."
     },
 
     home: {
-        hero_title: "Transforme as suas ideias em mapas visuais poderosos.",
-        hero_subtitle: "O LinkMap é o espaço de trabalho definitivo para pensamento visual. Organize projetos, notas e tarefas numa interface fluida e intuitiva.",
-        btn_start: "Abrir Ferramenta Grátis",
-        btn_learn_more: "Saber Mais",
-        badge_fast: "Ultrarrápido",
-        badge_privacy: "Privacidade Total",
-        badge_offline: "Suporte Offline"
+        hero_title: "Organize suas ideias em mapas visuais simples",
+        hero_subtitle: "O LinkMap junta um quadro visual livre com um editor em blocos. Rascunhe projetos, anote tarefas e ligue ideias sem burocracia.",
+        btn_start: "Abrir ferramenta",
+        btn_learn_more: "Ver como funciona",
+        badge_fast: "Leve e direto",
+        badge_privacy: "Salvo no seu navegador",
+        badge_offline: "Funciona offline"
     },
 
     features: {
-        block_editor_title: "Editor de Blocos",
-        block_editor_desc: "Estilo Notion dentro de cada nó. Escreva títulos, listas e tarefas com facilidade.",
-        visual_title: "Conexões Infinitas",
-        visual_desc: "Crie relações complexas e organize o seu caos mental visualmente.",
-        privacy_title: "Dados Locais",
-        privacy_desc: "Os seus dados nunca saem do seu navegador. Segurança e privacidade por padrão."
+        block_editor_title: "Editor em blocos",
+        block_editor_desc: "Dentro de cada nó, você pode adicionar títulos, parágrafos, listas de tarefas, divisores e links.",
+        visual_title: "Conexões livres",
+        visual_desc: "Ligue nós entre si, mude as cores das linhas e crie pontos de controle para organizar o caminho.",
+        privacy_title: "Dados no seu dispositivo",
+        privacy_desc: "Seus mapas ficam salvos localmente no navegador. Você não precisa criar conta nem enviar arquivos para um servidor."
     },
 
     about: {
-        subtitle: "A Nossa Filosofia",
-        title: "Pensado para quem valoriza o foco e a clareza.",
-        text_p1: "O LinkMap nasceu da necessidade de uma ferramenta de mapeamento mental que não fosse apenas visual, mas também funcional. Acreditamos que o software deve ser uma extensão do seu cérebro, não um obstáculo.",
-        text_p2: "Diferente de outras ferramentas, focamos na velocidade e na privacidade. Por ser 100% offline-first, os seus dados nunca saem do seu dispositivo, garantindo segurança total para os seus projetos mais confidenciais.",
-        item_1: "Interface minimalista e sem distrações",
-        item_2: "Armazenamento local e seguro",
-        item_3: "Exportação em alta resolução para apresentações",
+        subtitle: "A ideia por trás do projeto",
+        title: "Feito para ajudar você a pensar com mais clareza",
+        text_p1: "O LinkMap surgiu para resolver um problema simples: ter um lugar rápido para espalhar ideias na tela, mas que também deixasse escrever notas e listas de verdade dentro de cada caixa.",
+        text_p2: "Em vez de exigir cadastro ou encher a tela de menus, tudo abre direto no navegador. Os arquivos ficam com você, seja no salvamento automático local ou exportando em JSON e PNG.",
+        item_1: "Visual limpo, sem distrações",
+        item_2: "Salvamento local no seu próprio aparelho",
+        item_3: "Exportação em PNG para compartilhar ou apresentar",
 
-        mock_title: "Lançamento do Projeto",
-        mock_text: "Ideias principais para a campanha de marketing. Não esquecer de rever os prazos!",
+        mock_title: "Lançamento do projeto",
+        mock_text: "Ideias principais para a campanha. Não esquecer de revisar os prazos!",
         mock_task_1: "Definir público-alvo",
         mock_task_2: "Criar rascunhos visuais",
     },
 
     editorial: {
-        title: "Todos os seus pensamentos. Em um só lugar.",
-        topic_1_title: "Arquitetura de Informação",
-        topic_1_text: "Estruture projetos complexos sem se sentir preso numa página linear. O LinkMap permite que comece com um conceito central e expanda o seu pensamento para qualquer direção, criando ramificações naturais para o seu planeamento de software, fluxos de utilizador ou árvores de decisão.",
-        topic_2_title: "Pesquisa e Conexão de Conceitos",
-        topic_2_text: "Ao investigar novos tópicos ou estudar materiais complexos, a verdadeira aprendizagem acontece nas conexões. Utilize os nossos nós em estilo bloco para redigir anotações ricas e interligá-las livremente, visualizando a relação exata entre diferentes pedaços de conhecimento.",
-        topic_3_title: "Brainstorming Dinâmico",
-        topic_3_text: "Despeje os seus pensamentos no ecrã à velocidade da luz. Sem menus complicados ou formatações restritas. Arraste, solte, conecte e reorganize as suas ideias até que o caos se transforme num mapa claro e acionável."
+        title: "Suas ideias e anotações no mesmo lugar",
+        topic_1_title: "Estruturar projetos sem travar",
+        topic_1_text: "Nem todo projeto cabe bem em uma lista de cima para baixo. Com o LinkMap, você começa de um ponto central e abre ramificações para qualquer lado, seja para planejar um site, desenhar um fluxo de usuário ou organizar decisões.",
+        topic_2_title: "Estudar ligando conceitos",
+        topic_2_text: "Quando você pesquisa um assunto novo, fica muito mais fácil entender como as partes conversam. Use os blocos dentro de cada nó para fazer resumos curtos e puxar linhas entre ideias que se relacionam.",
+        topic_3_title: "Rascunhar no seu ritmo",
+        topic_3_text: "Coloque as ideias na tela assim que elas aparecerem. Depois, com calma, arraste, conecte, esconda partes que não precisa ver agora e reorganize tudo até fazer sentido."
     },
 
-    // Página Privacidade ===============================
+    // Privacy page
     privacy: {
-        seo_title: "Política de Privacidade LinkMap",
-        seo_description: "Saiba como o LinkMap protege os seus dados e privacidade.",
-        title: "Política de Privacidade",
-        last_updated: "Última atualização: Março de 2026",
-        topic_1_title: "1. Recolha de Dados",
-        topic_1_text: "Recolhemos apenas os dados mínimos necessários para lhe fornecer a melhor experiência de mapeamento visual. Os seus mapas mentais são armazenados com segurança.",
-        topic_2_title: "2. Uso dos Dados",
-        topic_2_text: "Os seus dados nunca são vendidos a terceiros. Utilizamo-los exclusivamente para melhorar a nossa aplicação e fornecer suporte ao cliente.",
-        topic_3_title: "3. Os Seus Direitos",
-        topic_3_text: "Você tem controle total sobre os seus dados. Pode exportar ou eliminar a sua conta e todos os mapas associados a qualquer momento através das definições da aplicação."
+        seo_title: "Política de privacidade - LinkMap",
+        seo_description: "Entenda como o LinkMap lida com seus dados e arquivos no navegador.",
+        title: "Política de privacidade",
+        last_updated: "Última atualização: dezembro de 2026",
+        topic_1_title: "1. Seus dados ficam com você",
+        topic_1_text: "O LinkMap não exige conta e não envia seus mapas mentais para servidores externos. Tudo o que você cria é salvo localmente no armazenamento do seu navegador (localStorage) e nos arquivos que você escolher exportar.",
+        topic_2_title: "2. Uso das informações",
+        topic_2_text: "Como não coletamos o conteúdo dos seus mapas, não vendemos, compartilhamos nem temos acesso às suas anotações, tarefas ou projetos.",
+        topic_3_title: "3. Controle total",
+        topic_3_text: "Você pode exportar seus mapas em JSON, baixar em PNG ou limpar os dados do navegador quando quiser. Se apagar os dados do site no navegador, o rascunho salvo localmente também será removido.",
+        topic_4_title: "4. Serviços externos e hospedagem",
+        topic_4_text: "Ao carregar o site, o serviço de hospedagem e bibliotecas externas (como o Font Awesome e o html2canvas via cdnjs) podem receber dados técnicos básicos de conexão, como o endereço IP e o tipo de navegador, apenas para entregar os arquivos da página."
     },
 
-    // Página Termos ===============================
+    // Terms page
     terms: {
-        seo_title: "Termos de Uso LinkMap",
-        seo_description: "Leia os termos e condições de uso do LinkMap.",
-        title: "Termos de Uso",
-        last_updated: "Última atualização: Março de 2026",
-        topic_1_title: "1. Aceitação dos Termos",
-        topic_1_text: "Ao aceder ao LinkMap, concorda em cumprir estes termos de serviço e todas as leis aplicáveis.",
-        topic_2_title: "2. Licença de Uso",
-        topic_2_text: "É concedida permissão para usar a ferramenta de forma pessoal ou comercial, desde que não tente fazer engenharia reversa do software."
+        seo_title: "Termos de uso - LinkMap",
+        seo_description: "Leia as condições de uso do LinkMap.",
+        title: "Termos de uso",
+        last_updated: "Última atualização: dezembro de 2026",
+        topic_1_title: "1. Aceitação dos termos",
+        topic_1_text: "Ao acessar e usar o LinkMap, você concorda com estes termos de uso e com as leis aplicáveis.",
+        topic_2_title: "2. Como você pode usar",
+        topic_2_text: "O LinkMap é gratuito para uso pessoal e comercial. Como o salvamento acontece no seu próprio dispositivo, recomendamos exportar backups em JSON dos projetos mais importantes.",
+        topic_3_title: "3. Limitação de responsabilidade",
+        topic_3_text: "A ferramenta é oferecida gratuitamente no estado em que se encontra, sem garantias. Não nos responsabilizamos por eventual perda de mapas ou dados, já que o armazenamento local depende do seu navegador e do seu dispositivo."
     },
 };

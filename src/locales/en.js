@@ -1,21 +1,23 @@
 export default {
-    // --- GENERAL ---
-    seo_title_app: "LinkMap - Workspace.",
+    // General
+    lang: 'en',
     lang_name: "English",
+    seo_title_app: "LinkMap - Workspace",
     footer_copyright: "© LinkMap. SpaceTools.",
-    node_new_default: "New Node",
+    node_new_default: "New node",
+    node_new_child: "New child node",
     search_no_results: "No results found.",
     project_author_default: "Jefferson",
     home_link: "/",
 
-    // --- TOP MENU ---
+    // Top menu
     menu_edit: "Edit",
     btn_new_project: "New project",
     btn_undo: "Undo (Ctrl + Z)",
     btn_redo: "Redo (Ctrl + Y)",
     menu_project: "Project",
     label_project_name: "Project name:",
-    placeholder_project_name: "Ex: Marketing plan",
+    placeholder_project_name: "Ex: marketing plan",
     label_project_author: "Author:",
     placeholder_project_author: "Name",
     label_project_date: "Date:",
@@ -36,7 +38,7 @@ export default {
     theme_dark_btn: "Dark",
     label_language: "Language:",
 
-    // --- CONTEXT MENUS (RIGHT CLICK) ---
+    // Context menus (right-click)
     context_color_node: "Node color:",
     context_edit_node: "Edit node",
     context_comment: "Comment",
@@ -53,7 +55,7 @@ export default {
     context_cp_delete_point: "Delete point",
     context_container_add_node: "Add new node",
 
-    // --- BARRA FLUTUANTE & TOOLTIPS ---
+    // Floating toolbar and tooltips
     tooltip_add_title: "Add title",
     tooltip_add_paragraph: "Add paragraph",
     tooltip_add_checkbox: "Add task",
@@ -71,15 +73,17 @@ export default {
     tooltip_block_up: "Move up",
     tooltip_block_down: "Move down",
     tooltip_block_remove: "Remove block",
-
     tooltip_go_home: "Center on home",
+    tooltip_comments: "Comments",
+    tooltip_collapse: "Hide children",
+    tooltip_expand: "Show children",
 
+    // Block placeholders
     placeholder_title: "Title...",
     placeholder_checkbox: "Task...",
     placeholder_paragraph: "Type here...",
-    
 
-    // --- COMMENTS SYSTEM ---
+    // Comments
     modal_comments_title: "Comments",
     modal_comment_author_label: "Author:",
     modal_comment_placeholder_author: "Your name",
@@ -91,7 +95,7 @@ export default {
     comment_delete: "Delete",
     comment_reply_prefix: "Replying to",
 
-    // --- MODALS & BUTTONS ---
+    // Modals and buttons
     btn_save: "Save",
     btn_close: "Close",
     btn_ok: "OK",
@@ -101,35 +105,35 @@ export default {
     modal_confirm_action_message: "Are you sure you want to start a new project? All unsaved changes will be lost.",
     modal_confirm_delete_title: "Confirm deletion",
     modal_confirm_delete_message: "Are you sure you want to delete this node? Child nodes will be linked to the grandparent node.",
-    modal_link_title: "Add/Edit link",
+    modal_link_title: "Add or edit link",
     modal_link_message: "Enter the full URL (e.g., https://www.spacetools.dev)",
     guide_title: "Features guide",
     updates_title: "Release notes",
 
-    // --- SYSTEM NOTIFICATIONS ---
+    // System notifications
     modal_notification_title_default: "Notification title",
     modal_notification_message_default: "Notification message here.",
     notification_export_success_title: "Export completed",
+    notification_export_success_message: "Your mind map was saved as",
+    notification_export_error_title: "Export error",
+    notification_export_error_message: "An error occurred while exporting the image. Check the console.",
     notification_import_success_title: "Import completed",
     notification_import_success_message: "Mind map loaded successfully.",
     notification_import_error_title: "Import error",
     notification_import_error_message: "The selected file is not valid.",
-    notification_export_success_message: "Your mind map was saved as",
-    notification_export_error_title: "Export error",
-    notification_export_error_message: "An error occurred while exporting the image. Check the console.",
     console_error_import: "Error importing JSON:",
     console_error_export: "Error generating PNG:",
 
-    // --- FEATURES GUIDE ---
+    // Feature guide
     help_guide_block_editor: "Block editor",
     help_guide_creation: "Flexible creation:",
     help_guide_creation_desc: "Use the formatting menu to add titles, tasks, paragraphs, and dividers.",
     help_guide_reorg: "Reorganization:",
     help_guide_reorg_desc: "In edit mode, use the arrows to move blocks up or down.",
     help_guide_links: "Links:",
-    help_guide_links_desc: "Select a text to transform it into a hyperlink.",
+    help_guide_links_desc: "Select text to turn it into a link.",
     help_guide_selection: "Selection and movement",
-    help_guide_lasso: "Lasso selection:",
+    help_guide_lasso: "Area selection:",
     help_guide_lasso_desc_1: "Hold",
     help_guide_lasso_desc_2: "and drag to select multiple nodes at once.",
     help_guide_drag: "Group dragging:",
@@ -139,37 +143,20 @@ export default {
     help_guide_ctrl_a_desc: "Selects all elements on the map.",
     help_guide_undo_desc: "Undo and redo actions.",
 
-    // --- RELEASE NOTES ---
+    // Release notes
     help_updates_version: "Version 2.0",
     help_updates_editor: "New editor:",
-    help_updates_editor_desc: "Implementation of the Notion-style block system.",
-    help_updates_history: "Advanced history:",
-    help_updates_history_desc: "Undo/Redo now supports all new block interactions.",
-    help_updates_ui: "Refined UI:",
-    help_updates_ui_desc: "Smart tooltips and draggable context menus.",
-    help_updates_perf: "Auto-Center",
-    help_updates_perf_desc: "A smart shortcut to center the camera and return to the root node with a single click.",
+    help_updates_editor_desc: "Block system inside each node, similar to Notion.",
+    help_updates_history: "Full history:",
+    help_updates_history_desc: "Undo and redo now cover all block interactions.",
+    help_updates_ui: "Cleaner interface:",
+    help_updates_ui_desc: "Updated tooltips and draggable context menus.",
+    help_updates_perf: "Center map:",
+    help_updates_perf_desc: "Button to center the screen and return to the starting node in one click.",
 
-    // --- keybod.js ---
-    node_new_child: "New child node",
-
-    // --- nodes.js ---
-    tooltip_comments: "Comments",
-    tooltip_collapse: "Hide children",
-    tooltip_expand: "Show children",
-
-    // --- SEARCH ---
-    search_no_results: "No results found.",
-
-    // ========================================================= //
-
-    // Global =====================================================
-    lang: 'en',
-
-    lang_name: "English",
-
+    // Routes and links
     routes: {
-        'home': '',
+        home: '',
         privacy: "privacy",
         terms: "terms",
     },
@@ -182,94 +169,98 @@ export default {
         terms_url: "/terms/",
     },
 
-    // Componentes ================================================
+    // Components
     header: {
         home: "Home",
         features: "Features",
         about: "About",
-        btn_app: "Open App"
-    },
-    
-    footer: {
-        spacetools_info: "LinkMap is a project by SpaceTools, dedicated to building simple and powerful tools for visual thinkers and creators. Explore more at",
-        legal_title: "Legal",
-        privacy: "Privacy Policy",
-        terms: "Terms of Service"
+        btn_app: "Open app"
     },
 
-    // Página Inicial =============================================
+    footer: {
+        spacetools_info: "LinkMap is part of SpaceTools, a collection of simple tools for anyone who wants to organize ideas and work right in the browser. See more at",
+        legal_title: "Legal",
+        privacy: "Privacy policy",
+        terms: "Terms of use"
+    },
+
+    // Home page
     seo: {
-        title: "LinkMap - Organize Your Mind with the Best Mind Map Maker",
-        description: "Organize your ideas visually with LinkMap. Notion-style block editor, 100% offline, secure and free. Start mapping now!"
+        title: "LinkMap - Simple mind maps right in your browser",
+        description: "Organize your ideas, notes, and tasks visually with LinkMap. Block editor, free, local, and no account required."
     },
 
     home: {
-        hero_title: "Turn your ideas into powerful visual maps.",
-        hero_subtitle: "LinkMap is the ultimate workspace for visual thinking. Organize projects, notes, and tasks in a fluid and intuitive interface.",
-        btn_start: "Open Tool for Free",
-        btn_learn_more: "Learn More",
-        badge_fast: "Ultra-fast",
-        badge_privacy: "Privacy Focused",
-        badge_offline: "Offline Support"
+        hero_title: "Organize your ideas in simple visual maps",
+        hero_subtitle: "LinkMap brings together a freeform visual canvas and a block editor. Draft projects, jot down tasks, and connect ideas without the clutter.",
+        btn_start: "Open tool",
+        btn_learn_more: "See how it works",
+        badge_fast: "Light and fast",
+        badge_privacy: "Saved in your browser",
+        badge_offline: "Works offline"
     },
 
     features: {
-        block_editor_title: "Block Editor",
-        block_editor_desc: "Notion-style writing inside every node. Create titles, lists, and tasks effortlessly.",
-        visual_title: "Infinite Connections",
-        visual_desc: "Create complex relationships and organize your mental chaos visually.",
-        privacy_title: "Local-First Data",
-        privacy_desc: "Your data never leaves your browser. Security and privacy by default."
+        block_editor_title: "Block editor",
+        block_editor_desc: "Inside each node, you can add headings, paragraphs, checklists, dividers, and links.",
+        visual_title: "Freeform connections",
+        visual_desc: "Link nodes together, change line colors, and add control points to organize the path.",
+        privacy_title: "Data on your device",
+        privacy_desc: "Your maps are saved locally in your browser. No account creation or server uploads required."
     },
 
     about: {
-        subtitle: "Our Philosophy",
-        title: "Designed for those who value focus and clarity.",
-        text_p1: "LinkMap was born from the need for a mind mapping tool that is not only visual but also functional. We believe software should be an extension of your brain, not an obstacle.",
-        text_p2: "Unlike other tools, we focus on speed and privacy. Being 100% offline-first, your data never leaves your device, ensuring total security for your most confidential projects.",
-        item_1: "Minimalist and distraction-free interface",
-        item_2: "Secure local storage",
-        item_3: "High-resolution export for presentations",
+        subtitle: "The idea behind the project",
+        title: "Made to help you think more clearly",
+        text_p1: "LinkMap came from a simple need: a quick place to spread ideas across the screen while still being able to write real notes and lists inside each box.",
+        text_p2: "Instead of requiring sign-ups or filling the screen with menus, everything opens right in the browser. Your files stay with you, whether through automatic local saving or by exporting to JSON and PNG.",
+        item_1: "Clean look, no distractions",
+        item_2: "Local storage on your own device",
+        item_3: "PNG export for sharing or presenting",
 
-        mock_title: "Project Launch",
-        mock_text: "Main ideas for the marketing campaign. Don't forget to review the deadlines!",
+        mock_title: "Project launch",
+        mock_text: "Main ideas for the campaign. Don't forget to review the deadlines!",
         mock_task_1: "Define target audience",
         mock_task_2: "Create visual drafts",
     },
 
     editorial: {
-        title: "All your thoughts. In one place.",
-        topic_1_title: "Information Architecture",
-        topic_1_text: "Structure complex projects without feeling trapped on a linear page. LinkMap allows you to start with a core concept and expand your thinking in any direction, creating natural branches for software planning, user flows, or decision trees.",
-        topic_2_title: "Research and Concept Connection",
-        topic_2_text: "When investigating new topics or studying complex materials, true learning happens in the connections. Use our block-style nodes to draft rich notes and link them freely, visualizing the exact relationship between different pieces of knowledge.",
-        topic_3_title: "Dynamic Brainstorming",
-        topic_3_text: "Pour your thoughts onto the screen at the speed of light. No complicated menus or strict formatting. Drag, drop, connect, and reorganize your ideas until chaos transforms into a clear, actionable map."
+        title: "Your ideas and notes in one place",
+        topic_1_title: "Structure projects without getting stuck",
+        topic_1_text: "Not every project fits neatly into a top-to-bottom list. With LinkMap, you start from a central point and branch out in any direction, whether you're planning a website, sketching a user flow, or mapping out decisions.",
+        topic_2_title: "Learn by connecting concepts",
+        topic_2_text: "When you're researching a new topic, it's much easier to see how the pieces fit together. Use the blocks inside each node to write short summaries and draw lines between related ideas.",
+        topic_3_title: "Draft at your own pace",
+        topic_3_text: "Put ideas on the screen as soon as they come up. Then take your time dragging, connecting, hiding parts you don't need right now, and rearranging everything until it makes sense."
     },
 
-    // Página Privacidade =======================================
+    // Privacy page
     privacy: {
-        seo_title: "Privacy Policy LinkMap",
-        seo_description: "Learn how LinkMap protects your data and privacy.",
-        title: "Privacy Policy",
-        last_updated: "Last updated: March 2026",
-        topic_1_title: "1. Data Collection",
-        topic_1_text: "We collect minimal data required to provide you with the best visual mapping experience. Your mind maps are stored securely.",
-        topic_2_title: "2. Data Usage",
-        topic_2_text: "Your data is never sold to third parties. We use it solely to improve our application and provide customer support.",
-        topic_3_title: "3. Your Rights",
-        topic_3_text: "You have full control over your data. You can export or delete your account and all associated maps at any time from the app settings."
+        seo_title: "Privacy policy - LinkMap",
+        seo_description: "Learn how LinkMap handles your data and files in the browser.",
+        title: "Privacy policy",
+        last_updated: "Last updated: December 2026",
+        topic_1_title: "1. Your data stays with you",
+        topic_1_text: "LinkMap does not require an account and does not send your mind maps to external servers. Everything you create is saved locally in your browser storage (localStorage) and in the files you choose to export.",
+        topic_2_title: "2. How information is used",
+        topic_2_text: "Since we don't collect the content of your maps, we don't sell, share, or have access to your notes, tasks, or projects.",
+        topic_3_title: "3. Full control",
+        topic_3_text: "You can export your maps as JSON, download them as PNG, or clear your browser data whenever you want. If you clear site data in your browser, your locally saved draft will also be removed.",
+        topic_4_title: "4. External services and hosting",
+        topic_4_text: "When loading the site, the hosting provider and external libraries (such as Font Awesome and html2canvas via cdnjs) may receive basic technical connection data, like your IP address and browser type, solely to deliver the page files."
     },
 
-    // Página Termos ===========================================
+    // Terms page
     terms: {
-        seo_title: "Terms of Service LinkMap",
-        seo_description: "Read the terms and conditions of use for LinkMap.",
-        title: "Terms of Service",
-        last_updated: "Last updated: March 2026",
-        topic_1_title: "1. Acceptance of Terms",
-        topic_1_text: "By accessing LinkMap, you agree to comply with these terms of service and all applicable laws.",
-        topic_2_title: "2. License to Use",
-        topic_2_text: "Permission is granted to use the tool for personal or commercial purposes, provided you do not attempt to reverse engineer the software."
+        seo_title: "Terms of use - LinkMap",
+        seo_description: "Read the terms of use for LinkMap.",
+        title: "Terms of use",
+        last_updated: "Last updated: December 2026",
+        topic_1_title: "1. Acceptance of terms",
+        topic_1_text: "By accessing and using LinkMap, you agree to these terms of use and applicable laws.",
+        topic_2_title: "2. How you can use it",
+        topic_2_text: "LinkMap is free for personal and commercial use. Since saving happens on your own device, we recommend exporting JSON backups of your most important projects.",
+        topic_3_title: "3. Limitation of liability",
+        topic_3_text: "The tool is provided free of charge as is, without warranties. We are not responsible for any loss of maps or data, since local storage depends on your browser and device."
     },
 };
