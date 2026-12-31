@@ -8,7 +8,7 @@ export default {
     node_new_child: "Novo filho",
     search_no_results: "Nenhum resultado encontrado.",
     project_author_default: "Jefferson",
-    home_link: "/pt/",
+    home_link: "/br/",
 
     // Top menu
     menu_edit: "Editar",
