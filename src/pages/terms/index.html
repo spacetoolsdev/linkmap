@@ -1,16 +1,28 @@
 <!DOCTYPE html>
 <html lang="{{ lang }}">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+
     <title>{{ terms.seo_title }}</title>
     <meta name="description" content="{{ terms.seo_description }}">
+    <meta name="robots" content="index, follow">
     <link rel="canonical" href="{{ canonical_url }}">
+
     {{ hreflang_tags }}
+
+    <link rel="icon" href="/favicon-light.svg" media="(prefers-color-scheme: light)" type="image/svg+xml">
+    <link rel="icon" href="/favicon.svg" media="(prefers-color-scheme: dark)" type="image/svg+xml">
+    <meta name="theme-color" content="#121212">
+
     <link rel="stylesheet" href="/src/css/global.css">
     <link rel="stylesheet" href="/src/css/pages.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
     <script type="module" src="/src/pages/pages-main.js"></script>
 </head>
+
 <body>
     <div id="global-header-placeholder"></div>
     <main>
@@ -25,14 +37,22 @@
                         <h3>{{ terms.topic_1_title }}</h3>
                         <p>{{ terms.topic_1_text }}</p>
                     </article>
+
                     <article class="editorial-article">
                         <h3>{{ terms.topic_2_title }}</h3>
                         <p>{{ terms.topic_2_text }}</p>
                     </article>
+
+                    <article class="editorial-article">
+                        <h3>{{ terms.topic_3_title }}</h3>
+                        <p>{{ terms.topic_3_text }}</p>
+                    </article>
                 </div>
+
             </div>
         </section>
     </main>
     <div id="global-footer-placeholder"></div>
 </body>
+
 </html>

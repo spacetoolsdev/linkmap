@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html lang="{{ lang }}">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-    
+
     <title>{{ seo.title }}</title>
     <meta name="description" content="{{ seo.description }}">
     <meta name="author" content="SpaceTools dev">
@@ -16,7 +17,7 @@
     <meta property="og:url" content="{{ canonical_url }}">
     <meta property="og:title" content="{{ seo.title }}">
     <meta property="og:description" content="{{ seo.description }}">
-    <meta property="og:image" content="https://www.spacetools.dev/assets/og-image-{{ lang }}.png">
+    <meta property="og:image" content="https://linkmap.spacetools.dev/images/og-image.png">
     <meta property="og:site_name" content="LinkMap">
     <meta property="og:locale" content="{{ lang }}">
 
@@ -24,7 +25,7 @@
     <meta name="twitter:url" content="{{ canonical_url }}">
     <meta name="twitter:title" content="{{ seo.title }}">
     <meta name="twitter:description" content="{{ seo.description }}">
-    <meta name="twitter:image" content="https://www.spacetools.dev/assets/og-image-{{ lang }}.png">
+    <meta name="twitter:image" content="https://linkmap.spacetools.dev/images/og-image.png">
 
     <link rel="icon" href="/favicon-light.svg" media="(prefers-color-scheme: light)" type="image/svg+xml">
     <link rel="icon" href="/favicon.svg" media="(prefers-color-scheme: dark)" type="image/svg+xml">
@@ -32,7 +33,8 @@
 
     <link rel="stylesheet" href="/src/css/global.css">
     <link rel="stylesheet" href="/src/css/pages.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
     <script type="module" src="/src/pages/pages-main.js"></script>
 
     <script type="application/ld+json">
@@ -67,135 +69,137 @@
     <div id="global-header-placeholder"></div>
 
     <main>
-    <section class="hero">
-        <div class="container hero-inner">
-            <div class="hero-content">
-                <div class="hero-mobile-header">
-                    <img src="/favicon-light.svg" alt="LinkMap Icon" class="mobile-logo-img">
-                    <h1 class="hero-title">{{ home.hero_title }}</h1>
+        <section class="hero">
+            <div class="container hero-inner">
+                <div class="hero-content">
+                    <div class="hero-mobile-header">
+                        <img src="/favicon-light.svg" alt="LinkMap Icon" class="mobile-logo-img">
+                        <h1 class="hero-title">{{ home.hero_title }}</h1>
+                    </div>
+
+                    <p class="hero-subtitle">{{ home.hero_subtitle }}</p>
+
+                    <div class="hero-actions">
+                        <a href="/app/" class="btn-primary btn-large">{{ home.btn_start }}</a>
+                        <a href="#features" class="btn-secondary">{{ home.btn_learn_more }}</a>
+                    </div>
+
+                    <div class="hero-badges">
+                        <span><i class="fa-solid fa-bolt"></i> {{ home.badge_fast }}</span>
+                        <span><i class="fa-solid fa-shield-halved"></i> {{ home.badge_privacy }}</span>
+                        <span><i class="fa-solid fa-cloud-sun"></i> {{ home.badge_offline }}</span>
+                    </div>
                 </div>
-                
-                <p class="hero-subtitle">{{ home.hero_subtitle }}</p>
-                
-                <div class="hero-actions">
-                    <a href="/app/" class="btn-primary btn-large">{{ home.btn_start }}</a>
-                    <a href="#features" class="btn-secondary">{{ home.btn_learn_more }}</a>
-                </div>
 
-                <div class="hero-badges">
-                    <span><i class="fa-solid fa-bolt"></i> {{ home.badge_fast }}</span>
-                    <span><i class="fa-solid fa-shield-halved"></i> {{ home.badge_privacy }}</span>
-                    <span><i class="fa-solid fa-cloud-sun"></i> {{ home.badge_offline }}</span>
+                <div class="hero-visual">
+                    <div class="hero-mockup">
+                        <img src="/favicon-light.svg" alt="LinkMap Icon" class="floating-icon">
+                    </div>
                 </div>
             </div>
+        </section>
 
-            <div class="hero-visual">
-                <div class="hero-mockup">
-                    <img src="/favicon-light.svg" alt="LinkMap Icon" class="floating-icon">
+        <section id="features" class="features-brief">
+            <div class="container grid-features">
+                <div class="feature-card">
+                    <i class="fa-solid fa-pen-to-square"></i>
+                    <h3>{{ features.block_editor_title }}</h3>
+                    <p>{{ features.block_editor_desc }}</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fa-solid fa-sitemap"></i>
+                    <h3>{{ features.visual_title }}</h3>
+                    <p>{{ features.visual_desc }}</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fa-solid fa-lock"></i>
+                    <h3>{{ features.privacy_title }}</h3>
+                    <p>{{ features.privacy_desc }}</p>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <section id="features" class="features-brief">
-        <div class="container grid-features">
-            <div class="feature-card">
-                <i class="fa-solid fa-pen-to-square"></i>
-                <h3>{{ features.block_editor_title }}</h3>
-                <p>{{ features.block_editor_desc }}</p>
-            </div>
-            <div class="feature-card">
-                <i class="fa-solid fa-sitemap"></i>
-                <h3>{{ features.visual_title }}</h3>
-                <p>{{ features.visual_desc }}</p>
-            </div>
-            <div class="feature-card">
-                <i class="fa-solid fa-lock"></i>
-                <h3>{{ features.privacy_title }}</h3>
-                <p>{{ features.privacy_desc }}</p>
-            </div>
-        </div>
-    </section>
+        <section id="about" class="about-section">
+            <div class="container about-inner">
 
-    <section id="about" class="about-section">
-        <div class="container about-inner">
+                <div class="about-image">
+                    <div class="mock-node-container">
+                        <svg class="mock-connection-line" viewBox="0 0 100 100" preserveAspectRatio="none">
+                            <path d="M -50,150 Q 50,50 150,-50" />
+                        </svg>
 
-            <div class="about-image">
-                <div class="mock-node-container">
-                    <svg class="mock-connection-line" viewBox="0 0 100 100" preserveAspectRatio="none">
-                        <path d="M -50,150 Q 50,50 150,-50" />
-                    </svg>
-                    
-                    <div class="mock-node">
-                        <div class="mock-block mock-title">
-                            <i class="fa-solid fa-rocket" style="color: var(--accent-color);"></i> 
-                            {{ about.mock_title }}
+                        <div class="mock-node">
+                            <div class="mock-block mock-title">
+                                <i class="fa-solid fa-rocket" style="color: var(--accent-color);"></i>
+                                {{ about.mock_title }}
+                            </div>
+                            <div class="mock-block mock-text">
+                                {{ about.mock_text }}
+                            </div>
+                            <div class="mock-block mock-task">
+                                <input type="checkbox" checked disabled>
+                                <span style="text-decoration: line-through; opacity: 0.6;">{{ about.mock_task_1
+                                    }}</span>
+                            </div>
+                            <div class="mock-block mock-task">
+                                <input type="checkbox" disabled>
+                                <span>{{ about.mock_task_2 }}</span>
+                            </div>
                         </div>
-                        <div class="mock-block mock-text">
-                            {{ about.mock_text }}
+                    </div>
+                </div>
+
+                <div class="about-content">
+                    <span class="section-subtitle">{{ about.subtitle }}</span>
+                    <h2 class="section-title">{{ about.title }}</h2>
+                    <p class="about-text">{{ about.text_p1 }}</p>
+                    <p class="about-text">{{ about.text_p2 }}</p>
+
+                    <div class="about-check-list">
+                        <div class="check-item">
+                            <i class="fa-solid fa-circle-check"></i>
+                            <span>{{ about.item_1 }}</span>
                         </div>
-                        <div class="mock-block mock-task">
-                            <input type="checkbox" checked disabled> 
-                            <span style="text-decoration: line-through; opacity: 0.6;">{{ about.mock_task_1 }}</span>
+                        <div class="check-item">
+                            <i class="fa-solid fa-circle-check"></i>
+                            <span>{{ about.item_2 }}</span>
                         </div>
-                        <div class="mock-block mock-task">
-                            <input type="checkbox" disabled> 
-                            <span>{{ about.mock_task_2 }}</span>
+                        <div class="check-item">
+                            <i class="fa-solid fa-circle-check"></i>
+                            <span>{{ about.item_3 }}</span>
                         </div>
                     </div>
                 </div>
             </div>
+        </section>
 
-            <div class="about-content">
-                <span class="section-subtitle">{{ about.subtitle }}</span>
-                <h2 class="section-title">{{ about.title }}</h2>
-                <p class="about-text">{{ about.text_p1 }}</p>
-                <p class="about-text">{{ about.text_p2 }}</p>
-                
-                <div class="about-check-list">
-                    <div class="check-item">
-                        <i class="fa-solid fa-circle-check"></i>
-                        <span>{{ about.item_1 }}</span>
-                    </div>
-                    <div class="check-item">
-                        <i class="fa-solid fa-circle-check"></i>
-                        <span>{{ about.item_2 }}</span>
-                    </div>
-                    <div class="check-item">
-                        <i class="fa-solid fa-circle-check"></i>
-                        <span>{{ about.item_3 }}</span>
-                    </div>
+        <section class="editorial-section">
+            <div class="container editorial-inner">
+                <div class="editorial-heading">
+                    <h2>{{ editorial.title }}</h2>
+                </div>
+                <div class="editorial-content">
+                    <article class="editorial-article">
+                        <h3>{{ editorial.topic_1_title }}</h3>
+                        <p>{{ editorial.topic_1_text }}</p>
+                    </article>
+
+                    <article class="editorial-article">
+                        <h3>{{ editorial.topic_2_title }}</h3>
+                        <p>{{ editorial.topic_2_text }}</p>
+                    </article>
+
+                    <article class="editorial-article">
+                        <h3>{{ editorial.topic_3_title }}</h3>
+                        <p>{{ editorial.topic_3_text }}</p>
+                    </article>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <section class="editorial-section">
-        <div class="container editorial-inner">
-            <div class="editorial-heading">
-                <h2>{{ editorial.title }}</h2>
-            </div>
-            <div class="editorial-content">
-                <article class="editorial-article">
-                    <h3>{{ editorial.topic_1_title }}</h3>
-                    <p>{{ editorial.topic_1_text }}</p>
-                </article>
-                
-                <article class="editorial-article">
-                    <h3>{{ editorial.topic_2_title }}</h3>
-                    <p>{{ editorial.topic_2_text }}</p>
-                </article>
-
-                <article class="editorial-article">
-                    <h3>{{ editorial.topic_3_title }}</h3>
-                    <p>{{ editorial.topic_3_text }}</p>
-                </article>
-            </div>
-        </div>
-    </section>
-    
-</main>
+    </main>
 
     <div id="global-footer-placeholder"></div>
 </body>
+
 </html>
