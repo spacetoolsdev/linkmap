@@ -2,7 +2,7 @@ export default {
     // --- GENERAL ---
     seo_title_app: "LinkMap - Workspace.",
     lang_name: "English",
-    footer_copyright: "© LinkMap. Space Tools Development. All rights reserved.",
+    footer_copyright: "© LinkMap. SpaceTools.",
     node_new_default: "New Node",
     search_no_results: "No results found.",
     project_author_default: "Jefferson",
@@ -194,8 +194,7 @@ export default {
         spacetools_info: "LinkMap is a project by SpaceTools, dedicated to building simple and powerful tools for visual thinkers and creators. Explore more at",
         legal_title: "Legal",
         privacy: "Privacy Policy",
-        terms: "Terms of Service",
-        rights: "All rights reserved",
+        terms: "Terms of Service"
     },
 
     // Página Inicial =============================================

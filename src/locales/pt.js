@@ -2,7 +2,7 @@ export default {
     // --- GERAL ---
     seo_title_app: "LinkMap - Espaço de Trabalho.",
     lang_name: "Português",
-    footer_copyright: "© LinkMap. Space Tools Development. Todos os direitos reservados.",
+    footer_copyright: "© LinkMap. SpaceTools.",
     node_new_default: "Novo Nó",
     search_no_results: "Nenhum resultado encontrado.",
     project_author_default: "Jefferson",
@@ -194,8 +194,7 @@ export default {
         spacetools_info: "O LinkMap é um projeto do ecossistema SpaceTools, focado em criar ferramentas simples e poderosas para criadores e pensadores visuais. Explore mais em",
         legal_title: "Legal",
         privacy: "Política de Privacidade",
-        terms: "Termos de Serviço",
-        rights: "Todos os direitos reservados"
+        terms: "Termos de Serviço"
     },
 
     // Página Inicial ==============================================

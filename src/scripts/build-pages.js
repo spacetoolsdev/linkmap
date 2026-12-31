@@ -49,7 +49,6 @@ function generateHreflangTags(pageName, localesMap) {
 }
 
 // Transformámos a função principal em assíncrona (async) para suportar importações dinâmicas
-// Transformámos a função principal em assíncrona (async) para suportar importações dinâmicas
 async function buildPages() {
     console.log('🚀 A ler idiomas e a iniciar o SSG...');
     
