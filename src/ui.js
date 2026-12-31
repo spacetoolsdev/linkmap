@@ -1,9 +1,13 @@
 /**
- * src/ui.js
- * Módulo responsável pelas interações da interface de utilizador (Menus, Temas, Modais)
+ * Manages the LinkMap app's general user interface.
+ * Handles dropdown menus, mobile navigation, light/dark theme switching and
+ * persistence, modals (guide, updates, and notifications), and connects the
+ * undo/redo history buttons.
  */
+
 import { undo, redo } from './history.js';
 
+// Initializes all UI components and connects the undo/redo buttons.
 export function initUI() {
     setupDropdowns();
     setupTheme();
@@ -14,18 +18,19 @@ export function initUI() {
     document.getElementById('redo-btn')?.addEventListener('click', redo);
 }
 
+// Controls opening and closing dropdown menus when clicking inside or outside them.
 function setupDropdowns() {
     const dropBtns = document.querySelectorAll('.dropbtn');
-    
+
     dropBtns.forEach(btn => {
         btn.addEventListener('click', (e) => {
             e.stopPropagation();
-            
+
             const dropdownContent = btn.nextElementSibling;
             if (!dropdownContent) return;
 
             const isVisible = dropdownContent.style.display === 'block';
-            
+
             document.querySelectorAll('.dropdown-content').forEach(content => {
                 content.style.display = 'none';
             });
@@ -49,6 +54,7 @@ function setupDropdowns() {
     });
 }
 
+// Loads the saved browser theme (dark by default) and binds the theme toggle buttons.
 function setupTheme() {
     const savedTheme = localStorage.getItem('mindmapTheme') || 'dark';
     setTheme(savedTheme);
@@ -57,18 +63,19 @@ function setupTheme() {
     document.getElementById('theme-dark-btn')?.addEventListener('click', () => setTheme('dark'));
 }
 
+// Applies the selected theme to the page, saves the preference, and highlights the active button.
 export function setTheme(theme) {
     if (theme === 'light') {
         document.body.classList.add('light-theme');
     } else {
         document.body.classList.remove('light-theme');
     }
-    
+
     localStorage.setItem('mindmapTheme', theme);
-    
+
     const lightBtn = document.getElementById('theme-light-btn');
     const darkBtn = document.getElementById('theme-dark-btn');
-    
+
     if (lightBtn && darkBtn) {
         if (theme === 'light') {
             lightBtn.classList.add('is-active');
@@ -80,9 +87,7 @@ export function setTheme(theme) {
     }
 }
 
-// ==========================================
-// LÓGICA DO MENU MOBILE (HAMBURGER)
-// ==========================================
+// Handles toggling the hamburger menu and nested dropdowns on smaller screens.
 function setupMobileMenu() {
     const hamburgerBtn = document.getElementById('hamburger-btn');
     const menuSection = document.querySelector('#top-menu .menu-section');
@@ -105,7 +110,7 @@ function setupMobileMenu() {
                 if (!menuSection.contains(e.target) && !hamburgerBtn.contains(e.target)) {
                     menuSection.classList.remove('is-open');
                     hamburgerBtn.classList.remove('is-active');
-                    
+
                     document.querySelectorAll('.dropdown').forEach(dropdown => {
                         dropdown.classList.remove('is-active');
                     });
@@ -115,11 +120,8 @@ function setupMobileMenu() {
     }
 }
 
-// ==========================================
-// LÓGICA GERAL DOS MODAIS
-// ==========================================
+// Sets up open/close triggers for modals and allows closing them by clicking the overlay.
 function setupModals() {
-    // Modal de Informações/Funcionalidades
     const infoBtn = document.getElementById('guide-btn');
     const infoModal = document.getElementById('info-modal');
     const closeInfoBtn = document.getElementById('close-info-modal-btn');
@@ -127,7 +129,6 @@ function setupModals() {
     if (infoBtn) infoBtn.addEventListener('click', () => infoModal.style.display = 'flex');
     if (closeInfoBtn) closeInfoBtn.addEventListener('click', () => infoModal.style.display = 'none');
 
-    // Modal de Atualizações
     const updatesBtn = document.getElementById('updates-btn');
     const updatesModal = document.getElementById('updates-modal');
     const closeUpdatesBtn = document.getElementById('close-updates-modal-btn');
@@ -135,12 +136,10 @@ function setupModals() {
     if (updatesBtn) updatesBtn.addEventListener('click', () => updatesModal.style.display = 'flex');
     if (closeUpdatesBtn) closeUpdatesBtn.addEventListener('click', () => updatesModal.style.display = 'none');
 
-    // Botão OK do Modal de Notificações
     document.getElementById('notification-ok-btn')?.addEventListener('click', () => {
         document.getElementById('notification-modal').style.display = 'none';
     });
 
-    // Fechar modais ao clicar na área escura (Overlay)
     document.querySelectorAll('.modal-overlay').forEach(modal => {
         modal.addEventListener('click', (e) => {
             if (e.target === modal) {
@@ -150,14 +149,12 @@ function setupModals() {
     });
 }
 
-/**
- * Função global para mostrar mensagens de sucesso/erro (usada no exportar, por exemplo)
- */
+// Populates and displays the notification modal with the given title and message.
 export function showNotification(title, message) {
     const modal = document.getElementById('notification-modal');
     const titleEl = document.getElementById('notification-title');
     const msgEl = document.getElementById('notification-message');
-    
+
     if (modal && titleEl && msgEl) {
         titleEl.textContent = title;
         msgEl.textContent = message;

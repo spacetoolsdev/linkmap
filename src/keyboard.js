@@ -1,9 +1,10 @@
 /**
- * src/keyboard.js
- * Módulo responsável por gerir os atalhos de teclado globais.
+ * Global keyboard shortcuts: select all (Ctrl/Cmd+A), delete selected items,
+ * undo/redo (Ctrl/Cmd+Z, Y, Shift+Z), quick child creation (Tab), and Escape to cancel.
  */
+
 import { state, saveToHistory, saveMindMap } from './state.js';
-import { deleteElement, createNode, requestDeleteNode } from './nodes.js'; 
+import { deleteElement, createNode, requestDeleteNode } from './nodes.js';
 import { deselectAll, isRelating, cancelRelatingMode } from './canvas.js';
 import { drawLines } from './lines.js';
 import { undo, redo } from './history.js';
@@ -12,28 +13,22 @@ import { translations } from './i18n/index.js';
 export function initKeyboard() {
 
     document.addEventListener('keydown', (e) => {
-        
-        // 1. BARREIRA DE SEGURANÇA: Não interfere se estivermos a escrever texto
-        const isTyping = e.target.tagName === 'INPUT' || 
-                         e.target.tagName === 'TEXTAREA' || 
-                         e.target.isContentEditable;
+
+        const isTyping = e.target.tagName === 'INPUT' ||
+            e.target.tagName === 'TEXTAREA' ||
+            e.target.isContentEditable;
 
         if (isTyping) return;
 
-        // ==========================================
-        // SELECIONAR TUDO (Ctrl + A)
-        // ==========================================
         if (e.key.toLowerCase() === 'a' && (e.ctrlKey || e.metaKey)) {
             e.preventDefault();
-            deselectAll(); // Limpa seleções atuais para evitar duplicados
+            deselectAll();
 
-            // Seleciona todos os Nós visíveis
             state.nodes.forEach(node => {
                 if (node.element.style.display !== 'none') {
                     node.element.classList.add('selected');
                     state.selectedElements.push({ id: node.id, element: node.element, type: 'node' });
-                    
-                    // Seleciona também os Pontos de Controlo (Curvas) deste nó
+
                     if (node.controlPoints) {
                         node.controlPoints.forEach((cp, index) => {
                             const cpEl = document.querySelector(`.line-control-point[line-node-id="${node.id}"][cp-index="${index}"]`);
@@ -46,7 +41,6 @@ export function initKeyboard() {
                 }
             });
 
-            // Seleciona todas as Relações (Linhas Pontilhadas)
             document.querySelectorAll('.line-relationship-clickable-area').forEach(relEl => {
                 const relId = parseInt(relEl.getAttribute('data-rel-id'));
                 relEl.classList.add('selected');
@@ -55,19 +49,16 @@ export function initKeyboard() {
 
         }
 
-        // ==========================================
-        // APAGAR SELECIONADOS (Delete / Backspace)
-        // ==========================================
         if ((e.key === 'Delete' || e.key === 'Backspace') && state.selectedElements.length > 0) {
             e.preventDefault();
-            
+
             const nodesToDelete = state.selectedElements.filter(el => el.type === 'node');
             const cpsToDelete = state.selectedElements.filter(el => el.type === 'control-point');
-            const relsToDelete = state.selectedElements.filter(el => el.type === 'relationship'); 
+            const relsToDelete = state.selectedElements.filter(el => el.type === 'relationship');
 
             let changed = false;
 
-            // Apaga curvas e relações imediatamente
+            // Sort descending by index so splicing earlier items doesn't shift the remaining indices.
             if (cpsToDelete.length > 0) {
                 cpsToDelete.sort((a, b) => b.id - a.id).forEach(cp => {
                     const node = state.nodes.find(n => n.id === cp.nodeId);
@@ -83,9 +74,9 @@ export function initKeyboard() {
                 changed = true;
             }
 
-            // Se houver nós, pede confirmação
+            // Only prompt for confirmation when deleting nodes; control points and relationships are removed immediately.
             if (nodesToDelete.length > 0) {
-                requestDeleteNode(null); 
+                requestDeleteNode(null);
             } else if (changed) {
                 deselectAll();
                 drawLines();
@@ -93,10 +84,7 @@ export function initKeyboard() {
                 saveToHistory();
             }
         }
-        
-        // ==========================================
-        // HISTÓRICO (Ctrl+Z / Ctrl+Y)
-        // ==========================================
+
         if (e.key === 'z' && (e.ctrlKey || e.metaKey) && !e.shiftKey) {
             e.preventDefault();
             undo();
@@ -105,9 +93,6 @@ export function initKeyboard() {
             redo();
         }
 
-        // ==========================================
-        // CRIAR NÓ FILHO (Tab)
-        // ==========================================
         if (e.key === 'Tab' && state.selectedElements.length === 1) {
             e.preventDefault();
             const parentNodeInfo = state.selectedElements[0];

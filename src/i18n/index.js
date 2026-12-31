@@ -1,6 +1,9 @@
 /**
- * src/i18n/index.js
+ * Client-side internationalization (i18n) module.
+ * Auto-discovers locale files via Vite glob import, detects the user's preferred
+ * language, and replaces `{{ key }}` placeholders across text nodes, placeholders, and tooltips.
  */
+
 import { updateAllCollapseToggles } from '../nodes.js';
 
 const localeFiles = import.meta.glob('../locales/*.js');
@@ -19,7 +22,7 @@ function detectLanguage(availableLocales) {
 }
 
 export async function initI18n() {
-    const availableLocales = Object.keys(localeFiles).map(path => 
+    const availableLocales = Object.keys(localeFiles).map(path =>
         path.replace('../locales/', '').replace('.js', '')
     );
 
@@ -36,19 +39,22 @@ async function loadTranslations(lang) {
         currentLang = lang;
         localStorage.setItem('mindmapLang', lang);
         document.documentElement.lang = lang;
-        
+
         translatePage();
-        updateAllCollapseToggles(); 
+
+        // Refreshes dynamically generated collapse/expand tooltips that aren't backed by static `data-tpl-*` attributes.
+        updateAllCollapseToggles();
     }
 }
 
 export function translatePage() {
-    // 1. TRADUÇÃO DE TEXTOS COMUNS (Text Nodes)
     const elements = document.querySelectorAll('*');
     elements.forEach(el => {
         if (el.childNodes.length > 0) {
             el.childNodes.forEach(node => {
                 if (node.nodeType === Node.TEXT_NODE) {
+
+                    // Caches the original `{{ key }}` template in a data attribute so subsequent language switches can re-translate it.
                     if (node.textContent.includes('{{') && !el.hasAttribute('data-tpl')) {
                         el.setAttribute('data-tpl', node.textContent);
                     }
@@ -64,7 +70,6 @@ export function translatePage() {
         }
     });
 
-    // 2. TRADUÇÃO DE PLACEHOLDERS (Inputs e Textareas)
     document.querySelectorAll('[placeholder]').forEach(el => {
         if (el.getAttribute('placeholder').includes('{{') && !el.hasAttribute('data-tpl-placeholder')) {
             el.setAttribute('data-tpl-placeholder', el.getAttribute('placeholder'));
@@ -76,7 +81,6 @@ export function translatePage() {
         }
     });
 
-    // 3. TRADUÇÃO DE TOOLTIPS PERSONALIZADOS (data-tooltip)
     document.querySelectorAll('[data-tooltip]').forEach(el => {
         if (el.getAttribute('data-tooltip').includes('{{') && !el.hasAttribute('data-tpl-tooltip')) {
             el.setAttribute('data-tpl-tooltip', el.getAttribute('data-tooltip'));
@@ -93,7 +97,7 @@ async function renderLanguageButtons(locales) {
     const container = document.getElementById('language-buttons-container');
     if (!container) return;
 
-    container.innerHTML = ''; 
+    container.innerHTML = '';
 
     for (const langCode of locales) {
         const path = `../locales/${langCode}.js`;
@@ -101,12 +105,12 @@ async function renderLanguageButtons(locales) {
         const langData = module.default;
 
         const btn = document.createElement('button');
-        btn.textContent = langData.lang_name || langCode.toUpperCase(); 
+        btn.textContent = langData.lang_name || langCode.toUpperCase();
         btn.classList.toggle('is-active', langCode === currentLang);
-        
+
         btn.onclick = async () => {
             await loadTranslations(langCode);
-            renderLanguageButtons(locales); 
+            renderLanguageButtons(locales);
         };
 
         container.appendChild(btn);

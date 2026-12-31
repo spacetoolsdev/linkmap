@@ -1,4 +1,6 @@
-// src/state.js
+/**
+ * Central application state, undo/redo history management, and localStorage persistence.
+ */
 export const state = {
     nodes: [],
     relationships: [],
@@ -18,12 +20,14 @@ export const state = {
     historyLimit: 50
 };
 
+// Prevents recording new history snapshots while an undo/redo restoration is in progress.
 export let isRestoring = false;
 
 export function setIsRestoring(value) {
     isRestoring = value;
 }
 
+// Stores a deduplicated JSON snapshot of the current map and clears the redo branch on new changes.
 export function saveToHistory() {
     if (isRestoring) return;
 
@@ -46,28 +50,27 @@ export function saveToHistory() {
         relationships: state.relationships,
         projectData: state.projectData
     });
-    
+
     if (state.undoStack.length > 0 && state.undoStack[state.undoStack.length - 1] === currentState) {
         return;
     }
 
     state.undoStack.push(currentState);
-    
+
     if (state.undoStack.length > state.historyLimit) {
         state.undoStack.shift();
     }
-    
+
     state.redoStack = [];
 }
 
+// Serializes clean node data (stripping runtime-only properties/DOM refs) and persists it to localStorage.
 export function saveMindMap() {
-    // 1. Criamos uma cópia LIMPA dos nós, contendo apenas texto e números.
-    // Ignoramos o "element: newNode" para que o LocalStorage não dê erro.
     const cleanNodes = state.nodes.map(n => ({
         id: n.id,
         x: n.x,
         y: n.y,
-        text: n.text, // Aqui vai estar o nosso HTML com a checkbox guardada!
+        text: n.text,
         parentId: n.parentId,
         color: n.color,
         controlPoints: n.controlPoints,
@@ -79,14 +82,12 @@ export function saveMindMap() {
         textAlign: n.textAlign || 'center'
     }));
 
-    // 2. Preparamos o pacote final
     const dataToSave = {
         nodes: cleanNodes,
         relationships: state.relationships,
         projectData: state.projectData
     };
-    
-    // 3. Guardamos em formato texto no navegador
+
     localStorage.setItem('mindmapData', JSON.stringify(dataToSave));
     return dataToSave;
 }

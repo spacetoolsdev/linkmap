@@ -1,9 +1,12 @@
 /**
- * src/pages/pages-main.js
+ * Shared script for static marketing/info pages.
+ * Handles root language redirection, mobile navigation drawer, language dropdown
+ * persistence, and dynamic footer year updates.
  */
+
 const STORAGE_KEY = 'mindmapLang';
 
-// 1. DETEÇÃO E ROTEAMENTO DINÂMICO
+// Redirects visitors at the root path to their saved or browser-preferred locale when not English.
 function handleLanguageRouting() {
     const savedLang = localStorage.getItem(STORAGE_KEY);
     const browserLang = navigator.language.split('-')[0];
@@ -22,7 +25,6 @@ function handleLanguageRouting() {
 function initPages() {
     handleLanguageRouting();
 
-    // 2. LÓGICA DO MENU MOBILE
     const toggleBtn = document.querySelector('.mobile-menu-toggle');
     const navWrapper = document.querySelector('.header-nav-wrapper');
     const body = document.body;
@@ -30,9 +32,11 @@ function initPages() {
     if (toggleBtn && navWrapper) {
         toggleBtn.addEventListener('click', () => {
             navWrapper.classList.toggle('is-active');
-            toggleBtn.classList.toggle('is-active'); 
-            
+            toggleBtn.classList.toggle('is-active');
+
             if (navWrapper.classList.contains('is-active')) {
+
+                // Locks background page scrolling while the mobile navigation overlay is open.
                 body.style.overflow = 'hidden';
             } else {
                 body.style.overflow = '';
@@ -42,7 +46,7 @@ function initPages() {
         navWrapper.querySelectorAll('a').forEach(link => {
             link.addEventListener('click', () => {
                 navWrapper.classList.remove('is-active');
-                toggleBtn.classList.remove('is-active'); 
+                toggleBtn.classList.remove('is-active');
                 body.style.overflow = '';
             });
         });
@@ -58,7 +62,6 @@ function initPages() {
         });
     }
 
-    // 3. LÓGICA DO DROPDOWN DE IDIOMAS
     const dropdownBtn = document.querySelector('.lang-dropdown .dropbtn');
     const dropdownContainer = document.querySelector('.lang-dropdown');
 
@@ -75,7 +78,7 @@ function initPages() {
         });
     }
 
-    // 4. SINCRONIZAÇÃO DA ESCOLHA DE IDIOMA
+    // Persists manual language choice so future visits to the root URL redirect accordingly.
     document.querySelectorAll('.lang-dropdown .dropdown-content a').forEach(link => {
         link.addEventListener('click', () => {
             const lang = link.getAttribute('data-lang');
@@ -85,12 +88,10 @@ function initPages() {
         });
     });
 
-    // 5. ANO ATUAL DINÂMICO
     const yearElement = document.getElementById('current-year');
     if (yearElement) {
         yearElement.textContent = new Date().getFullYear();
     }
 }
 
-// Inicia tudo quando o ficheiro carrega
 initPages();

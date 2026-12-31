@@ -1,6 +1,5 @@
 /**
- * src/export.js
- * Módulo responsável por exportar e importar mapas (JSON e PNG)
+ * Handles JSON project import/export and full-map PNG snapshots using html2canvas.
  */
 
 import { state, saveMindMap } from './state.js';
@@ -19,7 +18,7 @@ export function initExportFeatures() {
 
     if (saveJsonBtn) saveJsonBtn.addEventListener('click', saveToJson);
     if (savePngBtn) savePngBtn.addEventListener('click', saveToPng);
-    
+
     if (importJsonBtn && importFileInput) {
         importJsonBtn.addEventListener('click', () => importFileInput.click());
     }
@@ -34,58 +33,55 @@ export function initExportFeatures() {
                 try {
                     const importedData = event.target.result;
                     const parsedData = JSON.parse(importedData);
-                    
+
                     restoreState(parsedData);
                     populateProjectUI();
                     showNotification(
-                        translations['notification_import_success_title'], 
+                        translations['notification_import_success_title'],
                         translations['notification_import_success_message']
                     );
                 } catch (e) {
                     showNotification(
-                        translations['notification_import_error_title'], 
+                        translations['notification_import_error_title'],
                         translations['notification_import_error_message']
                     );
                     console.error(translations['console_error_import'], e);
                 }
             };
             reader.readAsText(file);
+
+            // Clears the input so re-selecting the exact same file still triggers the change event.
             e.target.value = '';
         });
     }
 }
 
-// ==========================================
-// 1. EXPORTAR JSON
-// ==========================================
 function saveToJson() {
     const dataToSave = saveMindMap();
     const jsonString = JSON.stringify(dataToSave, null, 2);
     const blob = new Blob([jsonString], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
-    
+
     const link = document.createElement('a');
     link.href = url;
-    
+
     const projectName = state.projectData.name || 'mindmap';
     const projectDate = state.projectData.date || '';
     const filename = `${projectName.replace(/[^a-z0-9]/gi, '_')}${projectDate ? '_' + projectDate.replace(/[^a-z0-9]/gi, '_') : ''}.json`;
-    
+
     link.download = filename;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
     URL.revokeObjectURL(url);
-    
+
     showNotification(
         translations['notification_export_success_title'],
         `${translations['notification_export_success_message']} "${filename}"!`
     );
 }
 
-// ==========================================
-// 2. EXPORTAR PNG (Cálculos de Geometria)
-// ==========================================
+// Calculates the full canvas bounds across all visible nodes and control points for cropping the PNG export.
 function getBoundingBox() {
     let minX = Infinity;
     let minY = Infinity;
@@ -93,7 +89,6 @@ function getBoundingBox() {
     let maxY = -Infinity;
     const container = document.getElementById('mindmap-container');
 
-    // Analisa os nós
     state.nodes.forEach(node => {
         if (node.element.style.display === 'none') return;
         const dims = getNodeDimensions(node);
@@ -101,8 +96,7 @@ function getBoundingBox() {
         minY = Math.min(minY, node.y);
         maxX = Math.max(maxX, node.x + dims.width);
         maxY = Math.max(maxY, node.y + dims.height);
-        
-        // Analisa os pontos de controlo das linhas
+
         if (node.controlPoints && node.controlPoints.length > 0) {
             node.controlPoints.forEach(cp => {
                 minX = Math.min(minX, cp.x);
@@ -121,10 +115,11 @@ function getBoundingBox() {
     return { minX, minY, maxX, maxY };
 }
 
+// Temporarily resizes the container and shifts the view offset to capture the entire map, then restores original styles.
 function saveToPng() {
     const container = document.getElementById('mindmap-container');
     const body = document.body;
-    
+
     const selectionBox = document.querySelector('.selection-box');
     if (selectionBox) selectionBox.style.display = 'none';
 
@@ -146,7 +141,7 @@ function saveToPng() {
     body.style.width = `${contentWidth}px`;
     body.style.height = `${contentHeight}px`;
     body.style.overflow = 'visible';
-    
+
     container.style.position = 'absolute';
     container.style.left = '0'; container.style.top = '0';
     container.style.width = `${contentWidth}px`;
@@ -157,6 +152,8 @@ function saveToPng() {
 
     updateNodePositions();
     drawLines();
+
+    // Waits briefly for the DOM and SVG lines to finish repainting at the new bounds before capturing.
     setTimeout(async () => {
         try {
             const canvas = await window.html2canvas(container, {
@@ -167,29 +164,29 @@ function saveToPng() {
                 width: contentWidth,
                 height: contentHeight
             });
-            
+
             const link = document.createElement('a');
             link.href = canvas.toDataURL('image/png');
-            
+
             const projectName = state.projectData.name || 'mindmap';
             const projectDate = state.projectData.date || '';
             const filename = `${projectName.replace(/[^a-z0-9]/gi, '_')}${projectDate ? '_' + projectDate.replace(/[^a-z0-9]/gi, '_') : ''}.png`;
-            
+
             link.download = filename;
             link.click();
-            
+
             showNotification(
                 translations['notification_export_success_title'],
                 `${translations['notification_export_success_message']} "${filename}"!`
             );
-            
+
         } catch (error) {
             console.error(translations['console_error_export'], error);
             showNotification(
-                translations['notification_export_error_title'], 
+                translations['notification_export_error_title'],
                 translations['notification_export_error_message']
             );
-            
+
         } finally {
             container.style.width = originalContainerStyles.width;
             container.style.height = originalContainerStyles.height;

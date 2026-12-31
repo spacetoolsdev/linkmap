@@ -1,9 +1,8 @@
 /**
- * src/richText.js
- * Módulo responsável pela edição avançada de texto.
- * ARQUITETURA: Montador de Blocos (Block Builder - Notion/Gutenberg Style)
+ * Block-based rich text editor for nodes.
+ * Manages inline formatting, block creation/reordering (titles, paragraphs, checkboxes, dividers),
+ * link insertion via modal, floating toolbar positioning, and edit mode lifecycle.
  */
-
 import { state, saveMindMap, saveToHistory } from './state.js';
 import { drawLines } from './lines.js';
 import { translations } from './i18n/index.js';
@@ -18,38 +17,26 @@ let activeSelectionRange = null;
 let isOpeningModal = false;
 
 export function initRichText() {
-    // ==========================================
-    // 1. BOTÕES UNIVERSAIS
-    // ==========================================
     document.getElementById('toolbar-bold-btn')?.addEventListener('click', () => document.execCommand('bold', false, null));
     document.getElementById('toolbar-italic-btn')?.addEventListener('click', () => document.execCommand('italic', false, null));
     document.getElementById('toolbar-underline-btn')?.addEventListener('click', () => document.execCommand('underline', false, null));
     document.getElementById('toolbar-color-picker')?.addEventListener('input', (e) => document.execCommand('foreColor', false, e.target.value));
-    // ==========================================
-    // 2. INSTANCIADORES DE OBJETOS
-    // ==========================================
     document.getElementById('toolbar-title-btn')?.addEventListener('click', () => instantiateBlock('title'));
     document.getElementById('toolbar-checkbox-btn')?.addEventListener('click', () => instantiateBlock('checkbox'));
     document.getElementById('toolbar-paragraph-btn')?.addEventListener('click', () => instantiateBlock('paragraph'));
     document.getElementById('toolbar-divider-btn')?.addEventListener('click', () => instantiateBlock('divider'));
-    // ==========================================
-    // 3. INTELIGÊNCIA GERAL E EVENTOS
-    // ==========================================
     const container = document.getElementById('mindmap-container');
 
     container.addEventListener('mousedown', (e) => {
         const wrapper = e.target.closest('.block-wrapper');
-        // Limpa a classe ativa de todos os blocos
         document.querySelectorAll('.block-wrapper.is-active-block').forEach(el => {
             if (el !== wrapper) el.classList.remove('is-active-block');
         });
-        // Adiciona ao bloco clicado
         if (wrapper) {
             wrapper.classList.add('is-active-block');
         }
     });
 
-    // 2. Deteta foco pelo teclado (ex: tecla Tab ou navegação)
     container.addEventListener('focusin', (e) => {
         const wrapper = e.target.closest('.block-wrapper');
         if (wrapper && !wrapper.classList.contains('is-active-block')) {
@@ -74,10 +61,10 @@ export function initRichText() {
             const newBlockHTML = createBlockHTML(nextType);
             wrapper.insertAdjacentHTML('afterend', newBlockHTML);
             wrapper.nextElementSibling.querySelector('.block-content').focus();
-            
+
             saveMindMap();
-            saveToHistory(); 
-            drawLines();     
+            saveToHistory();
+            drawLines();
         }
 
         if (e.key === 'Backspace' && e.target.textContent === '') {
@@ -85,7 +72,7 @@ export function initRichText() {
             const wrapper = e.target.closest('.block-wrapper');
             const prevWrapper = wrapper.previousElementSibling;
             const nextWrapper = wrapper.nextElementSibling;
-            
+
             if (prevWrapper || nextWrapper) {
                 const targetContent = prevWrapper ? prevWrapper.querySelector('.block-content') : nextWrapper.querySelector('.block-content');
                 if (targetContent) {
@@ -98,23 +85,24 @@ export function initRichText() {
                     sel.addRange(range);
                 }
                 wrapper.remove();
-                
+
                 saveMindMap();
-                saveToHistory(); 
-                drawLines();     
+                saveToHistory();
+                drawLines();
             }
         }
     });
 
+    // Forces plain-text paste to prevent bringing external HTML/styles into node blocks.
     container.addEventListener('paste', (e) => {
         if (!e.target.classList.contains('block-content')) return;
         e.preventDefault();
         const text = (e.originalEvent || e).clipboardData.getData('text/plain');
         document.execCommand('insertText', false, text);
-        
+
         saveMindMap();
-        saveToHistory(); 
-        setTimeout(drawLines, 10); 
+        saveToHistory();
+        setTimeout(drawLines, 10);
     });
 
     container.addEventListener('click', (e) => {
@@ -122,7 +110,7 @@ export function initRichText() {
         if (removeBtn) {
             const editor = removeBtn.closest('.node-text');
             removeBtn.closest('.block-wrapper').remove();
-            
+
             if (editor && editor.children.length === 0) {
                 editor.innerHTML = createBlockHTML('paragraph', '');
                 editor.querySelector('.block-content').focus();
@@ -141,7 +129,7 @@ export function initRichText() {
                 wrapper.parentNode.insertBefore(wrapper, prev);
                 saveMindMap();
                 saveToHistory();
-                drawLines(); 
+                drawLines();
             }
             return;
         }
@@ -151,42 +139,40 @@ export function initRichText() {
             const wrapper = moveDownBtn.closest('.block-wrapper');
             const next = wrapper.nextElementSibling;
             if (next) {
-                wrapper.parentNode.insertBefore(next, wrapper); 
+                wrapper.parentNode.insertBefore(next, wrapper);
                 saveMindMap();
                 saveToHistory();
-                drawLines(); 
+                drawLines();
             }
             return;
         }
 
         if (e.target.classList.contains('block-checkbox-ui')) {
             e.target.toggleAttribute('checked');
-            
+
             const nodeElement = e.target.closest('.node');
             const nodeTextElement = nodeElement.querySelector('.node-text');
-            
+
             const elementData = state.nodes.find(n => n.element === nodeElement);
-            
+
             if (elementData && nodeTextElement) {
-                elementData.text = nodeTextElement.innerHTML; 
+                elementData.text = nodeTextElement.innerHTML;
             }
-            
+
             saveMindMap();
             saveToHistory();
         }
     });
 
+    // Keeps focus and text selection inside the editor when clicking toolbar controls.
     floatingToolbar?.addEventListener('mousedown', (e) => {
-        if (e.target.closest('button') || e.target.closest('input')) e.preventDefault(); 
+        if (e.target.closest('button') || e.target.closest('input')) e.preventDefault();
     });
 
     document.getElementById('toolbar-finish-editing-btn')?.addEventListener('click', () => {
         if (activeNodeForEditing) exitEditMode(activeNodeForEditing.element.querySelector('.node-text'));
     });
 
-    // ==========================================
-    // SAÍDA DO MODO DE EDIÇÃO (DESKTOP E MOBILE)
-    // ==========================================
     const handleOutsideEditClick = (e) => {
         if (e.target.closest('.modal-overlay') || e.target.closest('.context-menu')) return;
         if (activeNodeForEditing) {
@@ -196,41 +182,36 @@ export function initRichText() {
             }
         }
     };
-    
-    // Agora o nó fecha a edição tanto com o rato (mousedown) quanto com o toque (touchstart) no fundo
+
     document.addEventListener('mousedown', handleOutsideEditClick);
     document.addEventListener('touchstart', handleOutsideEditClick, { passive: true });
 
-    // ==========================================
-    // ESCUDO MOBILE PARA BOTÕES DE EDIÇÃO
-    // ==========================================
+    // Intercepts touch taps in the capture phase so toolbar/block buttons fire immediately without losing editor focus.
     document.addEventListener('touchstart', (e) => {
         const toolbarBtn = e.target.closest('#floating-toolbar button');
         const blockCtrlBtn = e.target.closest('.block-controls button');
         const colorPicker = e.target.closest('#toolbar-color-picker');
         const isFloatingToolbar = e.target.closest('#floating-toolbar');
-        
+
         if (toolbarBtn || blockCtrlBtn) {
-            e.stopPropagation(); // Impede o mapa de tentar arrastar o ecrã
-            e.preventDefault();  // Impede o teclado do telemóvel de fechar (mantém o foco no texto!)
-            
-            // Como bloqueámos o evento natural para salvar o teclado, 
-            // forçamos o clique manualmente no botão exato que foi tocado:
+            e.stopPropagation();
+            e.preventDefault();
+
             (toolbarBtn || blockCtrlBtn).click();
-            
+
         } else if (colorPicker || isFloatingToolbar) {
-            e.stopPropagation(); // Protege o resto da barra preta para não arrastar o ecrã
+            e.stopPropagation();
         }
-    }, { capture: true, passive: false }); // capture: true garante que este escudo age antes de tudo o resto
+    }, { capture: true, passive: false });
 
     document.addEventListener('selectionchange', () => {
         if (!activeNodeForEditing) return;
         const selection = window.getSelection();
         if (selection.rangeCount === 0) return;
-        
+
         const parentLink = selection.anchorNode?.parentElement?.closest('a');
         const icon = linkToggleBtn?.querySelector('i');
-        
+
         if (icon) {
             if (parentLink) {
                 linkToggleBtn.setAttribute('data-tooltip', translations['tooltip_link_remove']);
@@ -251,7 +232,7 @@ export function initRichText() {
         } else {
             if (selection.rangeCount > 0 && !selection.isCollapsed) {
                 isOpeningModal = true;
-                activeSelectionRange = selection.getRangeAt(0).cloneRange(); 
+                activeSelectionRange = selection.getRangeAt(0).cloneRange();
                 linkUrlInput.value = 'https://';
                 linkModal.style.display = 'flex';
                 linkUrlInput.focus();
@@ -275,9 +256,6 @@ export function initRichText() {
     document.getElementById('cancel-link-btn')?.addEventListener('click', closeLinkModal);
 }
 
-// ==========================================
-// FUNÇÕES DE CRIAÇÃO E INSTANCIAÇÃO
-// ==========================================
 function createBlockHTML(type, content = '') {
     const controls = `
         <div class="block-controls" contenteditable="false">
@@ -293,7 +271,7 @@ function createBlockHTML(type, content = '') {
 
     let prefix = '';
     let placeholder = type === 'title' ? translations['placeholder_title'] : (type === 'checkbox' ? translations['placeholder_checkbox'] : translations['placeholder_paragraph']);
-    
+
     if (type === 'checkbox') {
         prefix = `<input type="checkbox" class="block-checkbox-ui">`;
     }
@@ -301,13 +279,14 @@ function createBlockHTML(type, content = '') {
     return `<div class="block-wrapper block-type-${type}">${prefix}<div class="block-content" contenteditable="true" data-placeholder="${placeholder}">${content}</div>${controls}</div>`;
 }
 
+// Inserts a new block after the currently focused block (or at the end). Dividers automatically append a paragraph below.
 function instantiateBlock(type) {
     if (!activeNodeForEditing) return;
     const editor = activeNodeForEditing.element.querySelector('.node-text');
-    
+
     const selection = window.getSelection();
     let targetWrapper = null;
-    
+
     if (selection.rangeCount > 0) {
         const node = selection.anchorNode;
         if (editor.contains(node)) {
@@ -327,7 +306,7 @@ function instantiateBlock(type) {
             editor.insertAdjacentHTML('beforeend', combinedHTML);
             editor.lastElementChild.querySelector('.block-content').focus();
         }
-        return; 
+        return;
     }
 
     const newBlockHTML = createBlockHTML(type);
@@ -341,9 +320,7 @@ function instantiateBlock(type) {
     }
 }
 
-// ==========================================
-// ENTRADA E SAÍDA DO MODO DE EDIÇÃO
-// ==========================================
+// Converts legacy/plain content into block structure if needed, enables editing, and mounts the floating toolbar above the node.
 export function enterEditMode(nodeData) {
     if (!nodeData) return;
     const editor = nodeData.element.querySelector('.node-text');
@@ -365,7 +342,7 @@ export function enterEditMode(nodeData) {
     }
 
     editor.querySelectorAll('.block-content').forEach(el => el.contentEditable = true);
-    
+
     const lastContent = editor.lastElementChild?.querySelector('.block-content');
     if (lastContent) lastContent.focus();
 
@@ -374,10 +351,11 @@ export function enterEditMode(nodeData) {
     floatingToolbar.style.bottom = 'calc(100% + 12px)';
     floatingToolbar.style.left = '50%';
     floatingToolbar.style.transform = 'translateX(-50%)';
-    floatingToolbar.style.top = 'auto'; 
+    floatingToolbar.style.top = 'auto';
     floatingToolbar.style.display = 'flex';
 }
 
+// Cleans up empty blocks, restores default text if the node ends up blank, saves state, and moves the toolbar back to document.body.
 export function exitEditMode(nodeTextElement) {
     if (!nodeTextElement) return;
 

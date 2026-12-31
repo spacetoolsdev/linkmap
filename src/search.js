@@ -1,13 +1,11 @@
 /**
- * src/search.js
- * Módulo responsável pela pesquisa e centralização de nós no ecrã.
+ * Handles node search filtering, match highlighting, and panning the canvas to center a selected result.
  */
-
 import { state } from './state.js';
 import { deselectAll } from './canvas.js';
 import { updateNodePositions } from './nodes.js';
 import { drawLines } from './lines.js';
-import { translations } from './i18n/index.js'; // 👈 NOVA IMPORTAÇÃO
+import { translations } from './i18n/index.js';
 
 const searchInput = document.getElementById('search-input');
 const searchResultsList = document.getElementById('search-results');
@@ -19,6 +17,7 @@ export function initSearch() {
     searchInput.addEventListener('input', searchNodes);
 }
 
+// Strips HTML from node content to search plain text, ignoring untouched default nodes, and highlights matches.
 function searchNodes() {
     const query = searchInput.value.toLowerCase().trim();
     searchResultsList.innerHTML = '';
@@ -29,8 +28,6 @@ function searchNodes() {
         const tempDiv = document.createElement('div');
         tempDiv.innerHTML = node.text;
         const plainText = tempDiv.textContent.toLowerCase();
-        
-        // 👇 A lógica de exclusão agora respeita o idioma ativo!
         const defaultNodeText = translations['node_new_default'].toLowerCase();
         return plainText.includes(query) && plainText !== defaultNodeText;
     });
@@ -38,21 +35,21 @@ function searchNodes() {
     if (results.length > 0) {
         results.forEach(node => {
             const li = document.createElement('li');
-            
+
             const tempDiv = document.createElement('div');
             tempDiv.innerHTML = node.text;
             let plainText = tempDiv.textContent;
 
             const regex = new RegExp(`(${query})`, 'gi');
             let highlightedText = plainText.replace(regex, '<b>$1</b>');
-            
+
             if (highlightedText.length > 50) {
                 highlightedText = highlightedText.substring(0, 50) + '...';
             }
 
             li.innerHTML = highlightedText;
             li.setAttribute('data-node-id', node.id);
-            
+
             li.addEventListener('click', () => {
                 centerAndSelectNode(node.id);
                 document.querySelectorAll('.dropdown-content').forEach(content => {
@@ -61,17 +58,17 @@ function searchNodes() {
                 searchInput.value = '';
                 searchResultsList.innerHTML = '';
             });
-            
+
             searchResultsList.appendChild(li);
         });
     } else {
         const li = document.createElement('li');
-        // 👇 Mensagem vazia agora é dinâmica!
-        li.textContent = translations['search_no_results']; 
+        li.textContent = translations['search_no_results'];
         searchResultsList.appendChild(li);
     }
 }
 
+// Shifts the global canvas view offset by the delta between the node's center and the container's center, then selects it.
 function centerAndSelectNode(nodeId) {
     const nodeToCenter = state.nodes.find(n => n.id === nodeId);
     if (!nodeToCenter) return;

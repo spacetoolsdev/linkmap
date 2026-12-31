@@ -1,4 +1,5 @@
-body, html {
+body,
+html {
     margin: 0;
     padding: 0;
     font-family: 'Poppins', sans-serif;
@@ -16,9 +17,6 @@ body, html {
     padding: 0 20px;
 }
 
-/* ==========================================
-   HEADER E NAVEGAÇÃO
-========================================== */
 .site-header {
     background-color: var(--surface-color);
     padding: 15px 0;
@@ -50,7 +48,7 @@ body, html {
 }
 
 .logo-image {
-    height: 32px; 
+    height: 32px;
     width: auto;
 }
 
@@ -78,13 +76,10 @@ body, html {
     color: var(--accent-color);
 }
 
-/* ==========================================
-   HEADER ACTIONS E BOTÕES (PADRONIZADOS)
-========================================== */
 .header-actions {
     display: flex;
     align-items: center;
-    gap: 12px; 
+    gap: 12px;
 }
 
 .lang-dropdown {
@@ -93,10 +88,10 @@ body, html {
 }
 
 .lang-dropdown .dropbtn {
-    background-color: transparent; 
+    background-color: transparent;
     color: var(--text-color);
     padding: 10px 16px;
-    border-radius: 8px; 
+    border-radius: 8px;
     border: 1px solid var(--border-color);
     display: flex;
     align-items: center;
@@ -106,7 +101,7 @@ body, html {
     font-weight: 500;
     cursor: pointer;
     transition: all 0.2s ease;
-    height: 42px; 
+    height: 42px;
     box-sizing: border-box;
 }
 
@@ -117,14 +112,14 @@ body, html {
 }
 
 .lang-dropdown .dropdown-content {
-    display: none; 
+    display: none;
     position: absolute;
     right: 0;
     top: 100%;
     margin-top: 8px;
     background-color: var(--surface-color);
     min-width: 150px;
-    box-shadow: 0 10px 25px var(--shadow-color); 
+    box-shadow: 0 10px 25px var(--shadow-color);
     border: 1px solid var(--border-color);
     border-radius: 8px;
     z-index: 1001;
@@ -152,10 +147,9 @@ body, html {
 .lang-dropdown .dropdown-content a:hover {
     background-color: var(--button-bg-color);
     color: var(--accent-color);
-    padding-left: 20px; 
+    padding-left: 20px;
 }
 
-/* --- Botões Base e Principais --- */
 .btn-primary {
     background-color: var(--accent-color);
     color: #fff;
@@ -174,12 +168,12 @@ body, html {
     display: flex;
     align-items: center;
     gap: 8px;
-    height: 42px; 
+    height: 42px;
     box-sizing: border-box;
     padding: 10px 24px;
-    border-radius: 8px; 
+    border-radius: 8px;
     font-size: 14px;
-    box-shadow: 0 4px 12px rgba(0, 170, 255, 0.2); 
+    box-shadow: 0 4px 12px rgba(0, 170, 255, 0.2);
     transition: all 0.3s ease;
 }
 
@@ -187,15 +181,12 @@ body, html {
     box-shadow: 0 6px 16px rgba(0, 170, 255, 0.3);
 }
 
-/* ==========================================
-   LANDING PAGE - HERO & FEATURES
-========================================== */
 .hero {
     padding: 150px 0 150px 0;
-    background: 
+    background:
         linear-gradient(to bottom, transparent 50%, #121212 100%),
         radial-gradient(circle at top right, rgba(0, 170, 255, 0.05), transparent);
-    background-color: #121212; 
+    background-color: #121212;
 }
 
 .hero-inner {
@@ -263,7 +254,6 @@ body, html {
     margin-right: 6px;
 }
 
-/* Visual do Hero */
 .hero-visual {
     flex: 0.8;
     display: flex;
@@ -287,11 +277,17 @@ body, html {
 }
 
 @keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-20px); }
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-20px);
+    }
 }
 
-/* Grid de Funcionalidades */
 .features-brief {
     padding: 100px 0;
 }
@@ -332,9 +328,6 @@ body, html {
     font-size: 0.95rem;
 }
 
-/* ==========================================
-   LANDING PAGE - ABOUT SECTION
-========================================== */
 .about-section {
     padding: 140px 0;
     background-color: var(--bg-color);
@@ -401,7 +394,6 @@ body, html {
     font-size: 1.2rem;
 }
 
-/* --- Mockup do Nó Interativo --- */
 .mock-node-container {
     width: 100%;
     display: flex;
@@ -490,24 +482,21 @@ body, html {
     cursor: not-allowed;
 }
 
-/* ==========================================
-   MINIMALIST FOOTER ADJUSTMENTS
-========================================== */
 .site-footer {
-    padding: 100px 0 0px 0; /* 100px no topo para afastar do editorial */
+    padding: 100px 0 0px 0;
     background-color: var(--surface-color);
 }
 
 .footer-inner {
-    display: flex; 
-    justify-content: space-between; 
+    display: flex;
+    justify-content: space-between;
     align-items: flex-start;
-    flex-wrap: wrap; 
+    flex-wrap: wrap;
     gap: 40px;
 }
 
 .footer-brand-col {
-    max-width: 350px; 
+    max-width: 350px;
 }
 
 .footer-logo-img {
@@ -559,8 +548,8 @@ body, html {
     display: flex;
     flex-direction: column;
     gap: 12px;
-    list-style: none; 
-    padding: 0;       
+    list-style: none;
+    padding: 0;
     margin: 0;
 }
 
@@ -582,10 +571,6 @@ body, html {
     color: var(--text-secondary-color);
     font-size: 0.9rem;
 }
-
-/* ==========================================
-   LANDING PAGE - EDITORIAL SECTION
-========================================== */
 
 .editorial-section {
     padding: 160px 0;
@@ -616,7 +601,7 @@ body, html {
     flex: 1.5;
     display: flex;
     flex-direction: column;
-    gap: 60px; /* Muito espaço para respirar entre os parágrafos */
+    gap: 60px;
 }
 
 .editorial-article h3 {
@@ -627,7 +612,6 @@ body, html {
     position: relative;
 }
 
-/* Um pequeno detalhe editorial (linha antes do título) */
 .editorial-article h3::before {
     content: '';
     position: absolute;
@@ -645,7 +629,6 @@ body, html {
     margin: 0;
 }
 
-/* Responsividade Editorial */
 @media (max-width: 992px) {
     .editorial-inner {
         flex-direction: column;
@@ -665,7 +648,6 @@ body, html {
     }
 }
 
-/* RESPONSIVIDADE COMPLETA */
 .mobile-menu-toggle {
     display: none;
     background: none;
@@ -755,7 +737,7 @@ body, html {
         flex-direction: column;
         align-items: flex-start;
         gap: 30px;
-        box-shadow: -10px 0 30px rgba(0,0,0,0.5), 0 0 0 100vw rgba(0,0,0,0);
+        box-shadow: -10px 0 30px rgba(0, 0, 0, 0.5), 0 0 0 100vw rgba(0, 0, 0, 0);
         transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.4s ease;
         z-index: 1001;
         overflow-y: auto;
@@ -763,7 +745,7 @@ body, html {
 
     .header-nav-wrapper.is-active {
         right: 0;
-        box-shadow: -10px 0 30px rgba(0,0,0,0.5), 0 0 0 100vw rgba(0,0,0,0.7); 
+        box-shadow: -10px 0 30px rgba(0, 0, 0, 0.5), 0 0 0 100vw rgba(0, 0, 0, 0.7);
     }
 
     .main-nav ul {
@@ -790,7 +772,8 @@ body, html {
         gap: 20px;
     }
 
-    .lang-dropdown, .app-btn {
+    .lang-dropdown,
+    .app-btn {
         width: 100%;
     }
 
@@ -812,7 +795,7 @@ body, html {
         transform: none;
         padding-left: 10px;
     }
-    
+
     .lang-dropdown.is-active .dropdown-content {
         display: flex;
         flex-direction: column;
@@ -838,12 +821,11 @@ body, html {
     }
 
     .hero-inner {
-        flex-direction: column; 
-        text-align: left; /* Garante alinhamento à esquerda */
+        flex-direction: column;
+        text-align: left;
         gap: 0;
     }
 
-    /* Ativa o flex apenas no mobile para o logo e título */
     .hero-mobile-header {
         display: flex;
         align-items: center;
@@ -852,14 +834,14 @@ body, html {
     }
 
     .mobile-logo-img {
-        display: block; /* Mostra o ícone apenas aqui */
+        display: block;
         width: 60px;
         height: auto;
     }
 
     .hero-title {
         font-size: 2.2rem;
-        margin-bottom: 0; /* Remove a margem para alinhar com o centro do logo */
+        margin-bottom: 0;
     }
 
     .hero-subtitle {
@@ -867,24 +849,45 @@ body, html {
         margin-bottom: 30px;
     }
 
-    .hero-actions, .hero-badges {
+    .hero-actions,
+    .hero-badges {
         justify-content: flex-start;
     }
 
-    /* Esconde o visual grande da direita no mobile */
-    .hero-visual { 
-        display: none; 
+    .hero-visual {
+        display: none;
     }
 
-    /* Esconde o visual antigo se ele ainda existir */
-    .hero-visual { display: none; }
+    .hero-visual {
+        display: none;
+    }
 
-    .grid-features { grid-template-columns: 1fr; }
-    .about-inner { flex-direction: column; text-align: center; gap: 40px; }
-    .about-check-list { justify-items: center; }
-    .editorial-inner { flex-direction: column; gap: 40px; }
-    .editorial-heading { position: static; }
-    .editorial-heading h2 { font-size: 2.2rem; }
+    .grid-features {
+        grid-template-columns: 1fr;
+    }
+
+    .about-inner {
+        flex-direction: column;
+        text-align: center;
+        gap: 40px;
+    }
+
+    .about-check-list {
+        justify-items: center;
+    }
+
+    .editorial-inner {
+        flex-direction: column;
+        gap: 40px;
+    }
+
+    .editorial-heading {
+        position: static;
+    }
+
+    .editorial-heading h2 {
+        font-size: 2.2rem;
+    }
 }
 
 @media (max-width: 768px) {
@@ -894,7 +897,7 @@ body, html {
         text-align: center;
         align-items: center;
     }
-    
+
     .footer-brand-col {
         max-width: 100%;
         margin: 0 auto;
@@ -903,7 +906,8 @@ body, html {
         align-items: center;
     }
 
-    .logo-group, .social-links {
+    .logo-group,
+    .social-links {
         justify-content: center;
         width: 100%;
     }
@@ -923,18 +927,22 @@ body, html {
 }
 
 @media (max-width: 576px) {
-    .hero-title { font-size: 2rem; }
-    
-    .hero-actions { 
-        flex-direction: column; 
+    .hero-title {
+        font-size: 2rem;
+    }
+
+    .hero-actions {
+        flex-direction: column;
         gap: 15px;
     }
-    
-    .hero-actions a { 
-        width: 100%; 
-        text-align: center; 
+
+    .hero-actions a {
+        width: 100%;
+        text-align: center;
         box-sizing: border-box;
     }
-    
-    .editorial-heading h2 { font-size: 1.8rem; }
+
+    .editorial-heading h2 {
+        font-size: 1.8rem;
+    }
 }

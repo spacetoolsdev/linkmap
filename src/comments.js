@@ -1,7 +1,8 @@
 /**
- * src/comments.js
- * Módulo responsável pelo sistema de comentários nos nós.
+ * Manages node comment threads inside a draggable bubble (create, edit, reply, delete),
+ * syncs the node's comment icon visibility, and re-runs i18n after rendering.
  */
+
 import { state, saveMindMap, saveToHistory } from './state.js';
 import { translatePage } from './i18n/index.js';
 
@@ -32,9 +33,10 @@ export function initComments() {
 
         const author = commentAuthorInput.value.trim() || 'User';
         const text = commentTextInput.value.trim();
-        
+
         if (text === '') return;
 
+        // Updates an existing comment in place when editing; otherwise appends a new entry with a timestamp ID.
         if (editingCommentId) {
             const commentToEdit = activeNodeForComments.comments.find(c => c.id === editingCommentId);
             if (commentToEdit) {
@@ -57,7 +59,7 @@ export function initComments() {
         updateCommentIcon(activeNodeForComments);
         saveMindMap();
         saveToHistory();
-        
+
         addCommentForm.style.display = 'none';
         newCommentBtn.style.display = 'block';
     });
@@ -76,7 +78,7 @@ export function initComments() {
             saveMindMap();
             saveToHistory();
         }
-        
+
         if (target.classList.contains('edit-comment')) {
             e.preventDefault();
             const commentToEdit = activeNodeForComments.comments.find(c => c.id === commentId);
@@ -88,21 +90,20 @@ export function initComments() {
                 newCommentBtn.style.display = 'none';
             }
         }
-        
+
         if (target.classList.contains('reply-comment')) {
             e.preventDefault();
             const commentToReply = activeNodeForComments.comments.find(c => c.id === commentId);
             if (commentToReply) {
                 addCommentForm.style.display = 'block';
                 newCommentBtn.style.display = 'none';
-                commentTextInput.value = `@${commentToReply.author} `; 
+                commentTextInput.value = `@${commentToReply.author} `;
                 commentTextInput.focus();
                 editingCommentId = null;
             }
         }
     });
 
-    // FECHAR AO TOCAR FORA (DESKTOP E MOBILE)
     const handleOutsideCommentClick = (e) => {
         if (commentBubble.style.display === 'flex' && !commentBubble.contains(e.target) && !e.target.closest('.comment-icon') && !e.target.closest('#add-comment-btn')) {
             commentBubble.style.display = 'none';
@@ -113,7 +114,6 @@ export function initComments() {
     document.addEventListener('mousedown', handleOutsideCommentClick);
     document.addEventListener('touchstart', handleOutsideCommentClick, { passive: true });
 
-    // ESCUDO DO BALÃO DE COMENTÁRIOS
     if (commentBubble) {
         commentBubble.addEventListener('touchstart', (e) => e.stopPropagation(), { passive: true });
         commentBubble.addEventListener('mousedown', (e) => e.stopPropagation());
@@ -122,13 +122,13 @@ export function initComments() {
 
 export function showCommentBubble(nodeData, x, y, showForm = true) {
     activeNodeForComments = nodeData;
-    
+
     if (!activeNodeForComments.comments) activeNodeForComments.comments = [];
 
     commentBubble.style.display = 'flex';
     commentBubble.style.left = `${x}px`;
     commentBubble.style.top = `${y}px`;
-    
+
     if (showForm) {
         addCommentForm.style.display = 'block';
         newCommentBtn.style.display = 'none';
@@ -136,11 +136,12 @@ export function showCommentBubble(nodeData, x, y, showForm = true) {
         addCommentForm.style.display = 'none';
         newCommentBtn.style.display = 'block';
     }
-    
-    commentAuthorInput.value = projectAuthorInput?.value || ''; 
+
+    // Pre-fills the author field with the global project author for convenience.
+    commentAuthorInput.value = projectAuthorInput?.value || '';
     commentTextInput.value = '';
     editingCommentId = null;
-    
+
     renderComments();
 }
 
@@ -150,7 +151,7 @@ function renderComments() {
         activeNodeForComments.comments.forEach(comment => {
             const commentDiv = document.createElement('div');
             commentDiv.classList.add('comment-item');
-            
+
             commentDiv.innerHTML = `
                 <div class="comment-author">${comment.author}</div>
                 <div class="comment-text">${comment.text}</div>
@@ -162,7 +163,8 @@ function renderComments() {
             `;
             commentsList.appendChild(commentDiv);
         });
-        
+
+        // Replaces translation placeholders injected dynamically into comment action links.
         translatePage();
     }
 }
@@ -186,43 +188,40 @@ function makeDraggable(menu) {
     let offsetX, offsetY;
 
     const startDragMenu = (e) => {
-        // Não arrasta se o utilizador estiver a tentar clicar num input ou botão
+
+        // Avoids hijacking clicks inside form controls when the entire bubble falls back as the drag handle.
         const tagName = e.target.tagName.toLowerCase();
         if (tagName === 'input' || tagName === 'textarea' || tagName === 'button') return;
-        
-        // Ignora se não for o botão esquerdo do rato
+
         if (e.type === 'mousedown' && e.button !== 0) return;
 
         isDragging = true;
-        
-        // Pega as coordenadas (rato ou dedo)
+
         const clientX = e.type.includes('touch') ? e.touches[0].clientX : e.clientX;
         const clientY = e.type.includes('touch') ? e.touches[0].clientY : e.clientY;
-        
+
         offsetX = clientX - menu.offsetLeft;
         offsetY = clientY - menu.offsetTop;
 
-        // Ativa os ouvintes de movimento
         document.addEventListener('mousemove', onMoveMenu);
         document.addEventListener('touchmove', onMoveMenu, { passive: false });
-        
+
         document.addEventListener('mouseup', stopDragMenu);
         document.addEventListener('touchend', stopDragMenu);
-        
-        // Previne o comportamento padrão (scroll/arrasto do ecrã) exceto em inputs
+
         if (e.cancelable && !tagName.match(/input|textarea|button/i)) e.preventDefault();
         e.stopPropagation();
     };
 
     const onMoveMenu = (e) => {
         if (!isDragging) return;
-        
+
         const clientX = e.type.includes('touch') ? e.touches[0].clientX : e.clientX;
         const clientY = e.type.includes('touch') ? e.touches[0].clientY : e.clientY;
-        
+
         menu.style.left = `${clientX - offsetX}px`;
         menu.style.top = `${clientY - offsetY}px`;
-        
+
         if (e.cancelable) e.preventDefault();
         e.stopPropagation();
     };

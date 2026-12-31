@@ -1,4 +1,5 @@
-body, html {
+body,
+html {
     margin: 0;
     padding: 0;
     font-family: 'Poppins', sans-serif;
@@ -32,6 +33,7 @@ body, html {
     font-weight: 600;
     color: var(--text-color);
 }
+
 #top-menu .logo-group {
     display: flex;
     align-items: center;
@@ -47,7 +49,6 @@ body, html {
     align-items: center;
 }
 
-/* Dropdown CSS */
 .dropdown {
     position: relative;
     display: inline-block;
@@ -74,7 +75,7 @@ body, html {
     display: none;
     position: absolute;
     background-color: var(--surface-color);
-    box-shadow: 0px 8px 16px -8px rgba(0,0,0,0.2);
+    box-shadow: 0px 8px 16px -8px rgba(0, 0, 0, 0.2);
     z-index: 1;
     border-radius: 0 0 5px 5px;
     border: 0px;
@@ -105,7 +106,7 @@ body, html {
 }
 
 .dropdown-projeto {
-     width: 280px;
+    width: 280px;
 }
 
 .dropdown-content button:hover {
@@ -413,6 +414,7 @@ svg {
 .comment-actions a:hover {
     text-decoration: underline;
 }
+
 #comments-list {
     max-height: 250px;
     overflow-y: auto;
@@ -489,7 +491,6 @@ textarea::-webkit-resizer {
     outline: none;
 }
 
-/* ESTILOS DO MENU RESPONSIVO */
 .hamburger {
     display: none;
     background: transparent;
@@ -534,7 +535,6 @@ textarea::-webkit-resizer {
     background-color: var(--accent-color-hover);
 }
 
-/* ESTILOS DO MODAL DE CONFIRMAÇÃO */
 .modal-overlay {
     position: fixed;
     top: 0;
@@ -690,7 +690,7 @@ textarea::-webkit-resizer {
     border-radius: 8px;
     box-shadow: 0 4px 12px var(--shadow-color);
     display: flex;
-    flex-direction: column; 
+    flex-direction: column;
     padding: 0px;
     overflow: hidden;
     width: max-content;
@@ -699,7 +699,7 @@ textarea::-webkit-resizer {
 #floating-toolbar .context-menu-header {
     margin: 0;
     border-radius: 8px 8px 0 0;
-    padding: 8px 10px; 
+    padding: 8px 10px;
     justify-content: flex-end;
     background-color: var(--button-bg-color);
     border-bottom: 1px solid var(--border-color);
@@ -737,9 +737,9 @@ textarea::-webkit-resizer {
     border: none;
     color: var(--text-secondary-color);
     cursor: pointer;
-    width: 28px; 
+    width: 28px;
     height: 28px;
-    box-sizing: border-box; 
+    box-sizing: border-box;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -751,14 +751,14 @@ textarea::-webkit-resizer {
 
 #floating-toolbar button:hover,
 .toolbar-color-picker-wrapper label:hover,
-#toolbar-color-picker:hover + label {
+#toolbar-color-picker:hover+label {
     background-color: var(--button-bg-color);
     color: var(--text-color);
 }
 
 .toolbar-color-picker-wrapper {
     position: relative;
-    display: inline-flex; 
+    display: inline-flex;
     align-items: center;
     vertical-align: middle;
     width: 28px;
@@ -788,7 +788,8 @@ textarea::-webkit-resizer {
     z-index: 1;
 }
 
-.node-text a, .node-text a:visited {
+.node-text a,
+.node-text a:visited {
     color: inherit;
     text-decoration: none;
     filter: brightness(0.8);
@@ -803,7 +804,7 @@ textarea::-webkit-resizer {
 .task-line {
     display: inline-flex;
     align-items: center;
-    margin: 0; 
+    margin: 0;
     padding: 0;
 }
 
@@ -927,7 +928,6 @@ textarea::-webkit-resizer {
     transform: translateY(-8px) rotate(-45deg);
 }
 
-/* ESTILOS DO TOOLTIP PERSONALIZADO */
 #custom-tooltip {
     position: fixed;
     display: none;
@@ -940,21 +940,19 @@ textarea::-webkit-resizer {
     font-family: 'Poppins', sans-serif;
     white-space: nowrap;
     z-index: 9999;
-    pointer-events: none; 
+    pointer-events: none;
     opacity: 0;
-    transition: opacity 0.2s ease; 
+    transition: opacity 0.2s ease;
 }
 
 [data-tooltip] i {
     pointer-events: none;
 }
 
-/* Alinha o texto do modal de "Atualizações" à esquerda */
 #updates-modal .modal-content {
     text-align: left;
 }
 
-/* Lógica de Troca de Logo (Tema) */
 .logo-dark-theme {
     display: block;
 }
@@ -963,7 +961,6 @@ textarea::-webkit-resizer {
     display: none;
 }
 
-/* Quando o tema claro está ativo */
 body.light-theme .logo-dark-theme {
     display: none;
 }
@@ -972,7 +969,6 @@ body.light-theme .logo-light-theme {
     display: block;
 }
 
-/* Estilos comuns para todos os inputs e textareas afetados */
 #project-name,
 #project-author,
 #project-date,
@@ -985,7 +981,7 @@ body.light-theme .logo-light-theme {
     padding: 8px;
     box-sizing: border-box;
     border-radius: 4px;
-    background-color: var(--button-bg-color); 
+    background-color: var(--button-bg-color);
     border: 1px solid var(--border-color-input);
     color: var(--text-color);
     font-family: inherit;
@@ -1003,17 +999,16 @@ body.light-theme .logo-light-theme {
 }
 
 #top-menu .dropdown-content input#search-input {
-    align-items: center; 
+    align-items: center;
     width: 220px;
     margin-top: 0px;
 }
 
-/* Estilos de foco (mantém o estilo de foco existente) */
 #project-name:focus,
 #project-author:focus,
 #project-date:focus,
 #project-description:focus,
-#comment-author:focus, 
+#comment-author:focus,
 #comment-text:focus,
 #search-input:focus,
 #link-url-input:focus {
@@ -1021,7 +1016,6 @@ body.light-theme .logo-light-theme {
     outline: 2px solid var(--accent-color);
 }
 
-/* Estilos para os Campos do Dropdown 'Projeto' */
 .dropdown-projeto .project-field-wrapper {
     padding: 0px 0px;
 }
@@ -1034,11 +1028,11 @@ body.light-theme .logo-light-theme {
     margin-top: 5px;
 }
 
-#project-description, #comment-text {
+#project-description,
+#comment-text {
     margin-bottom: -6px;
 }
 
-/* Ajustes de Cores no Tema Claro */
 body.light-theme .comment-icon {
     background-color: var(--accent-color);
     color: var(--surface-color);
@@ -1059,14 +1053,12 @@ body.light-theme .collapse-toggle:hover {
     background-color: var(--accent-color-hover);
 }
 
-/* --- Estilos do Tooltip no Tema Claro --- */
 body.light-theme #custom-tooltip {
     background-color: var(--tooltip-bg-l-color);
     color: var(--text-color);
     border-color: var(--tooltip-border-color);
 }
 
-/* Ajuste de Cor do Fundo do Context Menu para Tema Claro */
 body.light-theme .context-menu,
 body.light-theme .context-menu-line {
     background-color: var(--context-color);
@@ -1082,10 +1074,9 @@ body.light-theme .checkbox {
 }
 
 body.light-theme .task-line.is-checked .checkbox::after {
-    border-color: var(--surface-color); 
+    border-color: var(--surface-color);
 }
 
-/* TELA DE CARREGAMENTO */
 #loading-screen {
     position: fixed;
     top: 0;
@@ -1109,12 +1100,9 @@ body.light-theme .task-line.is-checked .checkbox::after {
     animation: spin 1s linear infinite;
 }
 
-/* ==========================================
-   BLOCK BUILDER - O NOVO EDITOR DO NÓ
-========================================== */
 .block-wrapper {
     display: flex;
-    align-items: center; 
+    align-items: center;
     gap: 6px;
     padding: 4px 4px;
     margin: 1px 0;
@@ -1128,7 +1116,7 @@ body.light-theme .task-line.is-checked .checkbox::after {
     flex: 1;
     outline: none !important;
     min-height: 20px;
-    line-height: 1.3;      
+    line-height: 1.3;
     word-break: break-word;
     color: var(--text-color);
     text-align: left;
@@ -1136,7 +1124,7 @@ body.light-theme .task-line.is-checked .checkbox::after {
     -webkit-user-select: text;
 }
 
-.block-content p, 
+.block-content p,
 .block-content div,
 .block-content h1,
 .block-content h2,
@@ -1145,9 +1133,6 @@ body.light-theme .task-line.is-checked .checkbox::after {
     padding: 0 !important;
 }
 
-/* ==========================================
-   PLACEHOLDERS DOS BLOCOS (RICH TEXT)
-========================================== */
 .block-content[data-placeholder]:empty::before {
     content: attr(data-placeholder);
     color: var(--text-secondary-color);
@@ -1157,7 +1142,6 @@ body.light-theme .task-line.is-checked .checkbox::after {
     display: block;
 }
 
-/* Quando o navegador "ajuda" inserindo um <br> invisível (muito comum no Chrome) */
 .block-content[data-placeholder]:has(br:only-child)::before {
     content: attr(data-placeholder);
     color: var(--text-secondary-color);
@@ -1167,9 +1151,8 @@ body.light-theme .task-line.is-checked .checkbox::after {
     display: block;
 }
 
-/* Garante que o placeholder não "empurra" o texto se começarmos a digitar */
 .block-content[data-placeholder] {
-    position: relative; 
+    position: relative;
 }
 
 .block-type-title .block-content {
@@ -1189,14 +1172,14 @@ body.light-theme .task-line.is-checked .checkbox::after {
     height: 14px;
     margin: 0 0 0 2px;
     cursor: pointer;
-    accent-color: #4a90e2; 
+    accent-color: #4a90e2;
 }
 
 .block-type-checkbox .block-content {
     text-align: left;
 }
 
-.block-checkbox-ui:checked + .block-content {
+.block-checkbox-ui:checked+.block-content {
     text-decoration: line-through;
     opacity: 0.6;
 }
@@ -1212,7 +1195,7 @@ body.light-theme .task-line.is-checked .checkbox::after {
     flex: 1;
     height: 0;
     border-top: 1px dashed var(--text-secondary-color);
-    opacity: 0.4; 
+    opacity: 0.4;
 }
 
 .block-controls {
@@ -1259,16 +1242,13 @@ body.light-theme .task-line.is-checked .checkbox::after {
 
 .is-editing .block-wrapper:hover .block-controls,
 .is-editing .block-wrapper:focus-within .block-controls {
-    opacity: 1; 
+    opacity: 1;
 }
 
 .is-editing .block-wrapper:hover {
-    background: rgba(255, 255, 255, 0.05); 
+    background: rgba(255, 255, 255, 0.05);
 }
 
-/* ==========================================
-   VISUAL DA BARRA EMBUTIDA (HEADER DO NÓ)
-========================================== */
 #floating-toolbar .context-menu-header {
     display: none !important;
 }
@@ -1286,7 +1266,6 @@ body.light-theme .task-line.is-checked .checkbox::after {
     display: none;
 }
 
-/* Modo ativo do bloco dentro do nó */
 .node-text.is-editing .block-wrapper {
     border-left: 3px solid transparent;
     padding-left: 8px;
@@ -1295,7 +1274,7 @@ body.light-theme .task-line.is-checked .checkbox::after {
 }
 
 .node-text.is-editing .block-wrapper.is-active-block {
-    border-left-color: var(--accent-color); 
+    border-left-color: var(--accent-color);
     background-color: rgba(0, 170, 255, 0.05);
 }
 
@@ -1303,11 +1282,7 @@ body.light-theme .task-line.is-checked .checkbox::after {
     opacity: 1 !important;
     visibility: visible !important;
 }
-/* Modo ativo do bloco dentro do nó fim */
 
-/* ==========================================
-   BOTÃO FLUTUANTE (CENTRALIZAR MAPA)
-========================================== */
 .floating-action-btn {
     position: fixed;
     bottom: 25px;
@@ -1334,7 +1309,6 @@ body.light-theme .task-line.is-checked .checkbox::after {
     color: var(--accent-color);
 }
 
-/* Esconde ou ajusta o botão se o ecrã for muito pequeno, se preferir */
 @media (max-width: 768px) {
     .floating-action-btn {
         bottom: 20px;
@@ -1346,8 +1320,13 @@ body.light-theme .task-line.is-checked .checkbox::after {
 }
 
 @keyframes spin {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
 }
 
 @media (max-width: 768px) {
@@ -1377,13 +1356,13 @@ body.light-theme .task-line.is-checked .checkbox::after {
     .menu-section.is-open {
         transform: translateX(0);
     }
-    
+
     .menu-section.is-open .dropdown {
         display: block;
         width: 100%;
         margin: 0;
     }
-    
+
     .menu-section.is-open .dropbtn {
         width: 100%;
         padding: 15px 20px;
@@ -1405,7 +1384,7 @@ body.light-theme .task-line.is-checked .checkbox::after {
         border-radius: 0;
         margin-top: 0;
         border-bottom: 1px solid var(--bg-color);
-        padding: 15px; 
+        padding: 15px;
         width: 100%;
         box-sizing: border-box;
     }
@@ -1422,14 +1401,11 @@ body.light-theme .task-line.is-checked .checkbox::after {
     .menu-section.is-open .dropdown.is-active .dropdown-content {
         display: block;
     }
-    
+
     .modal-content {
         max-width: 90%;
     }
 
-    /* ==========================================
-       DOCK DA BARRA DE EDIÇÃO NO MOBILE
-    ========================================== */
     #floating-toolbar {
         position: fixed !important;
         top: 60px !important;
@@ -1439,14 +1415,13 @@ body.light-theme .task-line.is-checked .checkbox::after {
         width: 92vw !important;
         max-width: 400px;
         z-index: 999999 !important;
-        overflow-x: auto !important; 
+        overflow-x: auto !important;
         border: 2px solid var(--accent-color) !important;
-        box-shadow: 0 4px 15px rgba(0,0,0,0.5) !important;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5) !important;
     }
 
-    /* Esconde a barra de rolagem visual do toolbar, mas mantém o deslize por toque */
     #floating-toolbar::-webkit-scrollbar {
-        height: 0px; 
+        height: 0px;
         display: none;
     }
 

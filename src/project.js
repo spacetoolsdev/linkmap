@@ -1,3 +1,8 @@
+/**
+ * Manages project lifecycle actions (resetting the map via confirmation modal)
+ * and binds project metadata inputs with debounced persistence to localStorage.
+ */
+
 import { state, saveMindMap, resetState } from './state.js';
 import { drawLines } from './lines.js';
 
@@ -15,45 +20,35 @@ export function initProjectFeatures() {
     }
 
     if (confirmBtn) {
-        // Se confirmar, limpa tudo INSTANTANEAMENTE sem dar refresh!
         confirmBtn.addEventListener('click', () => {
             
-            // 1. Apaga os nós visualmente do ecrã
             state.nodes.forEach(n => {
                 if (n.element) n.element.remove();
             });
 
-            // 2. Limpa toda a memória RAM (estado global)
             resetState();
 
-            // 3. Limpa o disco rígido (LocalStorage)
             localStorage.removeItem('mindmapData');
 
-            // 4. Limpa as linhas do ecrã e esvazia os campos de texto do menu
             drawLines();
             populateProjectUI();
 
-            // 5. Fecha o modal
             confirmModal.style.display = 'none';
         });
     }
 
     if (cancelBtn) {
-        // Se cancelar, apenas fecha a janela
         cancelBtn.addEventListener('click', () => {
             confirmModal.style.display = 'none';
         });
     }
 
-    // ==========================================
-    // 2. DETALHES DO PROJETO (No Dropdown)
-    // ==========================================
     const nameInput = document.getElementById('project-name');
     const authorInput = document.getElementById('project-author');
     const dateInput = document.getElementById('project-date');
     const descInput = document.getElementById('project-description');
 
-    let saveTimeout; // Variável para o nosso temporizador inteligente
+    let saveTimeout;
 
     function saveProjectData() {
         if (!state.projectData) state.projectData = {};
@@ -65,6 +60,7 @@ export function initProjectFeatures() {
         
         clearTimeout(saveTimeout);
         
+        // Debounces writes to avoid hammering localStorage on every keystroke.
         saveTimeout = setTimeout(() => {
             saveMindMap();
         }, 500);
@@ -76,9 +72,7 @@ export function initProjectFeatures() {
     if (descInput) descInput.addEventListener('input', saveProjectData);
 }
 
-/**
- * Função para preencher os inputs do menu quando a página carrega os dados guardados
- */
+// Syncs the metadata form fields with state after loading or resetting a project.
 export function populateProjectUI() {
     const nameInput = document.getElementById('project-name');
     const authorInput = document.getElementById('project-author');

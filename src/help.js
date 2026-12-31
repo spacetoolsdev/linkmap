@@ -1,7 +1,8 @@
 /**
- * src/help.js
- * Gerencia os modais de Guia de Funcionalidades e Notas da Versão.
+ * Manages the Guide and Updates modals, injecting their HTML templates
+ * and triggering translation after rendering.
  */
+
 import { translatePage } from './i18n/index.js';
 
 export function initHelp() {
@@ -12,10 +13,8 @@ export function initHelp() {
     const closeInfoBtn = document.getElementById('close-info-modal-btn');
     const closeUpdatesBtn = document.getElementById('close-updates-modal-btn');
 
-    // 1. Injeta o conteúdo HTML
     renderHelpContent();
 
-    // 2. Eventos para Abrir
     guideBtn?.addEventListener('click', () => {
         if (infoModal) infoModal.style.display = 'flex';
     });
@@ -24,7 +23,6 @@ export function initHelp() {
         if (updatesModal) updatesModal.style.display = 'flex';
     });
 
-    // 3. Eventos para Fechar
     closeInfoBtn?.addEventListener('click', () => {
         if (infoModal) infoModal.style.display = 'none';
     });
@@ -33,7 +31,6 @@ export function initHelp() {
         if (updatesModal) updatesModal.style.display = 'none';
     });
 
-    // Fechar ao clicar fora do modal
     window.addEventListener('click', (e) => {
         if (e.target === infoModal) infoModal.style.display = 'none';
         if (e.target === updatesModal) updatesModal.style.display = 'none';
@@ -83,6 +80,6 @@ function renderHelpContent() {
             </div>
         `;
     }
-
+    // Re-runs translation to replace placeholder tags injected dynamically via innerHTML.
     translatePage();
 }

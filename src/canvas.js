@@ -1,7 +1,9 @@
 /**
- * src/canvas.js
- * Gerencia o "chão" do mapa mental, seleções em grupo e arrastos.
+ * Handles canvas pointer interactions for both mouse and touch:
+ * panning, node and control-point dragging, Ctrl-drag marquee selection,
+ * double-clicking lines to insert control points, and interactive relationship linking.
  */
+
 import { state, saveToHistory, saveMindMap } from './state.js';
 import { updateNodePositions, getNodeDimensions } from './nodes.js';
 import { drawLines, getClosestSegmentIndex } from './lines.js';
@@ -47,9 +49,9 @@ export function initCanvas() {
     const centerBtn = document.getElementById('center-map-btn');
     if (centerBtn) {
         centerBtn.addEventListener('click', centerOnFirstNode);
-        
+
         centerBtn.addEventListener('touchstart', (e) => {
-            e.preventDefault(); 
+            e.preventDefault();
             e.stopPropagation();
             centerOnFirstNode();
         }, { passive: false });
@@ -61,16 +63,16 @@ function handleDoubleClick(e) {
     if (isStandardLine) {
         const nodeId = parseInt(isStandardLine.getAttribute('data-node-id'));
         const node = state.nodes.find(n => n.id === nodeId);
-        
+
         if (node) {
             const containerRect = container.getBoundingClientRect();
             const cpX = e.clientX - containerRect.left - state.viewOffsetX;
             const cpY = e.clientY - containerRect.top - state.viewOffsetY;
-            
+
             if (!node.controlPoints) node.controlPoints = [];
             const insertIndex = getClosestSegmentIndex(node, cpX, cpY);
             node.controlPoints.splice(insertIndex, 0, { x: cpX, y: cpY });
-            
+
             drawLines();
             saveMindMap();
             saveToHistory();
@@ -109,37 +111,34 @@ function normalizeEvent(e) {
     if (e.type.startsWith('touch')) e.preventDefault();
 }
 
-/**
- * Inicia o arrasto de um Nó (Individual ou Grupo)
- */
 export function startDrag(e, nodeData) {
     if (e.button !== 0 && !e.type.startsWith('touch')) return;
-    if (isRelating) return; 
+    if (isRelating) return;
 
     e.stopPropagation();
     normalizeEvent(e);
 
     isDraggingNode = true;
     activeElement = nodeData;
-    
+
     const isSelected = state.selectedElements.some(el => el.id === nodeData.id && el.type === 'node');
-    
-    // Se não estiver selecionado e não usou CTRL, limpa outros e seleciona este
+
     if (!e.ctrlKey && !isSelected) {
         deselectAll();
         nodeData.element.classList.add('selected');
         state.selectedElements.push({ id: nodeData.id, element: nodeData.element, type: 'node' });
-    } 
-    // Se usou CTRL e não estava selecionado, adiciona à seleção
+    }
+
     else if (e.ctrlKey && !isSelected) {
         nodeData.element.classList.add('selected');
         state.selectedElements.push({ id: nodeData.id, element: nodeData.element, type: 'node' });
     }
-    
+
     const coords = getEventClientCoordinates(e);
     startDragX = coords.x;
     startDragY = coords.y;
-    
+
+    // Snapshot initial map coordinates so multi-item drags apply relative deltas without cumulative drift.
     state.selectedElements.forEach(el => {
         if (el.type === 'node') {
             const node = state.nodes.find(n => n.id === el.id);
@@ -155,7 +154,7 @@ export function startDrag(e, nodeData) {
             }
         }
     });
-    
+
     activeElement.element.style.cursor = 'grabbing';
 }
 
@@ -166,16 +165,16 @@ function handlePointerDown(e) {
     if (cpTarget && e.button === 0) {
         e.stopPropagation();
         isDraggingControlPoint = true;
-        
+
         const nodeId = parseInt(cpTarget.getAttribute('line-node-id'));
         const cpIndex = parseInt(cpTarget.getAttribute('cp-index'));
         const node = state.nodes.find(n => n.id === nodeId);
-        
+
         activeControlPointInfo = { node, index: cpIndex };
-        
+
         const isSelected = state.selectedElements.some(el => el.type === 'control-point' && el.id === cpIndex && el.nodeId === nodeId);
         if (!e.ctrlKey && !isSelected) deselectAll();
-        
+
         if (!isSelected) {
             cpTarget.classList.add('selected');
             state.selectedElements.push({ id: cpIndex, element: cpTarget, type: 'control-point', nodeId: nodeId });
@@ -194,8 +193,8 @@ function handlePointerDown(e) {
                 el.originX = n.controlPoints[el.id].x; el.originY = n.controlPoints[el.id].y;
             }
         });
-        
-        return; 
+
+        return;
     }
 
     if (isRelating) {
@@ -239,7 +238,7 @@ function handlePointerMove(e) {
 
     if (isDraggingNode || isDraggingControlPoint) {
         normalizeEvent(e);
-        
+
         state.selectedElements.forEach(el => {
             if (el.originX === undefined) return;
             if (el.type === 'node') {
@@ -257,7 +256,7 @@ function handlePointerMove(e) {
             }
         });
         updateNodePositions();
-        drawLines(); 
+        drawLines();
 
     } else if (isPanning) {
         normalizeEvent(e);
@@ -267,8 +266,8 @@ function handlePointerMove(e) {
         state.viewOffsetY += panDy;
         lastPanX = coords.x; lastPanY = coords.y;
         updateNodePositions();
-        drawLines(); 
-        
+        drawLines();
+
     } else if (isSelecting && selectionBox) {
         normalizeEvent(e);
         const containerRect = container.getBoundingClientRect();
@@ -303,9 +302,10 @@ function handlePointerUp(e) {
         activeElement = null;
         activeControlPointInfo = null;
         container.style.cursor = 'grab';
-        
+
+        // Clean up temporary drag metadata so it doesn't linger on selection objects.
         state.selectedElements.forEach(el => { delete el.originX; delete el.originY; });
-        
+
         saveMindMap();
         saveToHistory();
     }
@@ -320,7 +320,8 @@ function handlePointerUp(e) {
         const selTop = parseFloat(selectionBox.style.top);
         const selWidth = parseFloat(selectionBox.style.width);
         const selHeight = parseFloat(selectionBox.style.height);
-        
+
+        // Converts screen-space marquee bounds into map coordinates to test overlap against nodes and control points.
         const selMapX1 = selLeft - state.viewOffsetX;
         const selMapY1 = selTop - state.viewOffsetY;
         const selMapX2 = selLeft + selWidth - state.viewOffsetX;
@@ -328,7 +329,6 @@ function handlePointerUp(e) {
 
         deselectAll();
 
-        // 1. Seleciona Nós
         state.nodes.forEach(node => {
             if (node.element.style.display === 'none') return;
             const rect = node.element.getBoundingClientRect();
@@ -339,7 +339,6 @@ function handlePointerUp(e) {
             }
         });
 
-        // 2. Seleciona Pontos de Controlo (Curvas)
         state.nodes.forEach(node => {
             if (node.controlPoints) {
                 node.controlPoints.forEach((cp, index) => {
@@ -361,7 +360,6 @@ function handlePointerUp(e) {
     }
 }
 
-// CENTRALIZAR MAPA (VOLTAR À RAIZ)
 export function centerOnFirstNode() {
     if (state.nodes.length === 0) return;
 
@@ -370,10 +368,10 @@ export function centerOnFirstNode() {
     const centerX = container.clientWidth / 2;
     const centerY = container.clientHeight / 2;
     const rect = rootNode.element.getBoundingClientRect();
-    
+
     state.viewOffsetX = centerX - rootNode.x - (rect.width / 2);
     state.viewOffsetY = centerY - rootNode.y - (rect.height / 2);
-    
+
     updateNodePositions();
     drawLines();
 }

@@ -1,3 +1,8 @@
+/**
+ * Node lifecycle and DOM management: creation, positioning, content masking,
+ * branch collapsing/expanding, and deletion with automatic child reparenting.
+ */
+
 import { state, saveToHistory, saveMindMap } from './state.js';
 import { startDrag, deselectAll } from './canvas.js';
 import { drawLines } from './lines.js';
@@ -13,7 +18,7 @@ function getDefaultNodeColor() {
 const container = document.getElementById('mindmap-container');
 
 export function createNode(x, y, parentId = null, text = null, color = null, id = Date.now(), controlPoints = [], type = 'node', lineColor = null, filhosOcultos = false, conteudoOculto = false, textAlign = 'center') {
-    
+
     const finalNodeText = text || translations['node_new_default'];
     const finalNodeColor = color || getDefaultNodeColor();
 
@@ -24,10 +29,10 @@ export function createNode(x, y, parentId = null, text = null, color = null, id 
     commentIcon.classList.add('comment-icon');
     commentIcon.innerHTML = '<i class="fa-solid fa-comment"></i>';
 
-    commentIcon.setAttribute('data-tooltip', translations['tooltip_comments']); 
+    commentIcon.setAttribute('data-tooltip', translations['tooltip_comments']);
     commentIcon.setAttribute('data-tpl-tooltip', '{{tooltip_comments}}');
     newNode.appendChild(commentIcon);
-    
+
     const collapseToggle = document.createElement('div');
     collapseToggle.classList.add('collapse-toggle');
     collapseToggle.innerHTML = filhosOcultos ? '+' : '−';
@@ -39,7 +44,7 @@ export function createNode(x, y, parentId = null, text = null, color = null, id 
     nodeText.classList.add('node-text');
     nodeText.style.textAlign = textAlign;
     newNode.appendChild(nodeText);
-    
+
     container.appendChild(newNode);
 
     const nodeData = {
@@ -48,32 +53,30 @@ export function createNode(x, y, parentId = null, text = null, color = null, id 
         comments: [],
         lineColor, filhosOcultos, conteudoOculto, textAlign
     };
-    
+
     state.nodes.push(nodeData);
 
     newNode.style.left = `${x + state.viewOffsetX}px`;
     newNode.style.top = `${y + state.viewOffsetY}px`;
-    
-    if (finalNodeColor && finalNodeColor.toLowerCase() !== getDefaultNodeColor().toLowerCase()) { 
+
+    // Only override the CSS variable when using a custom color so theme changes still apply to default nodes.
+    if (finalNodeColor && finalNodeColor.toLowerCase() !== getDefaultNodeColor().toLowerCase()) {
         newNode.style.setProperty('--this-node-bg-color', finalNodeColor);
     } else {
-        newNode.style.removeProperty('--this-node-bg-color'); 
+        newNode.style.removeProperty('--this-node-bg-color');
     }
 
-    // ==========================================
-    // 1. ESCUDO DE ARRASTO DO NÓ
-    // ==========================================
     const handleNodeDragStart = (e) => {
         if (e.target.closest('.comment-icon') || e.target.closest('.collapse-toggle')) {
-            return; 
+            return;
         }
 
         const isEditing = nodeText.classList.contains('is-editing');
         const isInsideText = e.target.closest('.node-text');
-        
+
         if (isEditing && isInsideText) {
-            e.stopPropagation(); 
-            return; 
+            e.stopPropagation();
+            return;
         }
 
         startDrag(e, nodeData);
@@ -82,36 +85,30 @@ export function createNode(x, y, parentId = null, text = null, color = null, id 
     newNode.addEventListener('mousedown', handleNodeDragStart);
     newNode.addEventListener('touchstart', handleNodeDragStart, { passive: false });
 
-    // ==========================================
-    // 2. BOTÃO DE COMENTÁRIOS (Click + Touch)
-    // ==========================================
     const handleCommentAction = (e) => {
         e.stopPropagation();
-        // Previne o "clique duplo fantasma" no mobile e garante resposta instantânea
-        if (e.type === 'touchstart') e.preventDefault(); 
-        
+
+        if (e.type === 'touchstart') e.preventDefault();
+
         const bubble = document.getElementById('comment-bubble');
-        
+
         if (bubble && bubble.style.display === 'flex' && bubble.getAttribute('data-active-node') === String(nodeData.id)) {
             bubble.style.display = 'none';
             bubble.removeAttribute('data-active-node');
         } else {
             const nodeRect = newNode.getBoundingClientRect();
             showCommentBubble(nodeData, nodeRect.right + 10, nodeRect.top, false);
-            if (bubble) bubble.setAttribute('data-active-node', nodeData.id); 
+            if (bubble) bubble.setAttribute('data-active-node', nodeData.id);
         }
     };
 
     commentIcon.addEventListener('click', handleCommentAction);
     commentIcon.addEventListener('touchstart', handleCommentAction, { passive: false });
 
-    // ==========================================
-    // 3. BOTÃO DE OCULTAR/MOSTRAR FILHOS (Click + Touch)
-    // ==========================================
     const handleCollapseAction = (e) => {
         e.stopPropagation();
-        if (e.type === 'touchstart') e.preventDefault(); 
-        
+        if (e.type === 'touchstart') e.preventDefault();
+
         toggleChildrenVisibility(nodeData);
     };
 
@@ -127,7 +124,7 @@ export function createNode(x, y, parentId = null, text = null, color = null, id 
     updateCommentIcon(nodeData);
     drawLines();
     saveMindMap();
-    
+
     return nodeData;
 }
 
@@ -154,7 +151,7 @@ export function renderNodeContent(nodeData) {
         nodeTextElement.innerHTML = '<i class="fa-solid fa-eye-slash"></i>';
         nodeTextElement.contentEditable = false;
         nodeData.element.classList.add('is-content-hidden');
-        
+
         if (nodeData.lastVisibleWidth && nodeData.lastVisibleHeight) {
             nodeData.element.style.width = `${nodeData.lastVisibleWidth}px`;
             nodeData.element.style.height = `${nodeData.lastVisibleHeight}px`;
@@ -167,6 +164,7 @@ export function renderNodeContent(nodeData) {
     }
 }
 
+// Caches the current dimensions before hiding content so the node keeps its visual footprint when collapsed.
 export function toggleNodeContent(nodeData) {
     if (!nodeData.conteudoOculto) {
         const rect = nodeData.element.getBoundingClientRect();
@@ -179,6 +177,7 @@ export function toggleNodeContent(nodeData) {
     saveToHistory();
 }
 
+// Recursively toggles descendants, stopping at branches that are already explicitly collapsed by the user.
 export function setChildrenVisibility(parentNodeId, hide) {
     const children = state.nodes.filter(n => n.parentId === parentNodeId);
     for (const child of children) {
@@ -215,17 +214,15 @@ export function updateAllCollapseToggles() {
     });
 }
 
-// ==========================================
-// FUNÇÕES DE EXCLUSÃO
-// ==========================================
 export function deleteElement(elementIdToDelete) {
     const elementToDelete = state.nodes.find(n => n.id === elementIdToDelete);
-    
+
     if (elementToDelete) {
         if (elementToDelete.type === 'node') {
             const parentId = elementToDelete.parentId;
             const childrenToReparent = state.nodes.filter(n => n.parentId === elementIdToDelete);
-            
+
+            // Reparents children to the grandparent and turns the deleted node's center into a control point to preserve line routing.
             childrenToReparent.forEach(child => {
                 child.parentId = parentId;
                 const rect = elementToDelete.element.getBoundingClientRect();
@@ -234,28 +231,26 @@ export function deleteElement(elementIdToDelete) {
 
                 child.controlPoints = [
                     ...(elementToDelete.controlPoints || []),
-                    { x: centerX, y: centerY }, 
+                    { x: centerX, y: centerY },
                     ...(child.controlPoints || [])
                 ];
             });
-            
-            state.relationships = state.relationships.filter(rel => 
+
+            state.relationships = state.relationships.filter(rel =>
                 rel.sourceId !== elementIdToDelete && rel.targetId !== elementIdToDelete
             );
         }
-        
+
         elementToDelete.element.remove();
         state.nodes = state.nodes.filter(n => n.id !== elementIdToDelete);
     }
-    
+
     updateAllCollapseToggles();
 }
 
-// ==========================================
-// MODAL DE CONFIRMAÇÃO DE EXCLUSÃO
-// ==========================================
 let nodeToDeleteFromContext = null;
 
+// Stores the target node ID when triggered from a context menu; leaves it null to delete the current selection instead.
 export function requestDeleteNode(nodeId = null) {
     const modal = document.getElementById('delete-node-modal');
     if (modal) {
@@ -273,15 +268,15 @@ export function initDeleteModal() {
         confirmBtn.addEventListener('click', () => {
             if (nodeToDeleteFromContext) {
                 deleteElement(nodeToDeleteFromContext);
-            } 
+            }
             else {
                 const nodesToDelete = state.selectedElements.filter(el => el.type === 'node');
                 nodesToDelete.forEach(node => deleteElement(node.id));
             }
-            
+
             modal.style.display = 'none';
             nodeToDeleteFromContext = null;
-            
+
             deselectAll();
             drawLines();
             saveMindMap();
