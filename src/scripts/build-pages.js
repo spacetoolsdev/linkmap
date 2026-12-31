@@ -48,7 +48,7 @@ function generateHreflangTags(pageName, localesMap) {
             ? (routeName ? `${routeName}/` : '')
             : (routeName ? `${langKey}/${routeName}/` : `${langKey}/`);
 
-        tags.push(`<link rel="alternate" hreflang="${langKey}" href="${domain}/${urlPath}" />`);
+        tags.push(`<link rel="alternate" hreflang="${locale.lang || langKey}" href="${domain}/${urlPath}" />`);
     }
     const defaultRoute = localesMap['en']?.routes[pageName] ?? pageName;
     const defaultUrlPath = defaultRoute ? `${defaultRoute}/` : '';

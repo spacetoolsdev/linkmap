@@ -9,7 +9,8 @@ const STORAGE_KEY = 'mindmapLang';
 // Redirects visitors at the root path to their saved or browser-preferred locale when not English.
 function handleLanguageRouting() {
     const savedLang = localStorage.getItem(STORAGE_KEY);
-    const browserLang = navigator.language.split('-')[0];
+    const rawBrowserLang = navigator.language.split('-')[0];
+    const browserLang = rawBrowserLang === 'pt' ? 'br' : rawBrowserLang;
     const targetLang = savedLang || browserLang || 'en';
     const currentPath = window.location.pathname;
 

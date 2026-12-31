@@ -61,16 +61,41 @@ function getRollupInputs() {
 
     try {
         const localesDir = resolve(__dirname, 'src/locales');
-        if (fs.existsSync(localesDir)) {
-            const locales = fs.readdirSync(localesDir)
-                .filter(f => f.endsWith('.js') && f !== 'index.js')
-                .map(f => f.replace('.js', ''));
+        const pagesDir = resolve(__dirname, 'src/pages');
 
-            locales.forEach(lang => {
-                if (lang !== 'en') {
-                    inputs[lang] = resolve(__dirname, `${lang}/index.html`);
+        if (fs.existsSync(localesDir) && fs.existsSync(pagesDir)) {
+            const localeFiles = fs.readdirSync(localesDir)
+                .filter(f => f.endsWith('.js') && f !== 'index.js');
+
+            for (const file of localeFiles) {
+                const lang = file.replace('.js', '');
+                const isDefault = lang === 'en';
+                const localePath = resolve(localesDir, file);
+                const content = fs.readFileSync(localePath, 'utf-8');
+
+                if (!isDefault) {
+                    const homeFile = resolve(__dirname, `${lang}/index.html`);
+                    if (fs.existsSync(homeFile)) {
+                        inputs[lang] = homeFile;
+                    }
                 }
-            });
+
+                const pages = fs.readdirSync(pagesDir);
+                for (const page of pages) {
+                    if (page === 'home') continue;
+
+                    const routeMatch = content.match(new RegExp(`${page}\\s*:\\s*["']([^"']+)["']`));
+                    const routeName = routeMatch ? routeMatch[1] : page;
+
+                    const htmlPath = isDefault
+                        ? resolve(__dirname, `${routeName}/index.html`)
+                        : resolve(__dirname, `${lang}/${routeName}/index.html`);
+
+                    if (fs.existsSync(htmlPath)) {
+                        inputs[`${lang}_${page}`] = htmlPath;
+                    }
+                }
+            }
         }
     } catch (error) {
         console.warn("Aviso: Não foi possível ler a pasta locales para rotas dinâmicas.");

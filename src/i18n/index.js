@@ -15,7 +15,8 @@ function detectLanguage(availableLocales) {
     const saved = localStorage.getItem('mindmapLang');
     if (saved && availableLocales.includes(saved)) return saved;
 
-    const systemLang = navigator.language.split('-')[0];
+    const rawSystemLang = navigator.language.split('-')[0];
+    const systemLang = rawSystemLang === 'pt' ? 'br' : rawSystemLang;
     if (availableLocales.includes(systemLang)) return systemLang;
 
     return 'en';

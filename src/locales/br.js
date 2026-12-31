@@ -162,11 +162,11 @@ export default {
     },
 
     links: {
-        home_url: "/pt/",
-        features_url: "/pt/#features",
-        about_url: "/pt/#about",
-        privacy_url: "/pt/privacidade/",
-        terms_url: "/pt/termos-de-uso/",
+        home_url: "/br/",
+        features_url: "/br/#features",
+        about_url: "/br/#about",
+        privacy_url: "/br/privacidade/",
+        terms_url: "/br/termos-de-uso/",
     },
 
     // Components
